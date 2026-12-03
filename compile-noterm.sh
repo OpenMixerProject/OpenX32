@@ -125,8 +125,6 @@ else
 	echo "busybox-config is up to date."
 fi
 
-cp files/meminit.txt software/pyatk/bin/
-
 # patched source-files
 cp files/imximage.cfg u-boot/board/freescale/mx25pdk/imximage.cfg
 cp files/mx25pdk.c u-boot/board/freescale/mx25pdk/mx25pdk.c
