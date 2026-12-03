@@ -208,6 +208,10 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	cd software
 
 	if [ ! -f /opt/cross/lib/libartnet.so ]; then
+
+		echo "#########################################"
+		echo "Compile Libartnet"
+		echo "#########################################"
 		
 		cd libartnet
 		autoreconf -fi
@@ -224,23 +228,32 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
                         LDFLAGS="-L/opt/cross/lib" \
                         CFLAGS="-U_TIME_BITS -Wno-error"
 
-                sudo env "PATH=$PATH" make install
+                env "PATH=$PATH" make install
 
 		cd ..
 	fi
 
-	
+	echo "#########################################"
+	echo "Compile x32sdconfig"
+	echo "#########################################"
+
 	cd x32sdconfig
 	./compile.sh
 	cd ..
 
-	
+	echo "#########################################"
+	echo "Compile OpenMixerControl"
+	echo "#########################################"
+
 	cd omc
 	git pull
 	./compile.sh
 	cd ..
 
-	
+	echo "#########################################"
+	echo "Compile dropbear"
+	echo "#########################################"
+
 	cd dropbear
 	./configure	\
 		--disable-pam \
@@ -266,6 +279,9 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	cp dropbearmulti ../bin/
 	cd ..
 
+	echo "#########################################"
+	echo "Compile libvncserver"
+	echo "#########################################"
 	
         cd libvncserver
         rm -r build
@@ -280,6 +296,10 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
         cmake --build .
         make -j$(nproc)
         cd ../..
+
+	echo "#########################################"
+	echo "Compile framebuffer-vncserver"
+	echo "#########################################"
 
         cd framebuffer-vncserver
         rm -r build
