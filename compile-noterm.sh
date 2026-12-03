@@ -343,7 +343,7 @@ echo "#########################################"
 echo "copy binaries and default-configuration to initramFS"
 echo "#########################################"
 
-cp ${ROOT_DIR}/software/omc/build/omc ${BUILD_DIR}/initramfs_root/openx32/
+cp ${ROOT_DIR}/software/omc/build/xm32/omc ${BUILD_DIR}/initramfs_root/openx32/
 cp ${ROOT_DIR}/software/dropbear/dropbearmulti ${BUILD_DIR}/initramfs_root/openx32/
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbear
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dbclient
