@@ -145,6 +145,9 @@ else
 fi
 
 # =================== Loader =======================
+echo "#########################################"
+echo "Compile Loader"
+echo "#########################################"
 
 cd miniloader
 make
@@ -156,9 +159,12 @@ if [ "$COMPILE_UBOOT" = true ]; then
 fi
 
 # =================== Linux =======================
-
 if [ "$COMPILE_LINUX" = true ]; then
 	
+	echo "#########################################"
+	echo "Compile Linux"
+	echo "#########################################"
+
 	cd ../linux
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) zImage
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) dtbs
@@ -167,8 +173,11 @@ if [ "$COMPILE_LINUX" = true ]; then
 fi
 
 # =================== Busybox =======================
-
 if [ "$COMPILE_BUSYBOX" = true ]; then
+
+	echo "#########################################"
+	echo "Compile Busybox"
+	echo "#########################################"
 	
 	cd software/busybox
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) \
@@ -190,6 +199,12 @@ fi
 # =============== Software-Tools ===================
 
 if [ "$COMPILE_SOFTWARE" = true ]; then
+
+	echo "#########################################"
+	echo "Compile Software-Tools"
+	echo "#########################################"
+
+
 	cd software
 
 	if [ ! -f /opt/cross/lib/libartnet.so ]; then
@@ -299,9 +314,10 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 fi
 
 
+echo "#########################################"
+echo "copy binaries and default-configuration to initramFS"
+echo "#########################################"
 
-
-# copy binaries and default-configuration to initramFS
 cp software/omc/build/omc initramfs_root/openx32/
 cp software/dropbear/dropbearmulti initramfs_root/openx32/
 cd initramfs_root/openx32/ && ln -sf dropbearmulti dropbear && cd ../../
@@ -334,14 +350,20 @@ else
 fi
 
 
-# =================== Optimize binaries =======================
+echo "#########################################"
+echo "Optimize binaries"
+echo "#########################################"
+
 arm-linux-gnueabi-strip initramfs_root/lib/*
 arm-linux-gnueabi-strip initramfs_root/openx32/*
 arm-linux-gnueabi-strip initramfs_root/bin/*
 arm-linux-gnueabi-strip initramfs_root/sbin/*
 
 
-# =================== Create MOTD =======================
+echo "#########################################"
+echo "Create MOTD"
+echo "#########################################"
+
 GITREV=$(git describe --tags --always --dirty --long)
 DATE=$(date +%d.%m.%Y)
 
@@ -360,13 +382,18 @@ echo "---------------------------------------------------"  >> initramfs_root/et
 
 # =================== Create SSH-KEY =======================
 if [ "$CREATE_SSHKEY" = true ]; then
+	echo "#########################################"
+	echo "Create SSH-KEY"
+	echo "#########################################"
 	cd initramfs_root/etc/dropbear
 	dropbearkey -t ed25519 -f openx32_key
 	cd ../../../
 fi
 
 # =================== Create InitramFS =======================
-
+echo "#########################################"
+echo "Create InitramFS"
+echo "#########################################"
 
 cd initramfs_root
 mkdir -p dev proc sys etc mnt home usr
@@ -387,6 +414,9 @@ fi
 cd ..
 
 # =================== Binary-Blob =======================
+echo "#########################################"
+echo "Create Binary-Blob"
+echo "#########################################"
 
 rm /tmp/openx32.bin
 # Miniloader at offset 0x000000: will be started by i.MX Serial Download Program
@@ -408,7 +438,9 @@ dd if=/tmp/uramdisk.bin of=/tmp/openx32.bin bs=512 seek=$((0x1A00)) conv=notrunc
 dd if=/dev/zero of=/tmp/openx32.bin bs=1 count=100 oflag=append conv=notrunc
 
 # =================== DCP-Loader-File =======================
-
+echo "#########################################"
+echo "Create DCP-Loader-File"
+echo "#########################################"
 
 
 if [ "$USE_ENCRYPTION" = true ]; then
