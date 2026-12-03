@@ -78,7 +78,7 @@ while [[ $# -gt 0 ]]; do
     --just-x32ctrl)
       export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
       if [ "$COMPILE_MUSL" = true ]; then
-          export PATH=/opt/cross/bin:$PATH
+          export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
       else
           export PATH=/usr/bin:$PATH
       fi
@@ -142,7 +142,7 @@ cp ${ROOT_DIR}/files/libartnet_network.c ${ROOT_DIR}/software/libartnet/artnet/n
 
 export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
 if [ "$COMPILE_MUSL" = true ]; then
-	export PATH=/opt/cross/bin:$PATH
+	export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
 else
 	export PATH=/usr/bin:$PATH
 fi
@@ -214,7 +214,7 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "#########################################"
 
 
-	if [ ! -f /opt/cross/lib/libartnet.so ]; then
+	if [ ! -f ${BUILD_DIR}/opt/cross/lib/libartnet.so ]; then
 
 		echo "#########################################"
 		echo "Compile Libartnet"
@@ -225,14 +225,14 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 
                 ./configure \
                         --host=arm-linux-gnueabi \
-                        --prefix=/opt/cross \
+                        --prefix=${BUILD_DIR}/opt/cross \
 			ac_cv_func_malloc_0_nonnull=yes \
 			ac_cv_func_realloc_0_nonnull=yes \
                         CC=arm-linux-gnueabi-gcc \
                         CXX=arm-linux-gnueabi-g++ \
                         AR=arm-linux-gnueabi-ar \
                         RANLIB=arm-linux-gnueabi-ranlib \
-                        LDFLAGS="-L/opt/cross/lib" \
+                        LDFLAGS="-L${BUILD_DIR}/opt/cross/lib" \
                         CFLAGS="-U_TIME_BITS -Wno-error"
 
                 env "PATH=$PATH" make install
@@ -311,7 +311,7 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
         mkdir -p build && cd build
 	VNC_LIB_ROOT=$(pwd)/../../libvncserver
 	if [ "$COMPILE_MUSL" = true ]; then
-	        ZLIB_LIB_PATH=/opt/cross/arm-openwrt-linux-muslgnueabi/lib
+	        ZLIB_LIB_PATH=${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi/lib
 	        cmake .. -DCMAKE_TOOLCHAIN_FILE=../../files/framebuffer-vncserver_musl.cmake \
 		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
 	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
