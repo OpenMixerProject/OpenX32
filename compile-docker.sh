@@ -93,6 +93,8 @@ export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
 
 cd ${ROOT_DIR}
 
+./gitinitsubmodules.sh
+
 ./compile-noterm.sh
 
 BUILD
