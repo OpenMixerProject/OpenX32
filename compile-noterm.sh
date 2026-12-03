@@ -103,35 +103,35 @@ mkdir -p ${BUILD_DIR}/initramfs_root/lib
 # we are patching some files in the submodules to mitigate a full fork
 # configuration-files
 # u-boot-configuration
-if ! diff -q files/config_uboot u-boot/.config >/dev/null 2>&1; then
-	cp files/config_uboot u-boot/.config
+if ! diff -q ${ROOT_DIR}/files/config_uboot ${ROOT_DIR}/u-boot/.config >/dev/null 2>&1; then
+	cp ${ROOT_DIR}/files/config_uboot u-boot/.config
 	echo "Update u-boot/.config (changed content)"
 else
 	echo "u-boot-config is up to date."
 fi
 
 # linux-configuration
-if ! diff -q files/config_linux linux/.config >/dev/null 2>&1; then
-	cp files/config_linux linux/.config
+if ! diff -q ${ROOT_DIR}/files/config_linux linux/.config >/dev/null 2>&1; then
+	cp ${ROOT_DIR}/files/config_linux ${ROOT_DIR}/linux/.config
 	echo "Update linux/.config (changed content)"
 else
 	echo "linux-config is up to date."
 fi
 
 # busybox-configuration
-if ! diff -q files/config_busybox software/busybox/.config >/dev/null 2>&1; then
-	cp files/config_busybox software/busybox/.config
+if ! diff -q ${ROOT_DIR}/files/config_busybox ${ROOT_DIR}/software/busybox/.config >/dev/null 2>&1; then
+	cp ${ROOT_DIR}/files/config_busybox ${ROOT_DIR}/software/busybox/.config
 	echo "Update software/busybox/.config (changed content)"
 else
 	echo "busybox-config is up to date."
 fi
 
 # patched source-files
-cp files/imximage.cfg u-boot/board/freescale/mx25pdk/imximage.cfg
-cp files/mx25pdk.c u-boot/board/freescale/mx25pdk/mx25pdk.c
-cp files/mx25pdk.h u-boot/include/configs/mx25pdk.h
-cp files/imx25-pdk.dts linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dts
-cp files/libartnet_network.c software/libartnet/artnet/network.c
+cp ${ROOT_DIR}/files/imximage.cfg ${ROOT_DIR}/u-boot/board/freescale/mx25pdk/imximage.cfg
+cp ${ROOT_DIR}/files/mx25pdk.c ${ROOT_DIR}/u-boot/board/freescale/mx25pdk/mx25pdk.c
+cp ${ROOT_DIR}/files/mx25pdk.h ${ROOT_DIR}/u-boot/include/configs/mx25pdk.h
+cp ${ROOT_DIR}/files/imx25-pdk.dts ${ROOT_DIR}/linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dts
+cp ${ROOT_DIR}/files/libartnet_network.c ${ROOT_DIR}/software/libartnet/artnet/network.c
 # custom boot logo - fullscreen -> console has only 1 line!
 # cp files/linux-boot-logo_final.ppm linux/drivers/video/logo/logo_linux_clut224.ppm
 
@@ -150,12 +150,16 @@ echo "#########################################"
 echo "Compile Loader"
 echo "#########################################"
 
-cd miniloader
+cd ${ROOT_DIR}/miniloader
 make
 
 if [ "$COMPILE_UBOOT" = true ]; then
+
+	echo "#########################################"
+	echo "Compile u-boot"
+	echo "#########################################"
 	
-	cd ../u-boot
+	cd ${ROOT_DIR}/u-boot
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc)
 fi
 
@@ -166,11 +170,10 @@ if [ "$COMPILE_LINUX" = true ]; then
 	echo "Compile Linux"
 	echo "#########################################"
 
-	cd ../linux
+	cd ${ROOT_DIR}/linux
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) zImage
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) dtbs
 	mkimage -A ARM -O linux -T kernel -C none -a 0x80060000 -e 0x80060000 -n "Linux kernel (OpenX32)" -d arch/arm/boot/zImage ${BUILD_DIR}/uImage
-	cd ..
 fi
 
 # =================== Busybox =======================
@@ -180,7 +183,10 @@ if [ "$COMPILE_BUSYBOX" = true ]; then
 	echo "Compile Busybox"
 	echo "#########################################"
 	
-	cd software/busybox
+	cd ${ROOT_DIR}/software/busybox
+
+    ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make oldconfig
+
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) \
 		CFLAGS="-flto=auto -fwhole-program -flto-partition=none $COPTS" \
 		AR=arm-linux-gnueabi-gcc-ar \
@@ -206,15 +212,13 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "#########################################"
 
 
-	cd software
-
 	if [ ! -f /opt/cross/lib/libartnet.so ]; then
 
 		echo "#########################################"
 		echo "Compile Libartnet"
 		echo "#########################################"
 		
-		cd libartnet
+		cd ${ROOT_DIR}/software/libartnet
 		autoreconf -fi
 
                 ./configure \
@@ -238,24 +242,22 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "Compile x32sdconfig"
 	echo "#########################################"
 
-	cd x32sdconfig
+	cd ${ROOT_DIR}/software/x32sdconfig
 	./compile.sh
-	cd ..
 
 	echo "#########################################"
 	echo "Compile OpenMixerControl"
 	echo "#########################################"
 
-	cd omc
+	cd ${ROOT_DIR}/software/omc
 	git pull
 	./compile.sh
-	cd ..
 
 	echo "#########################################"
 	echo "Compile dropbear"
 	echo "#########################################"
 
-	cd dropbear
+	cd ${ROOT_DIR}/software/dropbear
 	./configure	\
 		--disable-pam \
 		--disable-harden \
@@ -339,17 +341,17 @@ echo "#########################################"
 echo "copy binaries and default-configuration to initramFS"
 echo "#########################################"
 
-cp software/omc/build/omc ${BUILD_DIR}/initramfs_root/openx32/
-cp software/dropbear/dropbearmulti ${BUILD_DIR}/initramfs_root/openx32/
+cp ${ROOT_DIR}/software/omc/build/omc ${BUILD_DIR}/initramfs_root/openx32/
+cp ${ROOT_DIR}/software/dropbear/dropbearmulti ${BUILD_DIR}/initramfs_root/openx32/
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbear
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dbclient
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbearconvert
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbearkey
 cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti scp
-cp software/framebuffer-vncserver/build/framebuffer-vncserver ${BUILD_DIR}/initramfs_root/openx32/
+cp ${ROOT_DIR}/software/framebuffer-vncserver/build/framebuffer-vncserver ${BUILD_DIR}/initramfs_root/openx32/
 
 # copy general libraries
-cp software/libvncserver/build/libvncserver.so.1 ${BUILD_DIR}/initramfs_root/lib/libvncserver.so.1
+cp ${ROOT_DIR}/software/libvncserver/build/libvncserver.so.1 ${BUILD_DIR}/initramfs_root/lib/libvncserver.so.1
 
 if [ "$COMPILE_MUSL" = true ]; then
 	# copy specific libraries for musl
