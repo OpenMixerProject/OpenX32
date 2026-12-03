@@ -185,14 +185,14 @@ if [ "$COMPILE_BUSYBOX" = true ]; then
 	
 	cd ${ROOT_DIR}/software/busybox
 
-    ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make oldconfig
+    #ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make oldconfig
 
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) \
 		CFLAGS="-flto=auto -fwhole-program -flto-partition=none $COPTS" \
 		AR=arm-linux-gnueabi-gcc-ar \
 		RANLIB=arm-linux-gnueabi-gcc-ranlib
 
-	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) install \
+	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make CONFIG_PREFIX=${BUILD_DIR}/initramfs_root -j$(nproc) install \
 		CFLAGS="-flto=auto -fwhole-program -flto-partition=none $COPTS" \
 		AR=arm-linux-gnueabi-gcc-ar \
 		RANLIB=arm-linux-gnueabi-gcc-ranlib
