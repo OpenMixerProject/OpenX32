@@ -194,7 +194,7 @@ if [ "$COMPILE_BUSYBOX" = true ]; then
 		AR=arm-linux-gnueabi-gcc-ar \
 		RANLIB=arm-linux-gnueabi-gcc-ranlib
 
-	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make CONFIG_PREFIX=${BUILD_DIR}/initramfs_root -j$(nproc) install \
+	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- CONFIG_PREFIX=${BUILD_DIR}/initramfs_root make -j$(nproc) install \
 		CFLAGS="-flto=auto -fwhole-program -flto-partition=none $COPTS" \
 		AR=arm-linux-gnueabi-gcc-ar \
 		RANLIB=arm-linux-gnueabi-gcc-ranlib
@@ -443,16 +443,16 @@ echo "#########################################"
 rm ${BUILD_DIR}/openx32.bin
 # Miniloader at offset 0x000000: will be started by i.MX Serial Download Program
 
-dd if=miniloader/miniloader.bin of=${BUILD_DIR}/openx32.bin conv=notrunc
+dd if=${ROOT_DIR}/miniloader/miniloader.bin of=${BUILD_DIR}/openx32.bin conv=notrunc
 # U-Boot at offset 0x0000C0: will be started by Miniloader
 
-dd if=u-boot/u-boot.bin of=${BUILD_DIR}/openx32.bin bs=8 seek=$((0x18)) conv=notrunc
+dd if=${ROOT_DIR}/u-boot/u-boot.bin of=${BUILD_DIR}/openx32.bin bs=8 seek=$((0x18)) conv=notrunc
 # Linux-Kernel at offset 0x060000 (384 kiB for Miniloader + U-Boot): will be started by U-Boot
 
 dd if=${BUILD_DIR}/uImage of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x300)) conv=notrunc
 # DeviceTreeBlob at offset 0x300000 (~3 MiB for Kernel)
 
-dd if=linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dtb of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x1980)) conv=notrunc
+dd if=${ROOT_DIR}/linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dtb of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x1980)) conv=notrunc
 # InitramFS at offset 0x310000 (~64kiB for DeviceTreeBlob)
 
 dd if=${BUILD_DIR}/uramdisk.bin of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x1A00)) conv=notrunc
