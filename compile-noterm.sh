@@ -472,7 +472,7 @@ if [ "$USE_ENCRYPTION" = true ]; then
 	/opt/dcp-tool/dcp-tool -c ${BUILD_DIR}/dcp_corefs_openx32.run "OpenX32 ${GITREV} ${DATE} - https://www.OpenX32.com" ${BUILD_DIR}/openx32/
 else
 	# creating unencrypted test-application
-	perl software/dcpapp/dcp_compiler.pl ${BUILD_DIR}/openx32.bin:binary/dcpapp.bin ${BUILD_DIR}/dcp_corefs_openx32.run
+	perl ${ROOT_DIR}/software/dcpapp/dcp_compiler.pl ${BUILD_DIR}/openx32.bin:binary/dcpapp.bin ${BUILD_DIR}/dcp_corefs_openx32.run
 fi
 
 
