@@ -28,6 +28,9 @@ Quality Control | 👀 In Progress - https://github.com/OpenMixerProject/OpenMix
 **Release 1.1** | [Content](https://github.com/OpenMixerProject/Ticketsystem/milestone/3)
 Modular FPGA | Proof of Concept - https://github.com/OpenMixerProject/Ticketsystem/issues/1
 Modular DSP | Proof of Concept - https://github.com/OpenMixerProject/Ticketsystem/issues/2
+AES67 on AES50 Port B | Prototype
+AES67 with special packet type / Inferno | Prototype
+Integration with [OpenStagebox](https://github.com/OpenMixerProject/OpenStagebox) | Prototype
 **Stable Release 2.0** | [Content](https://github.com/OpenMixerProject/Ticketsystem/milestone/2)
 
 ## Sponsors
