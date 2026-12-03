@@ -97,6 +97,8 @@ done
 # Create directories
 mkdir -p ${BUILD_DIR}/initramfs_root/openx32
 mkdir -p ${BUILD_DIR}/initramfs_root/lib
+cd ${BUILD_DIR}/initramfs_root
+mkdir -p dev proc sys etc mnt home usr
 
 
 
@@ -251,7 +253,7 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 
 	cd ${ROOT_DIR}/software/omc
 	git pull
-	./compile.sh
+	./compile.sh TARGET_XM32
 
 	echo "#########################################"
 	echo "Compile dropbear"
@@ -416,9 +418,8 @@ echo "#########################################"
 echo "Create InitramFS"
 echo "#########################################"
 
-cd ${BUILD_DIR}/initramfs_root
-mkdir -p dev proc sys etc mnt home usr
 rm ${BUILD_DIR}/uramdisk.bin
+cd ${BUILD_DIR}/initramfs_root
 fakeroot sh -c "find . -print0 | cpio --null -ov --format=newc > ${BUILD_DIR}/initramfs.cpio"
 
 if [ "$USE_LZMA" = true ]; then
