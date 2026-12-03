@@ -95,9 +95,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Create directories
-mkdir -p build
-mkdir -p initramfs_root/openx32
-mkdir -p initramfs_root/lib
+mkdir -p ${BUILD_DIR}/initramfs_root/openx32
+mkdir -p ${BUILD_DIR}/initramfs_root/lib
+
+
 
 # we are patching some files in the submodules to mitigate a full fork
 # configuration-files
@@ -168,7 +169,7 @@ if [ "$COMPILE_LINUX" = true ]; then
 	cd ../linux
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) zImage
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) dtbs
-	mkimage -A ARM -O linux -T kernel -C none -a 0x80060000 -e 0x80060000 -n "Linux kernel (OpenX32)" -d arch/arm/boot/zImage /tmp/uImage
+	mkimage -A ARM -O linux -T kernel -C none -a 0x80060000 -e 0x80060000 -n "Linux kernel (OpenX32)" -d arch/arm/boot/zImage ${BUILD_DIR}/uImage
 	cd ..
 fi
 
@@ -190,10 +191,10 @@ if [ "$COMPILE_BUSYBOX" = true ]; then
 		AR=arm-linux-gnueabi-gcc-ar \
 		RANLIB=arm-linux-gnueabi-gcc-ranlib
 
-	cd ../..
-	cp -rP /tmp/busybox_install/bin initramfs_root/
-	cp -rP /tmp/busybox_install/sbin initramfs_root/
-	cp -rP /tmp/busybox_install/linuxrc initramfs_root/
+	# cd ../..
+	# cp -rP /tmp/busybox_install/bin ${BUILD_DIR}/initramfs_root/
+	# cp -rP /tmp/busybox_install/sbin ${BUILD_DIR}/initramfs_root/
+	# cp -rP /tmp/busybox_install/linuxrc ${BUILD_DIR}/initramfs_root/
 fi
 
 # =============== Software-Tools ===================
@@ -338,35 +339,35 @@ echo "#########################################"
 echo "copy binaries and default-configuration to initramFS"
 echo "#########################################"
 
-cp software/omc/build/omc initramfs_root/openx32/
-cp software/dropbear/dropbearmulti initramfs_root/openx32/
-cd initramfs_root/openx32/ && ln -sf dropbearmulti dropbear && cd ../../
-cd initramfs_root/openx32/ && ln -sf dropbearmulti dbclient && cd ../../
-cd initramfs_root/openx32/ && ln -sf dropbearmulti dropbearconvert && cd ../../
-cd initramfs_root/openx32/ && ln -sf dropbearmulti dropbearkey && cd ../../
-cd initramfs_root/openx32/ && ln -sf dropbearmulti scp && cd ../../
-cp software/framebuffer-vncserver/build/framebuffer-vncserver initramfs_root/openx32/
+cp software/omc/build/omc ${BUILD_DIR}/initramfs_root/openx32/
+cp software/dropbear/dropbearmulti ${BUILD_DIR}/initramfs_root/openx32/
+cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbear
+cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dbclient
+cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbearconvert
+cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti dropbearkey
+cd ${BUILD_DIR}/initramfs_root/openx32/ && ln -sf dropbearmulti scp
+cp software/framebuffer-vncserver/build/framebuffer-vncserver ${BUILD_DIR}/initramfs_root/openx32/
 
 # copy general libraries
-cp software/libvncserver/build/libvncserver.so.1 initramfs_root/lib/libvncserver.so.1
+cp software/libvncserver/build/libvncserver.so.1 ${BUILD_DIR}/initramfs_root/lib/libvncserver.so.1
 
 if [ "$COMPILE_MUSL" = true ]; then
 	# copy specific libraries for musl
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libc.so) initramfs_root/lib/libc.so
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libstdc++.so.6) initramfs_root/lib/libstdc++.so.6
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libgcc_s.so.1) initramfs_root/lib/libgcc_s.so.1
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) initramfs_root/lib/libartnet.so.1
-	cd initramfs_root/lib/ && ln -sf libc.so ld-musl-arm.so.1 && cd ../../
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libc.so) ${BUILD_DIR}/initramfs_root/lib/libc.so
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libstdc++.so.6) ${BUILD_DIR}/initramfs_root/lib/libstdc++.so.6
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libgcc_s.so.1) ${BUILD_DIR}/initramfs_root/lib/libgcc_s.so.1
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) ${BUILD_DIR}/initramfs_root/lib/libartnet.so.1
+	cd ${BUILD_DIR}/initramfs_root/lib/ && ln -sf libc.so ld-musl-arm.so.1
 else
 	# copy specific libraries for glibc
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libc.so.6) initramfs_root/lib/libc.so.6
-	cp $(arm-linux-gnueabi-gcc -print-file-name=ld-linux.so.3) initramfs_root/lib/ld-linux.so.3
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libgcc_s.so.1) initramfs_root/lib/libgcc_s.so.1
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libstdc++.so.6) initramfs_root/lib/libstdc++.so.6
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libm.so.6) initramfs_root/lib/libm.so.6
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libresolv.so.2) initramfs_root/lib/libresolv.so.2
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libcrypt.so.1) initramfs_root/lib/libcrypt.so.1
-	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) initramfs_root/lib/libartnet.so.1
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libc.so.6) ${BUILD_DIR}/initramfs_root/lib/libc.so.6
+	cp $(arm-linux-gnueabi-gcc -print-file-name=ld-linux.so.3) ${BUILD_DIR}/initramfs_root/lib/ld-linux.so.3
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libgcc_s.so.1) ${BUILD_DIR}/initramfs_root/lib/libgcc_s.so.1
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libstdc++.so.6) ${BUILD_DIR}/initramfs_root/lib/libstdc++.so.6
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libm.so.6) ${BUILD_DIR}/initramfs_root/lib/libm.so.6
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libresolv.so.2) ${BUILD_DIR}/initramfs_root/lib/libresolv.so.2
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libcrypt.so.1) ${BUILD_DIR}/initramfs_root/lib/libcrypt.so.1
+	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) ${BUILD_DIR}/initramfs_root/lib/libartnet.so.1
 fi
 
 
@@ -374,10 +375,10 @@ echo "#########################################"
 echo "Optimize binaries"
 echo "#########################################"
 
-arm-linux-gnueabi-strip initramfs_root/lib/*
-arm-linux-gnueabi-strip initramfs_root/openx32/*
-arm-linux-gnueabi-strip initramfs_root/bin/*
-arm-linux-gnueabi-strip initramfs_root/sbin/*
+arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/lib/*
+arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/openx32/*
+arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/bin/*
+arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/sbin/*
 
 
 echo "#########################################"
@@ -387,17 +388,17 @@ echo "#########################################"
 GITREV=$(git describe --tags --always --dirty --long)
 DATE=$(date +%d.%m.%Y)
 
-echo "  ____                  __   ______ ____" > initramfs_root/etc/motd
-echo " / __ \\                 \\ \\ / /___ \\__  \\" >> initramfs_root/etc/motd
-echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >> initramfs_root/etc/motd
-echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >> initramfs_root/etc/motd
-echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >> initramfs_root/etc/motd
-echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >> initramfs_root/etc/motd
-echo "       | |    https://www.openx32.com" >> initramfs_root/etc/motd
-echo "       |_|    " >> initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> initramfs_root/etc/motd
-echo "OpenX32 ${GITREV} ${DATE}" >> initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> initramfs_root/etc/motd
+echo "  ____                  __   ______ ____" > ${BUILD_DIR}/initramfs_root/etc/motd
+echo " / __ \\                 \\ \\ / /___ \\__  \\" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "       | |    https://www.openx32.com" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "       |_|    " >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "---------------------------------------------------"  >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "OpenX32 ${GITREV} ${DATE}" >> ${BUILD_DIR}/initramfs_root/etc/motd
+echo "---------------------------------------------------"  >> ${BUILD_DIR}/initramfs_root/etc/motd
 
 
 # =================== Create SSH-KEY =======================
@@ -405,9 +406,7 @@ if [ "$CREATE_SSHKEY" = true ]; then
 	echo "#########################################"
 	echo "Create SSH-KEY"
 	echo "#########################################"
-	cd initramfs_root/etc/dropbear
-	dropbearkey -t ed25519 -f openx32_key
-	cd ../../../
+	dropbearkey -t ed25519 -f ${BUILD_DIR}/initramfs_root/etc/dropbear/openx32_key
 fi
 
 # =================== Create InitramFS =======================
@@ -415,21 +414,21 @@ echo "#########################################"
 echo "Create InitramFS"
 echo "#########################################"
 
-cd initramfs_root
+cd ${BUILD_DIR}/initramfs_root
 mkdir -p dev proc sys etc mnt home usr
-rm /tmp/uramdisk.bin
-fakeroot sh -c "find . -print0 | cpio --null -ov --format=newc > /tmp/initramfs.cpio"
+rm ${BUILD_DIR}/uramdisk.bin
+fakeroot sh -c "find . -print0 | cpio --null -ov --format=newc > ${BUILD_DIR}/initramfs.cpio"
 
 if [ "$USE_LZMA" = true ]; then
 	# LZMA is compressing much better, but the startup will be much slower
-	rm /tmp/initramfs.cpio.lzma
-	xz --format=lzma -9 -e --lzma1=dict=1MiB /tmp/initramfs.cpio
-	mkimage -A ARM -O linux -T ramdisk -C lzma -a 0 -e 0 -n "Ramdisk Image" -d /tmp/initramfs.cpio.lzma /tmp/uramdisk.bin
+	rm ${BUILD_DIR}/initramfs.cpio.lzma
+	xz --format=lzma -9 -e --lzma1=dict=1MiB ${BUILD_DIR}/initramfs.cpio
+	mkimage -A ARM -O linux -T ramdisk -C lzma -a 0 -e 0 -n "Ramdisk Image" -d ${BUILD_DIR}/initramfs.cpio.lzma ${BUILD_DIR}/uramdisk.bin
 else
 	# GZIP compression
-	rm /tmp/initramfs.cpio.gz
-	gzip -9 /tmp/initramfs.cpio
-	mkimage -A ARM -O linux -T ramdisk -C none -a 0 -e 0 -n "Ramdisk Image" -d /tmp/initramfs.cpio.gz /tmp/uramdisk.bin
+	rm ${BUILD_DIR}/initramfs.cpio.gz
+	gzip -9 ${BUILD_DIR}/initramfs.cpio
+	mkimage -A ARM -O linux -T ramdisk -C none -a 0 -e 0 -n "Ramdisk Image" -d ${BUILD_DIR}/initramfs.cpio.gz ${BUILD_DIR}/uramdisk.bin
 fi
 cd ..
 
@@ -438,24 +437,24 @@ echo "#########################################"
 echo "Create Binary-Blob"
 echo "#########################################"
 
-rm /tmp/openx32.bin
+rm ${BUILD_DIR}/openx32.bin
 # Miniloader at offset 0x000000: will be started by i.MX Serial Download Program
 
-dd if=miniloader/miniloader.bin of=/tmp/openx32.bin conv=notrunc
+dd if=miniloader/miniloader.bin of=${BUILD_DIR}/openx32.bin conv=notrunc
 # U-Boot at offset 0x0000C0: will be started by Miniloader
 
-dd if=u-boot/u-boot.bin of=/tmp/openx32.bin bs=8 seek=$((0x18)) conv=notrunc
+dd if=u-boot/u-boot.bin of=${BUILD_DIR}/openx32.bin bs=8 seek=$((0x18)) conv=notrunc
 # Linux-Kernel at offset 0x060000 (384 kiB for Miniloader + U-Boot): will be started by U-Boot
 
-dd if=/tmp/uImage of=/tmp/openx32.bin bs=512 seek=$((0x300)) conv=notrunc
+dd if=${BUILD_DIR}/uImage of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x300)) conv=notrunc
 # DeviceTreeBlob at offset 0x300000 (~3 MiB for Kernel)
 
-dd if=linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dtb of=/tmp/openx32.bin bs=512 seek=$((0x1980)) conv=notrunc
+dd if=linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dtb of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x1980)) conv=notrunc
 # InitramFS at offset 0x310000 (~64kiB for DeviceTreeBlob)
 
-dd if=/tmp/uramdisk.bin of=/tmp/openx32.bin bs=512 seek=$((0x1A00)) conv=notrunc
+dd if=${BUILD_DIR}/uramdisk.bin of=${BUILD_DIR}/openx32.bin bs=512 seek=$((0x1A00)) conv=notrunc
 
-dd if=/dev/zero of=/tmp/openx32.bin bs=1 count=100 oflag=append conv=notrunc
+dd if=/dev/zero of=${BUILD_DIR}/openx32.bin bs=1 count=100 oflag=append conv=notrunc
 
 # =================== DCP-Loader-File =======================
 echo "#########################################"
@@ -465,15 +464,13 @@ echo "#########################################"
 
 if [ "$USE_ENCRYPTION" = true ]; then
 	# creating encrypted OpenX32 DCP-Image
-	mkdir -p /tmp/openx32/binary
-	cp /tmp/openx32.bin /tmp/openx32/binary/dcpapp.bin
-	/opt/dcp-tool/dcp-tool -c /tmp/dcp_corefs_openx32.run "OpenX32 ${GITREV} ${DATE} - https://www.OpenX32.com" /tmp/openx32/
+	mkdir -p ${BUILD_DIR}/openx32/binary
+	cp ${BUILD_DIR}/openx32.bin ${BUILD_DIR}/openx32/binary/dcpapp.bin
+	/opt/dcp-tool/dcp-tool -c ${BUILD_DIR}/dcp_corefs_openx32.run "OpenX32 ${GITREV} ${DATE} - https://www.OpenX32.com" ${BUILD_DIR}/openx32/
 else
 	# creating unencrypted test-application
-	perl software/dcpapp/dcp_compiler.pl /tmp/openx32.bin:binary/dcpapp.bin /tmp/dcp_corefs_openx32.run
+	perl software/dcpapp/dcp_compiler.pl ${BUILD_DIR}/openx32.bin:binary/dcpapp.bin ${BUILD_DIR}/dcp_corefs_openx32.run
 fi
-
-cp /tmp/dcp_corefs_openx32.run build/
 
 
 echo "  ____                  __   ______ ____"
@@ -487,6 +484,6 @@ echo "       |_|    "
 echo "OpenX32 ${GITREV} ${DATE} - https://www.OpenX32.com"
 echo ""
 echo "Your version of OpenX32 is ready and it smells like fresh bread rolls. Yummie."
-echo "The image with Miniloader, u-Boot, Linux Kernel, Ramdisk and DeviceTreeBlob is stored as build/dcp_corefs_openx32.run"
+echo "The image with Miniloader, u-Boot, Linux Kernel, Ramdisk and DeviceTreeBlob is stored as ${BUILD_DIR}/dcp_corefs_openx32.run"
 
 echo ""
