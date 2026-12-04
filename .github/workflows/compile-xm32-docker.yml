@@ -14,12 +14,12 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - run:  bash compile-docker.sh
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@v4
       with:
         name: dcp_corefs_openx32_${{ github.sha }}.run
         path: build/xm32/dcp_corefs_openx32.run
-
- link:
+  link:
+    runs-on: self-hosted
     needs: build # make sure the artifacts are uploaded first
     permissions:
         contents: write # for commenting on your commit
