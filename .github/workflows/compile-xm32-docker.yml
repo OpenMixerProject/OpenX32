@@ -18,3 +18,15 @@ jobs:
       with:
         name: dcp_corefs_openx32_${{ github.sha }}.run
         path: build/xm32/dcp_corefs_openx32.run
+
+ link:
+    needs: build # make sure the artifacts are uploaded first
+    permissions:
+        contents: write # for commenting on your commit
+        pull-requests: write # for commenting on your pr
+    steps:
+      - uses: beni69/artifact-link@v1
+        with:
+          token: ${{ github.token }}
+          summary: false # do not post links as gh workflow summary
+          
