@@ -17,4 +17,4 @@ jobs:
     - uses: actions/upload-artifact@v7
       with:
         name: dcp_corefs_openx32_${{ github.sha }}.run
-        path: build/dcp_corefs_openx32.run
+        path: build/xm32/dcp_corefs_openx32.run
