@@ -100,7 +100,7 @@ echo "Create directories / copy initramfs_root"
 echo "#########################################"
 mkdir -p ${BUILD_DIR}/initramfs_root
 cd ${BUILD_DIR}/initramfs_root
-cp -rP ${ROOT_DIR}/initramfs_root/ ${BUILD_DIR}/initramfs_root/
+cp -vrP ${ROOT_DIR}/initramfs_root ${BUILD_DIR}
 mkdir -p dev proc sys etc mnt home usr openx32 lib
 
 
