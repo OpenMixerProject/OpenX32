@@ -95,11 +95,13 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Create directories
-mkdir -p ${BUILD_DIR}/initramfs_root/openx32
-mkdir -p ${BUILD_DIR}/initramfs_root/lib
+echo "#########################################"
+echo "Create directories / copy initramfs_root"
+echo "#########################################"
+mkdir -p ${BUILD_DIR}/initramfs_root
 cd ${BUILD_DIR}/initramfs_root
-mkdir -p dev proc sys etc mnt home usr
-
+cp -rP ${ROOT_DIR}/initramfs_root/ ${BUILD_DIR}/initramfs_root/
+mkdir -p dev proc sys etc mnt home usr openx32 lib
 
 
 # we are patching some files in the submodules to mitigate a full fork
