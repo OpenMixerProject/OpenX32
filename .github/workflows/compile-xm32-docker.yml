@@ -7,23 +7,33 @@ on:
     branches: [ "development" ]
 
 jobs:
-  build:
-
+  
+  checkout:
     runs-on: self-hosted
-
     steps:
     - uses: actions/checkout@v4
+  
+  build:
+    runs-on: self-hosted
+    needs: checkout
+    steps:
     - run:  bash compile-docker.sh
+
+  upload_artifact:
+    runs-on: self-hosted
+    needs: build
+    steps:
     - uses: actions/upload-artifact@v4
       with:
         name: dcp_corefs_openx32_${{ github.sha }}.run
         path: build/xm32/dcp_corefs_openx32.run
+  
   link:
     runs-on: self-hosted
-    needs: build # make sure the artifacts are uploaded first
+    needs: upload_artifact
     permissions:
-        contents: write # for commenting on your commit
-        pull-requests: write # for commenting on your pr
+        contents: write
+        pull-requests: write
     steps:
       - uses: beni69/artifact-link@v1
         with:
