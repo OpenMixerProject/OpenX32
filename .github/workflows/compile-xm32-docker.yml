@@ -35,7 +35,7 @@ jobs:
 
   upload_artifact:
     runs-on: self-hosted
-    needs: build
+    needs: build_openx32_image
     steps:
     - uses: actions/upload-artifact@v7
       with:
