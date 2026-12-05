@@ -25,10 +25,16 @@ jobs:
     needs: checkout
     steps:
     - run: bash OpenAudioDSP/build-dsp.sh
+  
+  copy_DSP_images:
+    runs-on: self-hosted
+    needs: [checkout, build_dsp]
+    steps:
+    - run: bash mkdir -p OpenX32/openx32 && cp OpenAudioDSP/dsp-build-output/*.ldr OpenX32/openx32/
 
   build_openx32_image:
     runs-on: self-hosted
-    needs: [checkout, build_dsp]
+    needs: [checkout, copy_DSP_images]
     steps:
     - run: bash OpenX32/compile-docker.sh
 
