@@ -106,14 +106,14 @@ mkdir -p dev proc sys etc mnt home usr
 # configuration-files
 # u-boot-configuration
 if ! diff -q ${ROOT_DIR}/files/config_uboot ${ROOT_DIR}/u-boot/.config >/dev/null 2>&1; then
-	cp ${ROOT_DIR}/files/config_uboot u-boot/.config
+	cp ${ROOT_DIR}/files/config_uboot ${ROOT_DIR}/u-boot/.config
 	echo "Update u-boot/.config (changed content)"
 else
 	echo "u-boot-config is up to date."
 fi
 
 # linux-configuration
-if ! diff -q ${ROOT_DIR}/files/config_linux linux/.config >/dev/null 2>&1; then
+if ! diff -q ${ROOT_DIR}/files/config_linux ${ROOT_DIR}linux/.config >/dev/null 2>&1; then
 	cp ${ROOT_DIR}/files/config_linux ${ROOT_DIR}/linux/.config
 	echo "Update linux/.config (changed content)"
 else
