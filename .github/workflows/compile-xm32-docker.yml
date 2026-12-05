@@ -11,19 +11,33 @@ jobs:
   checkout:
     runs-on: self-hosted
     steps:
-    - uses: actions/checkout@v4
-  
-  build:
+    - uses: actions/checkout@v7
+
+  checkout-dsp:
     runs-on: self-hosted
-    needs: checkout
     steps:
-    - run:  bash compile-docker.sh
+    - uses: actions/checkout@v7
+      with:
+        repository: 'OpenMixerProject/OpenAudioDSP'
+        ref: 'main'
+  
+  build_dsp:
+    runs-on: self-hosted
+    needs: checkout-dsp
+    steps:
+    - run: build-dsp.sh
+
+  build_openx32_image:
+    runs-on: self-hosted
+    needs: checkout build_dsp
+    steps:
+    - run: bash compile-docker.sh
 
   upload_artifact:
     runs-on: self-hosted
     needs: build
     steps:
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: dcp_corefs_openx32_${{ github.sha }}.run
         path: build/xm32/dcp_corefs_openx32.run
