@@ -30,7 +30,7 @@ jobs:
     runs-on: self-hosted
     needs: [checkout, build_dsp]
     steps:
-    - run: mkdir -p OpenX32/openx32 && cp OpenAudioDSP/dsp-build-output/*.ldr OpenX32/openx32/
+    - run: mkdir -p OpenX32/initramfs_root/openx32 && cp -v OpenAudioDSP/dsp-build-output/*.ldr OpenX32/initramfs_root/openx32/
 
   build_openx32_image:
     runs-on: self-hosted
