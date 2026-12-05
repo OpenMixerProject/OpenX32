@@ -282,47 +282,47 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 
 	make PROGRAMS="dropbear dbclient dropbearkey dropbearconvert scp" MULTI=1 SCPPROGRESS=1
 	cp dropbearmulti ../bin/
-	cd ..
 
 	echo "#########################################"
 	echo "Compile libvncserver"
 	echo "#########################################"
 	
-        cd libvncserver
+        cd ${ROOT_DIR}/software/libvncserver
         rm -r build
         mkdir build && cd build
 	if [ "$COMPILE_MUSL" = true ]; then
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_musl_toolchain.cmake \
+	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_musl_toolchain.cmake \
         	        -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	else
-       		cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_toolchain.cmake \
+       		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_toolchain.cmake \
 	               -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	fi
         cmake --build .
         make -j$(nproc)
-        cd ../..
 
 	echo "#########################################"
 	echo "Compile framebuffer-vncserver"
 	echo "#########################################"
 
-        cd framebuffer-vncserver
+        cd ${ROOT_DIR}/software/framebuffer-vncserver
         rm -r build
         mkdir -p build && cd build
-	VNC_LIB_ROOT=$(pwd)/../../libvncserver
+	VNC_LIB_ROOT=${ROOT_DIR}/software/libvncserver
 	if [ "$COMPILE_MUSL" = true ]; then
 	        ZLIB_LIB_PATH=${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi/lib
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=../../files/framebuffer-vncserver_musl.cmake \
+	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver_musl.cmake \
 		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
 	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
 	            -DCMAKE_BUILD_TYPE=Release \
 	            -DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
 	            -DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
 	            -DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
+	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl" \
+				-DCROSS_COMPILE_PREFIX="${BUILD_DIR}/opt/cross/bin/arm-openwrt-linux-muslgnueabi-" \
+				-DCMAKE_SYSROOT="${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi"
 	else
 	        ZLIB_LIB_PATH=/usr/lib/arm-linux-gnueabi
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=$(pwd)/../../../files/framebuffer-vncserver.cmake \
+	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver.cmake \
 		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
 	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
 	            -DCMAKE_BUILD_TYPE=Release \
@@ -332,10 +332,6 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
 	fi
         make -j$(nproc)
-        cd ../..
-
-	# exit software-directory
-	cd ..
 fi
 
 

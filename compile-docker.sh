@@ -42,6 +42,7 @@ RUN dpkg --add-architecture armel \
             llvm \
             fakeroot \
             build-essential \
+            cmake \
             devscripts \
             gcc-arm-none-eabi \
             binutils-arm-none-eabi \
