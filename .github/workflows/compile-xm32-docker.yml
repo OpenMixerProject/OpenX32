@@ -12,26 +12,25 @@ jobs:
     runs-on: self-hosted
     steps:
     - uses: actions/checkout@v7
-
-  checkout-dsp:
-    runs-on: self-hosted
-    steps:
+      with:
+        path: 'OpenX32'
     - uses: actions/checkout@v7
       with:
         repository: 'OpenMixerProject/OpenAudioDSP'
         ref: 'main'
+        path: 'OpenAudioDSP'
   
   build_dsp:
     runs-on: self-hosted
-    needs: checkout-dsp
+    needs: checkout
     steps:
-    - run: build-dsp.sh
+    - run: bash OpenAudioDSP/build-dsp.sh
 
   build_openx32_image:
     runs-on: self-hosted
     needs: [checkout, build_dsp]
     steps:
-    - run: bash compile-docker.sh
+    - run: bash OpenX32/compile-docker.sh
 
   upload_artifact:
     runs-on: self-hosted
