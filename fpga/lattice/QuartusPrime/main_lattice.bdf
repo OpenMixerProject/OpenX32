@@ -854,7 +854,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 456 3664 472)
+	(rect 3488 520 3664 536)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_BCLK" (rect 90 0 156 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -870,7 +870,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 472 3664 488)
+	(rect 3488 536 3664 552)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_FSYNC" (rect 90 0 165 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -950,7 +950,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3512 376 3688 392)
+	(rect 3512 360 3688 376)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DA_MCLK" (rect 90 0 143 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -966,7 +966,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3512 392 3688 408)
+	(rect 3512 376 3688 392)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DA_BCLK" (rect 90 0 140 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -982,7 +982,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3512 408 3688 424)
+	(rect 3552 416 3728 432)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DA_FSYNC" (rect 90 0 150 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1190,7 +1190,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 576 3664 592)
+	(rect 3488 624 3664 640)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DSP_DIN0" (rect 90 0 145 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1206,7 +1206,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 592 3664 608)
+	(rect 3488 640 3664 656)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DSP_DIN1" (rect 90 0 145 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1222,7 +1222,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 608 3664 624)
+	(rect 3488 656 3664 672)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DSP_DIN2" (rect 90 0 145 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1238,7 +1238,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 624 3664 640)
+	(rect 3488 672 3664 688)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DSP_DIN3" (rect 90 0 145 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1254,7 +1254,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 640 3664 656)
+	(rect 3488 688 3664 704)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DSP_DINAUX" (rect 90 0 161 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1270,7 +1270,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 488 3664 504)
+	(rect 3488 552 3664 568)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_OUT0" (rect 90 0 158 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1286,7 +1286,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 504 3664 520)
+	(rect 3488 568 3664 584)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_OUT1" (rect 90 0 158 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1302,7 +1302,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 520 3664 536)
+	(rect 3488 584 3664 600)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_OUT2" (rect 90 0 158 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1318,7 +1318,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3488 536 3664 552)
+	(rect 3488 600 3664 616)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "CARD_OUT3" (rect 90 0 158 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1334,7 +1334,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3192 416 3368 432)
+	(rect 3144 408 3320 424)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "AUX_DA" (rect 90 0 136 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1350,7 +1350,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3192 384 3368 400)
+	(rect 3144 376 3320 392)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DA_DATA1" (rect 90 0 150 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -1366,7 +1366,7 @@ on the Quartus Prime software download page.
 )
 (pin
 	(output)
-	(rect 3192 400 3368 416)
+	(rect 3144 392 3320 408)
 	(text "OUTPUT" (rect 1 0 39 9)(font "Arial" (font_size 6)))
 	(text "DA_DATA0" (rect 90 0 150 11)(font "Intel Clear" ))
 	(pt 0 8)
@@ -5546,6 +5546,42 @@ on the Quartus Prime software download page.
 		(rectangle (rect 16 16 184 128))
 	)
 )
+(symbol
+	(rect 3408 392 3544 504)
+	(text "audioclk_fix" (rect 5 0 64 10)(font "Arial" ))
+	(text "inst6" (rect 8 96 30 106)(font "DejaVu Sans Condensed" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 14 10)(font "Arial" ))
+		(text "clk" (rect 21 27 35 37)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "bclk" (rect 0 0 20 10)(font "Arial" ))
+		(text "bclk" (rect 21 43 41 53)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "fs_i" (rect 0 0 18 10)(font "Arial" ))
+		(text "fs_i" (rect 21 59 39 69)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64))
+	)
+	(port
+		(pt 136 32)
+		(output)
+		(text "fs_o" (rect 0 0 22 10)(font "Arial" ))
+		(text "fs_o" (rect 97 27 119 37)(font "Arial" ))
+		(line (pt 136 32)(pt 120 32))
+	)
+	(drawing
+		(rectangle (rect 16 16 120 96))
+	)
+)
 (connector
 	(pt 1672 896)
 	(pt 1744 896)
@@ -6039,68 +6075,6 @@ on the Quartus Prime software download page.
 	(bus)
 )
 (connector
-	(text "tdm_output[0]" (rect 3114 384 3181 394)(font "DejaVu Sans Condensed" ))
-	(pt 3104 392)
-	(pt 3192 392)
-)
-(connector
-	(text "tdm_output[1]" (rect 3114 400 3181 410)(font "DejaVu Sans Condensed" ))
-	(pt 3104 408)
-	(pt 3192 408)
-)
-(connector
-	(pt 3464 400)
-	(pt 3464 384)
-)
-(connector
-	(pt 3464 384)
-	(pt 3512 384)
-)
-(connector
-	(text "tdm_fs" (rect 3386 400 3419 411)(font "Intel Clear" ))
-	(pt 3376 416)
-	(pt 3512 416)
-)
-(connector
-	(text "clk_12_288MHz" (rect 3386 384 3462 395)(font "Intel Clear" ))
-	(pt 3376 400)
-	(pt 3464 400)
-)
-(connector
-	(pt 3464 400)
-	(pt 3512 400)
-)
-(connector
-	(text "tdm_output[8]" (rect 3114 416 3181 426)(font "DejaVu Sans Condensed" ))
-	(pt 3104 424)
-	(pt 3192 424)
-)
-(connector
-	(text "tdm_output[9]" (rect 3410 576 3477 586)(font "DejaVu Sans Condensed" ))
-	(pt 3400 584)
-	(pt 3488 584)
-)
-(connector
-	(text "tdm_output[10]" (rect 3410 592 3483 602)(font "DejaVu Sans Condensed" ))
-	(pt 3400 600)
-	(pt 3488 600)
-)
-(connector
-	(text "tdm_output[11]" (rect 3410 608 3483 618)(font "DejaVu Sans Condensed" ))
-	(pt 3400 616)
-	(pt 3488 616)
-)
-(connector
-	(text "tdm_output[12]" (rect 3410 624 3483 634)(font "DejaVu Sans Condensed" ))
-	(pt 3400 632)
-	(pt 3488 632)
-)
-(connector
-	(text "tdm_output[13]" (rect 3410 640 3483 650)(font "DejaVu Sans Condensed" ))
-	(pt 3400 648)
-	(pt 3488 648)
-)
-(connector
 	(text "clk_12_288MHz" (rect 66 688 142 699)(font "Intel Clear" ))
 	(pt 56 704)
 	(pt 152 704)
@@ -6464,36 +6438,6 @@ on the Quartus Prime software download page.
 	(text "pll_locked" (rect 634 96 680 106)(font "DejaVu Sans Condensed" ))
 	(pt 624 104)
 	(pt 704 104)
-)
-(connector
-	(text "clk_12_288MHz" (rect 3410 448 3486 459)(font "Intel Clear" ))
-	(pt 3488 464)
-	(pt 3400 464)
-)
-(connector
-	(text "tdm_fs" (rect 3410 464 3443 475)(font "Intel Clear" ))
-	(pt 3488 480)
-	(pt 3400 480)
-)
-(connector
-	(text "tdm_output[4]" (rect 3410 488 3477 498)(font "DejaVu Sans Condensed" ))
-	(pt 3488 496)
-	(pt 3400 496)
-)
-(connector
-	(text "tdm_output[5]" (rect 3410 504 3477 514)(font "DejaVu Sans Condensed" ))
-	(pt 3488 512)
-	(pt 3400 512)
-)
-(connector
-	(text "tdm_output[6]" (rect 3410 520 3477 530)(font "DejaVu Sans Condensed" ))
-	(pt 3488 528)
-	(pt 3400 528)
-)
-(connector
-	(text "tdm_output[7]" (rect 3410 536 3477 546)(font "DejaVu Sans Condensed" ))
-	(pt 3488 544)
-	(pt 3400 544)
 )
 (connector
 	(text "clk_16MHz" (rect 1202 48 1255 59)(font "Intel Clear" ))
@@ -7561,10 +7505,115 @@ on the Quartus Prime software download page.
 	(pt 2960 1688)
 	(pt 3072 1688)
 )
+(connector
+	(text "tdm_output[9]" (rect 3410 624 3477 634)(font "DejaVu Sans Condensed" ))
+	(pt 3400 632)
+	(pt 3488 632)
+)
+(connector
+	(text "tdm_output[10]" (rect 3410 640 3483 650)(font "DejaVu Sans Condensed" ))
+	(pt 3400 648)
+	(pt 3488 648)
+)
+(connector
+	(text "tdm_output[11]" (rect 3410 656 3483 666)(font "DejaVu Sans Condensed" ))
+	(pt 3400 664)
+	(pt 3488 664)
+)
+(connector
+	(text "tdm_output[12]" (rect 3410 672 3483 682)(font "DejaVu Sans Condensed" ))
+	(pt 3400 680)
+	(pt 3488 680)
+)
+(connector
+	(text "tdm_output[13]" (rect 3410 688 3483 698)(font "DejaVu Sans Condensed" ))
+	(pt 3400 696)
+	(pt 3488 696)
+)
+(connector
+	(text "clk_12_288MHz" (rect 3410 512 3486 523)(font "Intel Clear" ))
+	(pt 3488 528)
+	(pt 3400 528)
+)
+(connector
+	(text "tdm_fs" (rect 3410 528 3443 539)(font "Intel Clear" ))
+	(pt 3488 544)
+	(pt 3400 544)
+)
+(connector
+	(text "tdm_output[4]" (rect 3410 552 3477 562)(font "DejaVu Sans Condensed" ))
+	(pt 3488 560)
+	(pt 3400 560)
+)
+(connector
+	(text "tdm_output[5]" (rect 3410 568 3477 578)(font "DejaVu Sans Condensed" ))
+	(pt 3488 576)
+	(pt 3400 576)
+)
+(connector
+	(text "tdm_output[6]" (rect 3410 584 3477 594)(font "DejaVu Sans Condensed" ))
+	(pt 3488 592)
+	(pt 3400 592)
+)
+(connector
+	(text "tdm_output[7]" (rect 3410 600 3477 610)(font "DejaVu Sans Condensed" ))
+	(pt 3488 608)
+	(pt 3400 608)
+)
+(connector
+	(pt 3464 384)
+	(pt 3464 368)
+)
+(connector
+	(pt 3464 368)
+	(pt 3512 368)
+)
+(connector
+	(text "clk_12_288MHz" (rect 3386 376 3462 387)(font "Intel Clear" ))
+	(pt 3376 384)
+	(pt 3464 384)
+)
+(connector
+	(pt 3464 384)
+	(pt 3512 384)
+)
+(connector
+	(text "tdm_output[0]" (rect 3066 376 3133 386)(font "DejaVu Sans Condensed" ))
+	(pt 3056 384)
+	(pt 3144 384)
+)
+(connector
+	(text "tdm_output[1]" (rect 3066 392 3133 402)(font "DejaVu Sans Condensed" ))
+	(pt 3056 400)
+	(pt 3144 400)
+)
+(connector
+	(text "tdm_output[8]" (rect 3066 408 3133 418)(font "DejaVu Sans Condensed" ))
+	(pt 3056 416)
+	(pt 3144 416)
+)
+(connector
+	(text "clk_24_576MHz" (rect 3354 416 3425 426)(font "DejaVu Sans Condensed" ))
+	(pt 3344 424)
+	(pt 3408 424)
+)
+(connector
+	(text "clk_12_288MHz" (rect 3354 432 3425 442)(font "DejaVu Sans Condensed" ))
+	(pt 3344 440)
+	(pt 3408 440)
+)
+(connector
+	(text "tdm_fs" (rect 3354 448 3387 459)(font "Intel Clear" ))
+	(pt 3344 456)
+	(pt 3408 456)
+)
+(connector
+	(pt 3544 424)
+	(pt 3552 424)
+)
 (junction (pt 1672 848))
 (junction (pt 1560 104))
 (junction (pt 1560 120))
-(junction (pt 3464 400))
 (junction (pt 136 640))
 (junction (pt 136 408))
 (junction (pt 136 464))
@@ -7574,6 +7623,7 @@ on the Quartus Prime software download page.
 (junction (pt 1976 832))
 (junction (pt 3352 272))
 (junction (pt 3352 264))
+(junction (pt 3464 384))
 (text "PLL Configuration" (rect 48 16 147 29)(font "Intel Clear" (color 255 0 0)(font_size 8)))
 (text "UART to i.MX25 (UART-Communication to Boards)" (rect 3064 16 3344 29)(font "Intel Clear" (color 255 0 0)(font_size 8)))
 (text "AUX Config" (rect 1784 16 1847 29)(font "Intel Clear" (color 255 0 0)(font_size 8)))

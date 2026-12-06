@@ -61,7 +61,6 @@
         <signal name="tdm_output(7)" />
         <signal name="DA_MCLK" />
         <signal name="DA_BCLK" />
-        <signal name="DA_FSYNC" />
         <signal name="tdm_output(25:0)" />
         <signal name="DA_DATA0" />
         <signal name="DA_DATA1" />
@@ -318,6 +317,7 @@
         <signal name="XLXN_4536(623:0)" />
         <signal name="clk_3_072MHz" />
         <signal name="clk_6_144MHz" />
+        <signal name="DA_FSYNC" />
         <port polarity="Output" name="PLL_nCS" />
         <port polarity="Output" name="PLL_CDATA" />
         <port polarity="Output" name="PLL_CCLK" />
@@ -340,7 +340,6 @@
         <port polarity="Output" name="CARD_OUT3" />
         <port polarity="Output" name="DA_MCLK" />
         <port polarity="Output" name="DA_BCLK" />
-        <port polarity="Output" name="DA_FSYNC" />
         <port polarity="Output" name="DA_DATA0" />
         <port polarity="Output" name="DA_DATA1" />
         <port polarity="Output" name="AUX_DA" />
@@ -429,6 +428,7 @@
         <port polarity="Output" name="aes50b_rmii_tx_en_out" />
         <port polarity="Output" name="aes50b_rmii_txd_0_out" />
         <port polarity="Output" name="aes50b_rmii_txd_1_out" />
+        <port polarity="Output" name="DA_FSYNC" />
         <blockdef name="cs42438_config">
             <timestamp>2025-7-26T21:55:16</timestamp>
             <rect width="256" x="64" y="-320" height="320" />
@@ -841,6 +841,14 @@
             <rect width="64" x="704" y="-316" height="24" />
             <line x2="768" y1="-304" y2="-304" x1="704" />
         </blockdef>
+        <blockdef name="audioclk_fix">
+            <timestamp>2026-12-6T21:40:38</timestamp>
+            <rect width="256" x="64" y="-192" height="192" />
+            <line x2="0" y1="-160" y2="-160" x1="64" />
+            <line x2="0" y1="-96" y2="-96" x1="64" />
+            <line x2="0" y1="-32" y2="-32" x1="64" />
+            <line x2="384" y1="-160" y2="-160" x1="320" />
+        </blockdef>
         <block symbolname="cs2000cp_config" name="XLXI_126">
             <blockpin signalname="clk_16MHz" name="clk" />
             <blockpin signalname="pripll_rst" name="i_start" />
@@ -993,10 +1001,6 @@
         <block symbolname="buf" name="XLXI_97">
             <blockpin signalname="clk_12_288MHz" name="I" />
             <blockpin signalname="DA_BCLK" name="O" />
-        </block>
-        <block symbolname="buf" name="XLXI_98">
-            <blockpin signalname="tdm_fs" name="I" />
-            <blockpin signalname="DA_FSYNC" name="O" />
         </block>
         <block symbolname="buf" name="XLXI_944">
             <blockpin signalname="tdm_output(1)" name="I" />
@@ -1636,6 +1640,12 @@
             <blockpin signalname="aes50b_tdm_out(0)" name="I" />
             <blockpin signalname="tdm_input(20)" name="O" />
         </block>
+        <block symbolname="audioclk_fix" name="XLXI_1874">
+            <blockpin signalname="clk_24_576MHz" name="clk" />
+            <blockpin signalname="clk_12_288MHz" name="bclk" />
+            <blockpin signalname="tdm_fs" name="fs_i" />
+            <blockpin signalname="DA_FSYNC" name="fs_o" />
+        </block>
     </netlist>
     <sheet sheetnum="1" width="7609" height="5382">
         <attr value="CM" name="LengthUnitName" />
@@ -1943,7 +1953,6 @@
         </branch>
         <instance x="7120" y="944" name="XLXI_96" orien="R0" />
         <instance x="7120" y="1024" name="XLXI_97" orien="R0" />
-        <instance x="7120" y="1104" name="XLXI_98" orien="R0" />
         <branch name="clk_12_288MHz">
             <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="7024" y="912" type="branch" />
             <wire x2="7024" y1="912" y2="912" x1="6928" />
@@ -1954,19 +1963,11 @@
             <wire x2="7024" y1="992" y2="992" x1="6928" />
             <wire x2="7120" y1="992" y2="992" x1="7024" />
         </branch>
-        <branch name="tdm_fs">
-            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="7008" y="1072" type="branch" />
-            <wire x2="7008" y1="1072" y2="1072" x1="6928" />
-            <wire x2="7120" y1="1072" y2="1072" x1="7008" />
-        </branch>
         <branch name="DA_MCLK">
             <wire x2="7376" y1="912" y2="912" x1="7344" />
         </branch>
         <branch name="DA_BCLK">
             <wire x2="7376" y1="992" y2="992" x1="7344" />
-        </branch>
-        <branch name="DA_FSYNC">
-            <wire x2="7376" y1="1072" y2="1072" x1="7344" />
         </branch>
         <branch name="tdm_output(25:0)">
             <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="6352" y="1280" type="branch" />
@@ -2055,7 +2056,6 @@
         <iomarker fontsize="28" x="6528" y="1776" name="CARD_OUT3" orien="R0" />
         <iomarker fontsize="28" x="7376" y="912" name="DA_MCLK" orien="R0" />
         <iomarker fontsize="28" x="7376" y="992" name="DA_BCLK" orien="R0" />
-        <iomarker fontsize="28" x="7376" y="1072" name="DA_FSYNC" orien="R0" />
         <iomarker fontsize="28" x="6528" y="992" name="DA_DATA0" orien="R0" />
         <iomarker fontsize="28" x="6528" y="912" name="DA_DATA1" orien="R0" />
         <iomarker fontsize="28" x="6528" y="1072" name="AUX_DA" orien="R0" />
@@ -3423,6 +3423,27 @@
             <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="304" y="2352" type="branch" />
             <wire x2="304" y1="2352" y2="2352" x1="224" />
             <wire x2="368" y1="2352" y2="2352" x1="304" />
+        </branch>
+        <branch name="tdm_fs">
+            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="6832" y="1360" type="branch" />
+            <wire x2="6832" y1="1360" y2="1360" x1="6752" />
+            <wire x2="6944" y1="1360" y2="1360" x1="6832" />
+        </branch>
+        <branch name="DA_FSYNC">
+            <wire x2="7376" y1="1232" y2="1232" x1="7328" />
+        </branch>
+        <instance x="6944" y="1392" name="XLXI_1874" orien="R0">
+        </instance>
+        <iomarker fontsize="28" x="7376" y="1232" name="DA_FSYNC" orien="R0" />
+        <branch name="clk_12_288MHz">
+            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="6864" y="1296" type="branch" />
+            <wire x2="6864" y1="1296" y2="1296" x1="6752" />
+            <wire x2="6944" y1="1296" y2="1296" x1="6864" />
+        </branch>
+        <branch name="clk_24_576MHz">
+            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="6864" y="1232" type="branch" />
+            <wire x2="6864" y1="1232" y2="1232" x1="6752" />
+            <wire x2="6944" y1="1232" y2="1232" x1="6864" />
         </branch>
     </sheet>
 </drawing>

@@ -15,7 +15,7 @@
 
 -- PROGRAM		"Quartus Prime"
 -- VERSION		"Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
--- CREATED		"Thu Nov 26 15:17:06 2026"
+-- CREATED		"Sun Dec  6 22:19:55 2026"
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all; 
@@ -449,6 +449,14 @@ GENERIC (ADDR_WIDTH : INTEGER;
 		 ram_data : IN STD_LOGIC_VECTOR(23 DOWNTO 0);
 		 channel_idx_out : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
 		 data_out : OUT STD_LOGIC_VECTOR(623 DOWNTO 0)
+	);
+END COMPONENT;
+
+COMPONENT audioclk_fix
+	PORT(clk : IN STD_LOGIC;
+		 bclk : IN STD_LOGIC;
+		 fs_i : IN STD_LOGIC;
+		 fs_o : OUT STD_LOGIC
 	);
 END COMPONENT;
 
@@ -1058,6 +1066,13 @@ tdm_input(15) <= aes50a_tdm_out(1);
 tdm_input(16) <= aes50a_tdm_out(2);
 
 
+
+b2v_inst6 : audioclk_fix
+PORT MAP(clk => clk_24_576MHz,
+		 bclk => clk_12_288MHz,
+		 fs_i => tdm_fs,
+		 fs_o => DA_FSYNC);
+
 tdm_input(17) <= aes50a_tdm_out(3);
 
 
@@ -1199,7 +1214,6 @@ D_CLK2 <= clk_3_072MHz;
 D_FS2 <= tdm_fs;
 DA_MCLK <= clk_12_288MHz;
 DA_BCLK <= clk_12_288MHz;
-DA_FSYNC <= tdm_fs;
 AUX_MCLK <= clk_12_288MHz;
 AUX_BCLK <= clk_12_288MHz;
 AUX_FSYNC <= tdm_fs;
@@ -1233,14 +1247,14 @@ aes50_fs_mode(0) <= '1';
 aes50_fs_mode(1) <= '0';
 aes50_sys_mode(1) <= '1';
 aes50_sys_mode(0) <= '0';
-aes50a_phy_clk_data(0) <= '1';
 aes50a_phy_clk_data(1) <= '0';
+aes50a_phy_clk_data(0) <= '1';
 aes50a_rmii_rxd_in(0) <= aes50a_rmii_crs_dv_in;
 aes50a_rmii_rxd_in(1) <= aes50a_rmii_rxd_0_in;
 aes50a_rmii_rxd_in(2) <= aes50a_rmii_rxd_1_in;
 aes50a_tdm_in(6) <= '0';
-aes50b_phy_clk_data(0) <= '1';
 aes50b_phy_clk_data(1) <= '0';
+aes50b_phy_clk_data(0) <= '1';
 aes50b_rmii_rxd_in(0) <= aes50b_rmii_crs_dv_in;
 aes50b_rmii_rxd_in(1) <= aes50b_rmii_rxd_0_in;
 aes50b_rmii_rxd_in(2) <= aes50b_rmii_rxd_1_in;

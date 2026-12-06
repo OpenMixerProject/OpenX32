@@ -7,7 +7,7 @@
 -- \   \   \/     Version : 14.7
 --  \   \         Application : sch2hdl
 --  /   /         Filename : main.vhf
--- /___/   /\     Timestamp : 11/26/2026 15:21:14
+-- /___/   /\     Timestamp : 12/06/2026 22:42:50
 -- \   \  /  \ 
 --  \___\/\___\ 
 --
@@ -578,6 +578,13 @@ architecture BEHAVIORAL of main is
             downto 0));
    end component;
    
+   component audioclk_fix
+      port ( clk  : in    std_logic; 
+             bclk : in    std_logic; 
+             fs_i : in    std_logic; 
+             fs_o : out   std_logic);
+   end component;
+   
 begin
    XLXI_53 : audioclk
       port map (fs_x_1024_i=>clk_49_152MHz,
@@ -606,10 +613,6 @@ begin
    XLXI_97 : BUF
       port map (I=>clk_12_288MHz,
                 O=>DA_BCLK);
-   
-   XLXI_98 : BUF
-      port map (I=>tdm_fs,
-                O=>DA_FSYNC);
    
    XLXI_109 : BUF
       port map (I=>imx25_uart3_txd,
@@ -1373,6 +1376,12 @@ begin
    XLXI_1873 : BUF
       port map (I=>aes50b_tdm_out(0),
                 O=>tdm_input(20));
+   
+   XLXI_1874 : audioclk_fix
+      port map (bclk=>clk_12_288MHz,
+                clk=>clk_24_576MHz,
+                fs_i=>tdm_fs,
+                fs_o=>DA_FSYNC);
    
 end BEHAVIORAL;
 

@@ -1,0 +1,7 @@
+[Inputs]
+clk
+bclk
+fs_i
+[Outputs]
+fs_o
+[BiDir]
