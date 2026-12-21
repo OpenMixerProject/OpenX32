@@ -15,7 +15,7 @@
 
 -- PROGRAM		"Quartus Prime"
 -- VERSION		"Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
--- CREATED		"Sun Dec  6 22:19:55 2026"
+-- CREATED		"Mon Dec 21 18:33:24 2026"
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all; 
@@ -573,9 +573,9 @@ SIGNAL	SYNTHESIZED_WIRE_19 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_20 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_21 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_22 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_80 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_81 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_82 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_82 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_83 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_84 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_26 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_27 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_28 :  STD_LOGIC;
@@ -598,9 +598,9 @@ SIGNAL	SYNTHESIZED_WIRE_44 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_45 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_46 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_47 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_48 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_48 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_49 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_50 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_50 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_51 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_52 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_53 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
@@ -608,11 +608,11 @@ SIGNAL	SYNTHESIZED_WIRE_54 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_55 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_56 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_57 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_58 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_59 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_58 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_59 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_60 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_61 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_62 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_62 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_63 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_64 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_65 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
@@ -620,13 +620,15 @@ SIGNAL	SYNTHESIZED_WIRE_66 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_67 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_68 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_69 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_70 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_71 :  STD_LOGIC_VECTOR(623 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_72 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_73 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_74 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_70 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_71 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_72 :  STD_LOGIC_VECTOR(623 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_73 :  STD_LOGIC;
+SIGNAL	SYNTHESIZED_WIRE_74 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_75 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
-SIGNAL	SYNTHESIZED_WIRE_76 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_76 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_77 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_81 :  STD_LOGIC;
 
 
 BEGIN 
@@ -657,9 +659,9 @@ PORT MAP(clk => clk_24_576MHz,
 		 i_spi_ncs => SPI_nCS0,
 		 i_spi_clk => SPI_CLK,
 		 i_spi_data => SPI_MOSI,
-		 o_cfg_wr_en => SYNTHESIZED_WIRE_80,
-		 o_cfg_wr_addr => SYNTHESIZED_WIRE_81,
-		 o_cfg_wr_data => SYNTHESIZED_WIRE_82);
+		 o_cfg_wr_en => SYNTHESIZED_WIRE_82,
+		 o_cfg_wr_addr => SYNTHESIZED_WIRE_83,
+		 o_cfg_wr_data => SYNTHESIZED_WIRE_84);
 
 
 b2v_inst0 : reset
@@ -732,9 +734,9 @@ b2v_inst11 : pcm1690dac_config
 PORT MAP(clk => clk_16MHz,
 		 i_start => SYNTHESIZED_WIRE_17,
 		 i_txbusy => SYNTHESIZED_WIRE_18,
-		 o_start => SYNTHESIZED_WIRE_47,
-		 o_address => SYNTHESIZED_WIRE_48,
-		 o_data => SYNTHESIZED_WIRE_49);
+		 o_start => SYNTHESIZED_WIRE_48,
+		 o_address => SYNTHESIZED_WIRE_49,
+		 o_data => SYNTHESIZED_WIRE_50);
 
 
 b2v_inst12 : or2_gate
@@ -765,11 +767,11 @@ GENERIC MAP(ADDR_WIDTH => 8,
 			RAM_DEPTH => 256
 			)
 PORT MAP(clk => clk_24_576MHz,
-		 cfg_wr_en => SYNTHESIZED_WIRE_80,
-		 cfg_wr_addr => SYNTHESIZED_WIRE_81,
-		 cfg_wr_data => SYNTHESIZED_WIRE_82,
+		 cfg_wr_en => SYNTHESIZED_WIRE_82,
+		 cfg_wr_addr => SYNTHESIZED_WIRE_83,
+		 cfg_wr_data => SYNTHESIZED_WIRE_84,
 		 channel_idx => SYNTHESIZED_WIRE_26,
-		 read_addr => SYNTHESIZED_WIRE_74);
+		 read_addr => SYNTHESIZED_WIRE_75);
 
 
 b2v_inst16 : aes50_top
@@ -868,36 +870,44 @@ PORT MAP(clk => clk_16MHz,
 		 o_busy => SYNTHESIZED_WIRE_0);
 
 
+SYNTHESIZED_WIRE_81 <= NOT(clk_50MHz);
+
+
+
+SYNTHESIZED_WIRE_47 <= NOT(clk_50MHz);
+
+
+
 b2v_inst22 : tdm_demux
 PORT MAP(bclk => clk_12_288MHz,
 		 fsync => tdm_fs,
 		 data_in => audio_output(71 DOWNTO 48),
-		 ch1_out => SYNTHESIZED_WIRE_50,
-		 ch2_out => SYNTHESIZED_WIRE_51,
-		 ch3_out => SYNTHESIZED_WIRE_52,
-		 ch4_out => SYNTHESIZED_WIRE_53,
-		 ch5_out => SYNTHESIZED_WIRE_54,
-		 ch6_out => SYNTHESIZED_WIRE_55,
-		 ch7_out => SYNTHESIZED_WIRE_56,
-		 ch8_out => SYNTHESIZED_WIRE_57);
+		 ch1_out => SYNTHESIZED_WIRE_51,
+		 ch2_out => SYNTHESIZED_WIRE_52,
+		 ch3_out => SYNTHESIZED_WIRE_53,
+		 ch4_out => SYNTHESIZED_WIRE_54,
+		 ch5_out => SYNTHESIZED_WIRE_55,
+		 ch6_out => SYNTHESIZED_WIRE_56,
+		 ch7_out => SYNTHESIZED_WIRE_57,
+		 ch8_out => SYNTHESIZED_WIRE_58);
 
 
 b2v_inst23 : tdm_demux
 PORT MAP(bclk => clk_12_288MHz,
 		 fsync => tdm_fs,
 		 data_in => audio_output(95 DOWNTO 72),
-		 ch1_out => SYNTHESIZED_WIRE_62,
-		 ch2_out => SYNTHESIZED_WIRE_63,
-		 ch3_out => SYNTHESIZED_WIRE_64,
-		 ch4_out => SYNTHESIZED_WIRE_65,
-		 ch5_out => SYNTHESIZED_WIRE_66,
-		 ch6_out => SYNTHESIZED_WIRE_67,
-		 ch7_out => SYNTHESIZED_WIRE_68,
-		 ch8_out => SYNTHESIZED_WIRE_69);
+		 ch1_out => SYNTHESIZED_WIRE_63,
+		 ch2_out => SYNTHESIZED_WIRE_64,
+		 ch3_out => SYNTHESIZED_WIRE_65,
+		 ch4_out => SYNTHESIZED_WIRE_66,
+		 ch5_out => SYNTHESIZED_WIRE_67,
+		 ch6_out => SYNTHESIZED_WIRE_68,
+		 ch7_out => SYNTHESIZED_WIRE_69,
+		 ch8_out => SYNTHESIZED_WIRE_70);
 
 
 b2v_inst24 : aes50_rmii_rxd
-PORT MAP(clkin => clk_50MHz,
+PORT MAP(clkin => SYNTHESIZED_WIRE_47,
 		 reset => rst,
 		 datain => aes50b_rmii_rxd_in,
 		 q => aes50b_rmii_rxd);
@@ -907,9 +917,9 @@ PORT MAP(clkin => clk_50MHz,
 
 b2v_inst3 : spi_16bit_tx
 PORT MAP(clk => clk_16MHz,
-		 i_start => SYNTHESIZED_WIRE_47,
-		 i_address => SYNTHESIZED_WIRE_48,
-		 i_data => SYNTHESIZED_WIRE_49,
+		 i_start => SYNTHESIZED_WIRE_48,
+		 i_address => SYNTHESIZED_WIRE_49,
+		 i_data => SYNTHESIZED_WIRE_50,
 		 o_nCS => AUX_DA_nCS,
 		 o_cclk => SYNTHESIZED_WIRE_20,
 		 o_cdata => SYNTHESIZED_WIRE_22,
@@ -936,28 +946,28 @@ GENERIC MAP(AES3_PREAMBLE_X => "10010011",
 			FRAME_COUNTER_RESET => "101111111"
 			)
 PORT MAP(bit_clock => clk_24_576MHz,
-		 ch1 => SYNTHESIZED_WIRE_50,
-		 ch2 => SYNTHESIZED_WIRE_51,
-		 ch3 => SYNTHESIZED_WIRE_52,
-		 ch4 => SYNTHESIZED_WIRE_53,
-		 ch5 => SYNTHESIZED_WIRE_54,
-		 ch6 => SYNTHESIZED_WIRE_55,
-		 ch7 => SYNTHESIZED_WIRE_56,
-		 ch8 => SYNTHESIZED_WIRE_57,
+		 ch1 => SYNTHESIZED_WIRE_51,
+		 ch2 => SYNTHESIZED_WIRE_52,
+		 ch3 => SYNTHESIZED_WIRE_53,
+		 ch4 => SYNTHESIZED_WIRE_54,
+		 ch5 => SYNTHESIZED_WIRE_55,
+		 ch6 => SYNTHESIZED_WIRE_56,
+		 ch7 => SYNTHESIZED_WIRE_57,
+		 ch8 => SYNTHESIZED_WIRE_58,
 		 ultranet_out_p => P16_A_TXP,
 		 ultranet_out_m => P16_A_TXM);
 
 
 b2v_inst4 : spi_tx
 PORT MAP(clk => clk_16MHz,
-		 i_start => SYNTHESIZED_WIRE_58,
-		 i_address => SYNTHESIZED_WIRE_59,
-		 i_data => SYNTHESIZED_WIRE_60,
-		 i_map => SYNTHESIZED_WIRE_61,
+		 i_start => SYNTHESIZED_WIRE_59,
+		 i_address => SYNTHESIZED_WIRE_60,
+		 i_data => SYNTHESIZED_WIRE_61,
+		 i_map => SYNTHESIZED_WIRE_62,
 		 o_nCS => AUX_AD_nCS,
 		 o_cclk => SYNTHESIZED_WIRE_19,
 		 o_cdata => SYNTHESIZED_WIRE_21,
-		 o_busy => SYNTHESIZED_WIRE_70);
+		 o_busy => SYNTHESIZED_WIRE_71);
 
 
 b2v_inst40 : ultranet_tx
@@ -967,14 +977,14 @@ GENERIC MAP(AES3_PREAMBLE_X => "10010011",
 			FRAME_COUNTER_RESET => "101111111"
 			)
 PORT MAP(bit_clock => clk_24_576MHz,
-		 ch1 => SYNTHESIZED_WIRE_62,
-		 ch2 => SYNTHESIZED_WIRE_63,
-		 ch3 => SYNTHESIZED_WIRE_64,
-		 ch4 => SYNTHESIZED_WIRE_65,
-		 ch5 => SYNTHESIZED_WIRE_66,
-		 ch6 => SYNTHESIZED_WIRE_67,
-		 ch7 => SYNTHESIZED_WIRE_68,
-		 ch8 => SYNTHESIZED_WIRE_69,
+		 ch1 => SYNTHESIZED_WIRE_63,
+		 ch2 => SYNTHESIZED_WIRE_64,
+		 ch3 => SYNTHESIZED_WIRE_65,
+		 ch4 => SYNTHESIZED_WIRE_66,
+		 ch5 => SYNTHESIZED_WIRE_67,
+		 ch6 => SYNTHESIZED_WIRE_68,
+		 ch7 => SYNTHESIZED_WIRE_69,
+		 ch8 => SYNTHESIZED_WIRE_70,
 		 ultranet_out_p => P16_B_TXP,
 		 ultranet_out_m => P16_B_TXM);
 
@@ -994,12 +1004,12 @@ aes50a_tdm_in(3) <= tdm_output(17);
 b2v_inst5 : m8000adc_config
 PORT MAP(clk => clk_16MHz,
 		 i_start => online,
-		 i_txbusy => SYNTHESIZED_WIRE_70,
-		 o_start => SYNTHESIZED_WIRE_58,
+		 i_txbusy => SYNTHESIZED_WIRE_71,
+		 o_start => SYNTHESIZED_WIRE_59,
 		 o_done => SYNTHESIZED_WIRE_17,
-		 o_address => SYNTHESIZED_WIRE_59,
-		 o_data => SYNTHESIZED_WIRE_60,
-		 o_map => SYNTHESIZED_WIRE_61);
+		 o_address => SYNTHESIZED_WIRE_60,
+		 o_data => SYNTHESIZED_WIRE_61,
+		 o_map => SYNTHESIZED_WIRE_62);
 
 aes50a_tdm_in(4) <= tdm_output(18);
 
@@ -1021,10 +1031,10 @@ GENERIC MAP(ADDR_WIDTH => 8,
 PORT MAP(clk => clk_24_576MHz,
 		 bclk => clk_12_288MHz,
 		 fsync => tdm_fs,
-		 input_data => SYNTHESIZED_WIRE_71,
-		 o_ram_wr_en => SYNTHESIZED_WIRE_72,
-		 o_ram_data => SYNTHESIZED_WIRE_73,
-		 o_ram_write_addr => SYNTHESIZED_WIRE_75);
+		 input_data => SYNTHESIZED_WIRE_72,
+		 o_ram_wr_en => SYNTHESIZED_WIRE_73,
+		 o_ram_data => SYNTHESIZED_WIRE_74,
+		 o_ram_write_addr => SYNTHESIZED_WIRE_76);
 
 
 b2v_inst53 : audiomatrix_ram
@@ -1033,11 +1043,11 @@ GENERIC MAP(ADDR_WIDTH => 8,
 			RAM_DEPTH => 256
 			)
 PORT MAP(clk => clk_24_576MHz,
-		 wr_en => SYNTHESIZED_WIRE_72,
-		 i_data => SYNTHESIZED_WIRE_73,
-		 read_addr => SYNTHESIZED_WIRE_74,
-		 write_addr => SYNTHESIZED_WIRE_75,
-		 o_data => SYNTHESIZED_WIRE_76);
+		 wr_en => SYNTHESIZED_WIRE_73,
+		 i_data => SYNTHESIZED_WIRE_74,
+		 read_addr => SYNTHESIZED_WIRE_75,
+		 write_addr => SYNTHESIZED_WIRE_76,
+		 o_data => SYNTHESIZED_WIRE_77);
 
 
 b2v_inst54 : audiomatrix_ram_read
@@ -1049,7 +1059,7 @@ GENERIC MAP(ADDR_WIDTH => 8,
 PORT MAP(clk => clk_24_576MHz,
 		 bclk => clk_12_288MHz,
 		 fsync => tdm_fs,
-		 ram_data => SYNTHESIZED_WIRE_76,
+		 ram_data => SYNTHESIZED_WIRE_77,
 		 channel_idx_out => SYNTHESIZED_WIRE_26,
 		 data_out => audio_output);
 
@@ -1096,9 +1106,9 @@ aes50b_tdm_in(1) <= tdm_output(21);
 
 b2v_inst7 : config_rxd
 PORT MAP(clk => clk_24_576MHz,
-		 cfg_wr_en => SYNTHESIZED_WIRE_80,
-		 cfg_wr_addr => SYNTHESIZED_WIRE_81,
-		 cfg_wr_data => SYNTHESIZED_WIRE_82);
+		 cfg_wr_en => SYNTHESIZED_WIRE_82,
+		 cfg_wr_addr => SYNTHESIZED_WIRE_83,
+		 cfg_wr_data => SYNTHESIZED_WIRE_84);
 
 
 
@@ -1122,7 +1132,7 @@ GENERIC MAP(DATA_WIDTH => 24,
 PORT MAP(bclk => clk_12_288MHz,
 		 fsync => tdm_fs,
 		 tdm_in => tdm_input,
-		 data_out => SYNTHESIZED_WIRE_71);
+		 data_out => SYNTHESIZED_WIRE_72);
 
 
 aes50b_tdm_in(4) <= tdm_output(24);
@@ -1186,7 +1196,7 @@ PORT MAP(CLKI => clk_16MHz,
 
 
 b2v_inst_rmii_rxd : aes50_rmii_rxd
-PORT MAP(clkin => clk_50MHz,
+PORT MAP(clkin => SYNTHESIZED_WIRE_81,
 		 reset => rst,
 		 datain => aes50a_rmii_rxd_in,
 		 q => aes50a_rmii_rxd);
@@ -1247,14 +1257,14 @@ aes50_fs_mode(0) <= '1';
 aes50_fs_mode(1) <= '0';
 aes50_sys_mode(1) <= '1';
 aes50_sys_mode(0) <= '0';
-aes50a_phy_clk_data(1) <= '0';
-aes50a_phy_clk_data(0) <= '1';
+aes50a_phy_clk_data(0) <= '0';
+aes50a_phy_clk_data(1) <= '1';
 aes50a_rmii_rxd_in(0) <= aes50a_rmii_crs_dv_in;
 aes50a_rmii_rxd_in(1) <= aes50a_rmii_rxd_0_in;
 aes50a_rmii_rxd_in(2) <= aes50a_rmii_rxd_1_in;
 aes50a_tdm_in(6) <= '0';
-aes50b_phy_clk_data(1) <= '0';
-aes50b_phy_clk_data(0) <= '1';
+aes50b_phy_clk_data(1) <= '1';
+aes50b_phy_clk_data(0) <= '0';
 aes50b_rmii_rxd_in(0) <= aes50b_rmii_crs_dv_in;
 aes50b_rmii_rxd_in(1) <= aes50b_rmii_rxd_0_in;
 aes50b_rmii_rxd_in(2) <= aes50b_rmii_rxd_1_in;
