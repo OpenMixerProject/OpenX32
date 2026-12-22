@@ -15,7 +15,7 @@
 
 -- PROGRAM		"Quartus Prime"
 -- VERSION		"Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
--- CREATED		"Mon Dec 21 18:33:24 2026"
+-- CREATED		"Tue Dec 22 11:52:56 2026"
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all; 
@@ -63,6 +63,7 @@ ENTITY main_lattice IS
 		aes50a_rmii_crs_dv_in :  IN  STD_LOGIC;
 		aes50a_clk_a_rx_in :  IN  STD_LOGIC;
 		aes50a_clk_b_rx_in :  IN  STD_LOGIC;
+		aes50_phy_mio :  INOUT  STD_LOGIC;
 		PLL_nCS :  OUT  STD_LOGIC;
 		PLL_CCLK :  OUT  STD_LOGIC;
 		PLL_CDATA :  OUT  STD_LOGIC;
@@ -135,7 +136,8 @@ ENTITY main_lattice IS
 		aes50a_rmii_txd_0_out :  OUT  STD_LOGIC;
 		aes50a_clk_a_rx_nen_out :  OUT  STD_LOGIC;
 		aes50a_clk_b_rx_nen_out :  OUT  STD_LOGIC;
-		aes50a_rmii_clk_out :  OUT  STD_LOGIC
+		aes50a_rmii_clk_out :  OUT  STD_LOGIC;
+		aes50_phy_mdc :  OUT  STD_LOGIC
 	);
 END main_lattice;
 
@@ -195,21 +197,21 @@ GENERIC (G_FSYNC_DELAY : INTEGER;
 		 bclk_readback_i : IN STD_LOGIC;
 		 i2s_i : IN STD_LOGIC;
 		 uart_i : IN STD_LOGIC;
-		 aes_clk_ok_counter_reference_i : IN natural range 0 to 1000000;
-		 debug_out_signal_pulse_len_i : IN natural range 0 to 1000000;
-		 first_transmit_start_counter_44k1_i : IN natural range 0 to 5000000;
-		 first_transmit_start_counter_48k_i : IN natural range 0 to 5000000;
+		 aes_clk_ok_counter_reference_i : IN STD_LOGIC_VECTOR(19 DOWNTO 0);
+		 debug_out_signal_pulse_len_i : IN STD_LOGIC_VECTOR(19 DOWNTO 0);
+		 first_transmit_start_counter_44k1_i : IN STD_LOGIC_VECTOR(22 DOWNTO 0);
+		 first_transmit_start_counter_48k_i : IN STD_LOGIC_VECTOR(22 DOWNTO 0);
 		 fs_mode_i : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-		 mdix_timer_1ms_reference_i : IN natural range 0 to 100000;
-		 mult_clk625_44k1_i : IN natural;
-		 mult_clk625_48k_i : IN natural;
+		 mdix_timer_1ms_reference_i : IN STD_LOGIC_VECTOR(16 DOWNTO 0);
+		 mult_clk625_44k1_i : IN STD_LOGIC_VECTOR(30 DOWNTO 0);
+		 mult_clk625_48k_i : IN STD_LOGIC_VECTOR(30 DOWNTO 0);
 		 rmii_rxd_i : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
 		 sys_mode_i : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
 		 tdm_i : IN STD_LOGIC_VECTOR(6 DOWNTO 0);
-		 uart_clks_per_bit_i : IN natural range 0 to 65535;
-		 uart_timeout_clks_i : IN natural range 0 to 16777215;
-		 wd_aes_clk_timeout_i : IN natural range 0 to 50;
-		 wd_aes_rx_dv_timeout_i : IN natural range 0 to 20000;
+		 uart_clks_per_bit_i : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+		 uart_timeout_clks_i : IN STD_LOGIC_VECTOR(23 DOWNTO 0);
+		 wd_aes_clk_timeout_i : IN STD_LOGIC_VECTOR(5 DOWNTO 0);
+		 wd_aes_rx_dv_timeout_i : IN STD_LOGIC_VECTOR(14 DOWNTO 0);
 		 rmii_tx_en_o : OUT STD_LOGIC;
 		 phy_rst_n_o : OUT STD_LOGIC;
 		 aes50_clk_a_tx_o : OUT STD_LOGIC;
@@ -227,7 +229,7 @@ GENERIC (G_FSYNC_DELAY : INTEGER;
 		 uart_o : OUT STD_LOGIC;
 		 uart_overflow_o : OUT STD_LOGIC;
 		 dbg_o : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
-		 pll_mult_value_o : OUT natural;
+		 pll_mult_value_o : OUT STD_LOGIC_VECTOR(30 DOWNTO 0);
 		 rmii_txd_o : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
 		 tdm_o : OUT STD_LOGIC_VECTOR(6 DOWNTO 0)
 	);
@@ -287,17 +289,17 @@ COMPONENT audioclk
 END COMPONENT;
 
 COMPONENT aes50_consts
-	PORT(		 aes_clk_ok_counter_reference : OUT natural range 0 to 1000000;
-		 debug_out_signal_pulse_len : OUT natural range 0 to 1000000;
-		 first_transmit_start_counter_44k1 : OUT natural range 0 to 5000000;
-		 first_transmit_start_counter_48k : OUT natural range 0 to 5000000;
-		 mdix_timer_1ms_reference : OUT natural range 0 to 100000;
-		 mult_clk625_44k1 : OUT natural;
-		 mult_clk625_48k : OUT natural;
-		 uart_clks_per_bit : OUT natural range 0 to 65535;
-		 uart_timeout_clks : OUT natural range 0 to 16777215;
-		 wd_aes_clk_timeout : OUT natural range 0 to 50;
-		 wd_aes_rx_dv_timeout : OUT natural range 0 to 20000
+	PORT(		 aes_clk_ok_counter_reference : OUT STD_LOGIC_VECTOR(19 DOWNTO 0);
+		 debug_out_signal_pulse_len : OUT STD_LOGIC_VECTOR(19 DOWNTO 0);
+		 first_transmit_start_counter_44k1 : OUT STD_LOGIC_VECTOR(22 DOWNTO 0);
+		 first_transmit_start_counter_48k : OUT STD_LOGIC_VECTOR(22 DOWNTO 0);
+		 mdix_timer_1ms_reference : OUT STD_LOGIC_VECTOR(16 DOWNTO 0);
+		 mult_clk625_44k1 : OUT STD_LOGIC_VECTOR(30 DOWNTO 0);
+		 mult_clk625_48k : OUT STD_LOGIC_VECTOR(30 DOWNTO 0);
+		 uart_clks_per_bit : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+		 uart_timeout_clks : OUT STD_LOGIC_VECTOR(23 DOWNTO 0);
+		 wd_aes_clk_timeout : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
+		 wd_aes_rx_dv_timeout : OUT STD_LOGIC_VECTOR(14 DOWNTO 0)
 	);
 END COMPONENT;
 
@@ -335,6 +337,23 @@ COMPONENT aes50_rmii_rxd
 		 datain : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
 		 sclk : OUT STD_LOGIC;
 		 q : OUT STD_LOGIC_VECTOR(2 DOWNTO 0)
+	);
+END COMPONENT;
+
+COMPONENT phy_mdio_config
+GENERIC (G_CLKS_PER_MS : INTEGER;
+			G_MDC_HALF : INTEGER;
+			G_RESCAN_MS : INTEGER;
+			G_WAIT_MS : INTEGER
+			);
+	PORT(clk : IN STD_LOGIC;
+		 i_phy_rst_n : IN STD_LOGIC;
+		 io_mdio : INOUT STD_LOGIC;
+		 o_mdc : OUT STD_LOGIC;
+		 o_is_ksz : OUT STD_LOGIC;
+		 o_forced : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+		 o_link : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+		 o_present : OUT STD_LOGIC_VECTOR(1 DOWNTO 0)
 	);
 END COMPONENT;
 
@@ -541,6 +560,7 @@ SIGNAL	clk_50MHz :  STD_LOGIC;
 SIGNAL	clk_6_144MHz :  STD_LOGIC;
 SIGNAL	configbits :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	online :  STD_LOGIC;
+SIGNAL	phy_rst_n :  STD_LOGIC;
 SIGNAL	pll_locked :  STD_LOGIC;
 SIGNAL	pripll_rst :  STD_LOGIC;
 SIGNAL	rst :  STD_LOGIC;
@@ -556,17 +576,17 @@ SIGNAL	SYNTHESIZED_WIRE_2 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_3 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_4 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_5 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_6 :  natural range 0 to 1000000; -- aes_clk_ok_counter_reference
-SIGNAL	SYNTHESIZED_WIRE_7 :  natural range 0 to 1000000; -- debug_out_signal_pulse_len
-SIGNAL	SYNTHESIZED_WIRE_8 :  natural range 0 to 5000000; -- first_transmit_start_counter_44k1
-SIGNAL	SYNTHESIZED_WIRE_9 :  natural range 0 to 5000000; -- first_transmit_start_counter_48k
-SIGNAL	SYNTHESIZED_WIRE_10 :  natural range 0 to 100000; -- mdix_timer_1ms_reference
-SIGNAL	SYNTHESIZED_WIRE_11 :  natural; -- mult_clk625_44k1
-SIGNAL	SYNTHESIZED_WIRE_12 :  natural; -- mult_clk625_48k
-SIGNAL	SYNTHESIZED_WIRE_13 :  natural range 0 to 65535; -- uart_clks_per_bit
-SIGNAL	SYNTHESIZED_WIRE_14 :  natural range 0 to 16777215; -- uart_timeout_clks
-SIGNAL	SYNTHESIZED_WIRE_15 :  natural range 0 to 50; -- wd_aes_clk_timeout
-SIGNAL	SYNTHESIZED_WIRE_16 :  natural range 0 to 20000; -- wd_aes_rx_dv_timeout
+SIGNAL	SYNTHESIZED_WIRE_6 :  STD_LOGIC_VECTOR(19 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_7 :  STD_LOGIC_VECTOR(19 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_8 :  STD_LOGIC_VECTOR(22 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_9 :  STD_LOGIC_VECTOR(22 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_10 :  STD_LOGIC_VECTOR(16 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_11 :  STD_LOGIC_VECTOR(30 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_12 :  STD_LOGIC_VECTOR(30 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_13 :  STD_LOGIC_VECTOR(15 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_14 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_15 :  STD_LOGIC_VECTOR(5 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_16 :  STD_LOGIC_VECTOR(14 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_17 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_18 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_19 :  STD_LOGIC;
@@ -582,17 +602,17 @@ SIGNAL	SYNTHESIZED_WIRE_28 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_29 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_30 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_31 :  STD_LOGIC;
-SIGNAL	SYNTHESIZED_WIRE_32 :  natural range 0 to 1000000; -- aes_clk_ok_counter_reference
-SIGNAL	SYNTHESIZED_WIRE_33 :  natural range 0 to 1000000; -- debug_out_signal_pulse_len
-SIGNAL	SYNTHESIZED_WIRE_34 :  natural range 0 to 5000000; -- first_transmit_start_counter_44k1
-SIGNAL	SYNTHESIZED_WIRE_35 :  natural range 0 to 5000000; -- first_transmit_start_counter_48k
-SIGNAL	SYNTHESIZED_WIRE_36 :  natural range 0 to 100000; -- mdix_timer_1ms_reference
-SIGNAL	SYNTHESIZED_WIRE_37 :  natural; -- mult_clk625_44k1
-SIGNAL	SYNTHESIZED_WIRE_38 :  natural; -- mult_clk625_48k
-SIGNAL	SYNTHESIZED_WIRE_39 :  natural range 0 to 65535; -- uart_clks_per_bit
-SIGNAL	SYNTHESIZED_WIRE_40 :  natural range 0 to 16777215; -- uart_timeout_clks
-SIGNAL	SYNTHESIZED_WIRE_41 :  natural range 0 to 50; -- wd_aes_clk_timeout
-SIGNAL	SYNTHESIZED_WIRE_42 :  natural range 0 to 20000; -- wd_aes_rx_dv_timeout
+SIGNAL	SYNTHESIZED_WIRE_32 :  STD_LOGIC_VECTOR(19 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_33 :  STD_LOGIC_VECTOR(19 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_34 :  STD_LOGIC_VECTOR(22 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_35 :  STD_LOGIC_VECTOR(22 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_36 :  STD_LOGIC_VECTOR(16 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_37 :  STD_LOGIC_VECTOR(30 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_38 :  STD_LOGIC_VECTOR(30 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_39 :  STD_LOGIC_VECTOR(15 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_40 :  STD_LOGIC_VECTOR(23 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_41 :  STD_LOGIC_VECTOR(5 DOWNTO 0);
+SIGNAL	SYNTHESIZED_WIRE_42 :  STD_LOGIC_VECTOR(14 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_43 :  STD_LOGIC;
 SIGNAL	SYNTHESIZED_WIRE_44 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	SYNTHESIZED_WIRE_45 :  STD_LOGIC_VECTOR(7 DOWNTO 0);
@@ -720,7 +740,7 @@ PORT MAP(clk50_i => clk_50MHz,
 		 wd_aes_clk_timeout_i => SYNTHESIZED_WIRE_15,
 		 wd_aes_rx_dv_timeout_i => SYNTHESIZED_WIRE_16,
 		 rmii_tx_en_o => aes50a_rmii_txd(0),
-		 phy_rst_n_o => aes50a_phy_rst_n_out,
+		 phy_rst_n_o => phy_rst_n,
 		 aes50_clk_a_tx_o => aes50a_clk_a_tx_out,
 		 aes50_clk_a_tx_en_o => aes50a_clk_a_tx_en_out,
 		 aes50_clk_b_tx_o => aes50a_clk_b_tx_out,
@@ -911,6 +931,18 @@ PORT MAP(clkin => SYNTHESIZED_WIRE_47,
 		 reset => rst,
 		 datain => aes50b_rmii_rxd_in,
 		 q => aes50b_rmii_rxd);
+
+
+b2v_inst25 : phy_mdio_config
+GENERIC MAP(G_CLKS_PER_MS => 50000,
+			G_MDC_HALF => 20,
+			G_RESCAN_MS => 1000,
+			G_WAIT_MS => 10
+			)
+PORT MAP(clk => clk_50MHz,
+		 i_phy_rst_n => phy_rst_n,
+		 io_mdio => aes50_phy_mio,
+		 o_mdc => aes50_phy_mdc);
 
 
 
@@ -1249,6 +1281,7 @@ aes50b_rmii_txd_0_out <= aes50b_rmii_txd_out(1);
 aes50b_rmii_txd_1_out <= aes50b_rmii_txd_out(2);
 imx25_uart4_rxd <= aes50a_uart_tx;
 aes50a_rmii_tx_en_out <= aes50a_rmii_txd_out(0);
+aes50a_phy_rst_n_out <= phy_rst_n;
 aes50a_rmii_txd_1_out <= aes50a_rmii_txd_out(2);
 aes50a_rmii_txd_0_out <= aes50a_rmii_txd_out(1);
 aes50a_rmii_clk_out <= aes50a_phy_clk(0);

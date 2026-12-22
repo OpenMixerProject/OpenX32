@@ -15,7 +15,7 @@
 
 -- PROGRAM		"Quartus Prime"
 -- VERSION		"Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition"
--- CREATED		"Mon Dec 21 18:33:24 2026"
+-- CREATED		"Tue Dec 22 11:52:56 2026"
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.all; 
@@ -63,6 +63,7 @@ ENTITY main_lattice IS
 		aes50a_rmii_crs_dv_in :  IN  STD_LOGIC;
 		aes50a_clk_a_rx_in :  IN  STD_LOGIC;
 		aes50a_clk_b_rx_in :  IN  STD_LOGIC;
+		aes50_phy_mio :  INOUT  STD_LOGIC;
 		PLL_nCS :  OUT  STD_LOGIC;
 		PLL_CCLK :  OUT  STD_LOGIC;
 		PLL_CDATA :  OUT  STD_LOGIC;
@@ -135,7 +136,8 @@ ENTITY main_lattice IS
 		aes50a_rmii_txd_0_out :  OUT  STD_LOGIC;
 		aes50a_clk_a_rx_nen_out :  OUT  STD_LOGIC;
 		aes50a_clk_b_rx_nen_out :  OUT  STD_LOGIC;
-		aes50a_rmii_clk_out :  OUT  STD_LOGIC
+		aes50a_rmii_clk_out :  OUT  STD_LOGIC;
+		aes50_phy_mdc :  OUT  STD_LOGIC
 	);
 END main_lattice;
 
@@ -335,6 +337,23 @@ COMPONENT aes50_rmii_rxd
 		 datain : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
 		 sclk : OUT STD_LOGIC;
 		 q : OUT STD_LOGIC_VECTOR(2 DOWNTO 0)
+	);
+END COMPONENT;
+
+COMPONENT phy_mdio_config
+GENERIC (G_CLKS_PER_MS : INTEGER;
+			G_MDC_HALF : INTEGER;
+			G_RESCAN_MS : INTEGER;
+			G_WAIT_MS : INTEGER
+			);
+	PORT(clk : IN STD_LOGIC;
+		 i_phy_rst_n : IN STD_LOGIC;
+		 io_mdio : INOUT STD_LOGIC;
+		 o_mdc : OUT STD_LOGIC;
+		 o_is_ksz : OUT STD_LOGIC;
+		 o_forced : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+		 o_link : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+		 o_present : OUT STD_LOGIC_VECTOR(1 DOWNTO 0)
 	);
 END COMPONENT;
 
@@ -541,6 +560,7 @@ SIGNAL	clk_50MHz :  STD_LOGIC;
 SIGNAL	clk_6_144MHz :  STD_LOGIC;
 SIGNAL	configbits :  STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL	online :  STD_LOGIC;
+SIGNAL	phy_rst_n :  STD_LOGIC;
 SIGNAL	pll_locked :  STD_LOGIC;
 SIGNAL	pripll_rst :  STD_LOGIC;
 SIGNAL	rst :  STD_LOGIC;
@@ -720,7 +740,7 @@ PORT MAP(clk50_i => clk_50MHz,
 		 wd_aes_clk_timeout_i => SYNTHESIZED_WIRE_15,
 		 wd_aes_rx_dv_timeout_i => SYNTHESIZED_WIRE_16,
 		 rmii_tx_en_o => aes50a_rmii_txd(0),
-		 phy_rst_n_o => aes50a_phy_rst_n_out,
+		 phy_rst_n_o => phy_rst_n,
 		 aes50_clk_a_tx_o => aes50a_clk_a_tx_out,
 		 aes50_clk_a_tx_en_o => aes50a_clk_a_tx_en_out,
 		 aes50_clk_b_tx_o => aes50a_clk_b_tx_out,
@@ -911,6 +931,18 @@ PORT MAP(clkin => SYNTHESIZED_WIRE_47,
 		 reset => rst,
 		 datain => aes50b_rmii_rxd_in,
 		 q => aes50b_rmii_rxd);
+
+
+b2v_inst25 : phy_mdio_config
+GENERIC MAP(G_CLKS_PER_MS => 50000,
+			G_MDC_HALF => 20,
+			G_RESCAN_MS => 1000,
+			G_WAIT_MS => 10
+			)
+PORT MAP(clk => clk_50MHz,
+		 i_phy_rst_n => phy_rst_n,
+		 io_mdio => aes50_phy_mio,
+		 o_mdc => aes50_phy_mdc);
 
 
 
@@ -1249,6 +1281,7 @@ aes50b_rmii_txd_0_out <= aes50b_rmii_txd_out(1);
 aes50b_rmii_txd_1_out <= aes50b_rmii_txd_out(2);
 imx25_uart4_rxd <= aes50a_uart_tx;
 aes50a_rmii_tx_en_out <= aes50a_rmii_txd_out(0);
+aes50a_phy_rst_n_out <= phy_rst_n;
 aes50a_rmii_txd_1_out <= aes50a_rmii_txd_out(2);
 aes50a_rmii_txd_0_out <= aes50a_rmii_txd_out(1);
 aes50a_rmii_clk_out <= aes50a_phy_clk(0);

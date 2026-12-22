@@ -318,6 +318,8 @@
         <signal name="clk_3_072MHz" />
         <signal name="clk_6_144MHz" />
         <signal name="DA_FSYNC" />
+        <signal name="phy_mdc_out" />
+        <signal name="phy_mdio_inout" />
         <port polarity="Output" name="PLL_nCS" />
         <port polarity="Output" name="PLL_CDATA" />
         <port polarity="Output" name="PLL_CCLK" />
@@ -429,6 +431,8 @@
         <port polarity="Output" name="aes50b_rmii_txd_0_out" />
         <port polarity="Output" name="aes50b_rmii_txd_1_out" />
         <port polarity="Output" name="DA_FSYNC" />
+        <port polarity="Output" name="phy_mdc_out" />
+        <port polarity="BiDirectional" name="phy_mdio_inout" />
         <blockdef name="cs42438_config">
             <timestamp>2025-7-26T21:55:16</timestamp>
             <rect width="256" x="64" y="-320" height="320" />
@@ -848,6 +852,21 @@
             <line x2="0" y1="-96" y2="-96" x1="64" />
             <line x2="0" y1="-32" y2="-32" x1="64" />
             <line x2="384" y1="-160" y2="-160" x1="320" />
+        </blockdef>
+        <blockdef name="phy_mdio_config">
+            <timestamp>2026-12-22T10:49:38</timestamp>
+            <line x2="416" y1="32" y2="32" x1="352" />
+            <line x2="0" y1="-288" y2="-288" x1="64" />
+            <line x2="0" y1="-32" y2="-32" x1="64" />
+            <line x2="416" y1="-288" y2="-288" x1="352" />
+            <rect width="64" x="352" y="-236" height="24" />
+            <line x2="416" y1="-224" y2="-224" x1="352" />
+            <rect width="64" x="352" y="-172" height="24" />
+            <line x2="416" y1="-160" y2="-160" x1="352" />
+            <rect width="64" x="352" y="-108" height="24" />
+            <line x2="416" y1="-96" y2="-96" x1="352" />
+            <line x2="416" y1="-32" y2="-32" x1="352" />
+            <rect width="288" x="64" y="-320" height="384" />
         </blockdef>
         <block symbolname="cs2000cp_config" name="XLXI_126">
             <blockpin signalname="clk_16MHz" name="clk" />
@@ -1645,6 +1664,16 @@
             <blockpin signalname="clk_12_288MHz" name="bclk" />
             <blockpin signalname="tdm_fs" name="fs_i" />
             <blockpin signalname="DA_FSYNC" name="fs_o" />
+        </block>
+        <block symbolname="phy_mdio_config" name="XLXI_1875">
+            <blockpin signalname="clk_50MHz" name="clk" />
+            <blockpin signalname="aes50a_phy_rst_n_out" name="i_phy_rst_n" />
+            <blockpin signalname="phy_mdio_inout" name="io_mdio" />
+            <blockpin signalname="phy_mdc_out" name="o_mdc" />
+            <blockpin name="o_present(1:0)" />
+            <blockpin name="o_forced(1:0)" />
+            <blockpin name="o_link(1:0)" />
+            <blockpin name="o_is_ksz" />
         </block>
     </netlist>
     <sheet sheetnum="1" width="7609" height="5382">
@@ -3445,5 +3474,23 @@
             <wire x2="6864" y1="1232" y2="1232" x1="6752" />
             <wire x2="6944" y1="1232" y2="1232" x1="6864" />
         </branch>
+        <instance x="2672" y="2720" name="XLXI_1875" orien="R0">
+        </instance>
+        <branch name="clk_50MHz">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="2640" y="2432" type="branch" />
+            <wire x2="2672" y1="2432" y2="2432" x1="2640" />
+        </branch>
+        <branch name="aes50a_phy_rst_n_out">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="2640" y="2688" type="branch" />
+            <wire x2="2672" y1="2688" y2="2688" x1="2640" />
+        </branch>
+        <branch name="phy_mdc_out">
+            <wire x2="3120" y1="2432" y2="2432" x1="3088" />
+        </branch>
+        <branch name="phy_mdio_inout">
+            <wire x2="3120" y1="2688" y2="2688" x1="3088" />
+        </branch>
+        <iomarker fontsize="28" x="3120" y="2432" name="phy_mdc_out" orien="R0" />
+        <iomarker fontsize="28" x="3120" y="2688" name="phy_mdio_inout" orien="R0" />
     </sheet>
 </drawing>

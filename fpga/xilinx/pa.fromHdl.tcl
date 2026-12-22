@@ -1,50 +1,44 @@
 
 # PlanAhead Launch Script for Pre-Synthesis Floorplanning, created by Project Navigator
 
-create_project -name OpenX32 -dir "O:/openx32/fpga/xilinx/planAhead_run_1" -part xc3s1400aft256-4
+create_project -name OpenX32 -dir "O:/OpenX32/fpga/xilinx/planAhead_run_2" -part xc3s1400aft256-4
 set_param project.pinAheadLayout yes
 set srcset [get_property srcset [current_run -impl]]
 set_property target_constrs_file "main.ucf" [current_fileset -constrset]
-set hdlfile [add_files [list {../ethernet_mac/utility.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_uart.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/crc.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_pkg.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/miim_types.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_fifo.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/ethernet_types.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_tx_framer.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/crc32.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_tdm_serdes.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/miim_registers.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_rx_deframer.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/framing_common.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_link_ctrl.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/xilinx/single_signal_synchronizer.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_dpram.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/xilinx/rmii_io.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_clk_audio.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/rmii.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_aux_uart_enc.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/reset_generator.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_aux_uart_dec.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/miim_control.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/miim.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/framing.vhd}]]
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_core.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
 set hdlfile [add_files [list {oddr_clk.vhd}]]
@@ -86,7 +80,7 @@ set_property library work $hdlfile
 set hdlfile [add_files [list {../reset.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
-set hdlfile [add_files [list {../ethernet_mac/ethernet_rmii.vhd}]]
+set hdlfile [add_files [list {../phy_mdio_config.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
 set hdlfile [add_files [list {../cs42438_config.vhd}]]
@@ -96,24 +90,6 @@ set hdlfile [add_files [list {../cs2000cp_config.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
 set hdlfile [add_files [list {../config_rxd.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../clk_by_x.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../audio_over_ethernet/tdm_ace_demux.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../audio_over_ethernet/reverse_mac.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../audio_over_ethernet/ethernet_reset.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../audio_over_ethernet/const_eth_config.vhd}]]
-set_property file_type VHDL $hdlfile
-set_property library work $hdlfile
-set hdlfile [add_files [list {../audio_over_ethernet/ace_audio_packet.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
 set hdlfile [add_files [list {../audiomatrix_routing_ram.vhd}]]
@@ -128,7 +104,19 @@ set_property library work $hdlfile
 set hdlfile [add_files [list {../audiomatrix_ram.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
+set hdlfile [add_files [list {../audioclk_fix.vhd}]]
+set_property file_type VHDL $hdlfile
+set_property library work $hdlfile
 set hdlfile [add_files [list {../audioclk.vhd}]]
+set_property file_type VHDL $hdlfile
+set_property library work $hdlfile
+set hdlfile [add_files [list {../aes50_rst.vhd}]]
+set_property file_type VHDL $hdlfile
+set_property library work $hdlfile
+set hdlfile [add_files [list {../aes50_consts.vhd}]]
+set_property file_type VHDL $hdlfile
+set_property library work $hdlfile
+set hdlfile [add_files [list {../AES50v2/rtl/aes50_top.vhd}]]
 set_property file_type VHDL $hdlfile
 set_property library work $hdlfile
 set hdlfile [add_files [list {main.vhf}]]

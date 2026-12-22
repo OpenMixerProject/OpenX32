@@ -7,7 +7,7 @@
 -- \   \   \/     Version : 14.7
 --  \   \         Application : sch2hdl
 --  /   /         Filename : main.vhf
--- /___/   /\     Timestamp : 12/06/2026 22:42:50
+-- /___/   /\     Timestamp : 12/22/2026 11:55:08
 -- \   \  /  \ 
 --  \___\/\___\ 
 --
@@ -128,6 +128,7 @@ entity main is
           D_FS2                   : out   std_logic; 
           imx25_uart3_rxd         : out   std_logic; 
           imx25_uart4_rxd         : out   std_logic; 
+          phy_mdc_out             : out   std_logic; 
           PLL_CCLK                : out   std_logic; 
           PLL_CDATA               : out   std_logic; 
           PLL_IN                  : out   std_logic; 
@@ -136,120 +137,122 @@ entity main is
           P16_A_TXP               : out   std_logic; 
           P16_B_TXM               : out   std_logic; 
           P16_B_TXP               : out   std_logic; 
-          SPI_MISO                : out   std_logic);
+          SPI_MISO                : out   std_logic; 
+          phy_mdio_inout          : inout std_logic);
 end main;
 
 architecture BEHAVIORAL of main is
    attribute BOX_TYPE   : string ;
-   signal aes50a_rmii_rxd         : std_logic_vector (2 downto 0);
-   signal aes50a_rmii_txd         : std_logic_vector (2 downto 0);
-   signal aes50a_tdm_in           : std_logic_vector (6 downto 0);
-   signal aes50a_tdm_out          : std_logic_vector (6 downto 0);
-   signal aes50b_rmii_rxd         : std_logic_vector (2 downto 0);
-   signal aes50b_rmii_txd         : std_logic_vector (2 downto 0);
-   signal aes50b_tdm_in           : std_logic_vector (6 downto 0);
-   signal aes50b_tdm_out          : std_logic_vector (6 downto 0);
-   signal aes50b_uart_rxd         : std_logic;
-   signal aes50b_uart_txd         : std_logic;
-   signal aes50_fs_mode           : std_logic_vector (1 downto 0);
-   signal aes50_reset             : std_logic;
-   signal aes50_sys_mode          : std_logic_vector (1 downto 0);
-   signal audio_output            : std_logic_vector (623 downto 0);
-   signal clk_3_072MHz            : std_logic;
-   signal clk_6_144MHz            : std_logic;
-   signal clk_12_288MHz           : std_logic;
-   signal clk_16MHz               : std_logic;
-   signal clk_24_576MHz           : std_logic;
-   signal clk_49_152MHz           : std_logic;
-   signal clk_50MHz               : std_logic;
-   signal clk_50MHz_inv           : std_logic;
-   signal clk_100MHz              : std_logic;
-   signal config_bits             : std_logic_vector (7 downto 0);
-   signal online                  : std_logic;
-   signal pll_locked              : std_logic;
-   signal pripll_rst              : std_logic;
-   signal rst                     : std_logic;
-   signal secpll_rst              : std_logic;
-   signal start                   : std_logic;
-   signal tdm_fs                  : std_logic;
-   signal tdm_input               : std_logic_vector (25 downto 0);
-   signal tdm_output              : std_logic_vector (25 downto 0);
-   signal XLXN_67                 : std_logic_vector (7 downto 0);
-   signal XLXN_68                 : std_logic_vector (7 downto 0);
-   signal XLXN_69                 : std_logic_vector (7 downto 0);
-   signal XLXN_70                 : std_logic;
-   signal XLXN_222                : std_logic;
-   signal XLXN_223                : std_logic_vector (7 downto 0);
-   signal XLXN_224                : std_logic_vector (7 downto 0);
-   signal XLXN_225                : std_logic_vector (7 downto 0);
-   signal XLXN_226                : std_logic;
-   signal XLXN_346                : std_logic;
-   signal XLXN_1898               : std_logic;
-   signal XLXN_2448               : std_logic_vector (7 downto 0);
-   signal XLXN_2449               : std_logic_vector (7 downto 0);
-   signal XLXN_2460               : std_logic;
-   signal XLXN_2996               : std_logic_vector (23 downto 0);
-   signal XLXN_2997               : std_logic_vector (7 downto 0);
-   signal XLXN_2998               : std_logic_vector (23 downto 0);
-   signal XLXN_3049               : std_logic_vector (23 downto 0);
-   signal XLXN_3050               : std_logic_vector (23 downto 0);
-   signal XLXN_3051               : std_logic_vector (23 downto 0);
-   signal XLXN_3052               : std_logic_vector (23 downto 0);
-   signal XLXN_3053               : std_logic_vector (23 downto 0);
-   signal XLXN_3054               : std_logic_vector (23 downto 0);
-   signal XLXN_3055               : std_logic_vector (23 downto 0);
-   signal XLXN_3056               : std_logic_vector (23 downto 0);
-   signal XLXN_3057               : std_logic_vector (23 downto 0);
-   signal XLXN_3058               : std_logic_vector (23 downto 0);
-   signal XLXN_3059               : std_logic_vector (23 downto 0);
-   signal XLXN_3060               : std_logic_vector (23 downto 0);
-   signal XLXN_3061               : std_logic_vector (23 downto 0);
-   signal XLXN_3062               : std_logic_vector (23 downto 0);
-   signal XLXN_3063               : std_logic_vector (23 downto 0);
-   signal XLXN_3064               : std_logic_vector (23 downto 0);
-   signal XLXN_3086               : std_logic;
-   signal XLXN_3087               : std_logic;
-   signal XLXN_3088               : std_logic;
-   signal XLXN_3089               : std_logic;
-   signal XLXN_3115               : std_logic;
-   signal XLXN_3123               : std_logic;
-   signal XLXN_3509               : std_logic;
-   signal XLXN_3661               : std_logic_vector (7 downto 0);
-   signal XLXN_3662               : std_logic_vector (7 downto 0);
-   signal XLXN_3795               : std_logic;
-   signal XLXN_3796               : std_logic;
-   signal XLXN_4198               : std_logic;
-   signal XLXN_4199               : std_logic;
-   signal XLXN_4217               : std_logic_vector (0 to 19);
-   signal XLXN_4218               : std_logic_vector (0 to 22);
-   signal XLXN_4219               : std_logic_vector (0 to 22);
-   signal XLXN_4220               : std_logic_vector (0 to 5);
-   signal XLXN_4221               : std_logic_vector (0 to 14);
-   signal XLXN_4222               : std_logic_vector (0 to 16);
-   signal XLXN_4223               : std_logic_vector (0 to 19);
-   signal XLXN_4224               : std_logic_vector (0 to 30);
-   signal XLXN_4225               : std_logic_vector (0 to 30);
-   signal XLXN_4226               : std_logic_vector (0 to 15);
-   signal XLXN_4227               : std_logic_vector (0 to 23);
-   signal XLXN_4405               : std_logic;
-   signal XLXN_4418               : std_logic_vector (0 to 23);
-   signal XLXN_4419               : std_logic_vector (0 to 15);
-   signal XLXN_4420               : std_logic_vector (0 to 30);
-   signal XLXN_4421               : std_logic_vector (0 to 30);
-   signal XLXN_4422               : std_logic_vector (0 to 19);
-   signal XLXN_4423               : std_logic_vector (0 to 16);
-   signal XLXN_4424               : std_logic_vector (0 to 14);
-   signal XLXN_4425               : std_logic_vector (0 to 5);
-   signal XLXN_4426               : std_logic_vector (0 to 22);
-   signal XLXN_4427               : std_logic_vector (0 to 22);
-   signal XLXN_4428               : std_logic_vector (0 to 19);
-   signal XLXN_4433               : std_logic;
-   signal XLXN_4434               : std_logic;
-   signal XLXN_4435               : std_logic;
-   signal XLXN_4436               : std_logic;
-   signal XLXN_4437               : std_logic;
-   signal XLXN_4528               : std_logic;
-   signal XLXN_4536               : std_logic_vector (623 downto 0);
+   signal aes50a_rmii_rxd            : std_logic_vector (2 downto 0);
+   signal aes50a_rmii_txd            : std_logic_vector (2 downto 0);
+   signal aes50a_tdm_in              : std_logic_vector (6 downto 0);
+   signal aes50a_tdm_out             : std_logic_vector (6 downto 0);
+   signal aes50b_rmii_rxd            : std_logic_vector (2 downto 0);
+   signal aes50b_rmii_txd            : std_logic_vector (2 downto 0);
+   signal aes50b_tdm_in              : std_logic_vector (6 downto 0);
+   signal aes50b_tdm_out             : std_logic_vector (6 downto 0);
+   signal aes50b_uart_rxd            : std_logic;
+   signal aes50b_uart_txd            : std_logic;
+   signal aes50_fs_mode              : std_logic_vector (1 downto 0);
+   signal aes50_reset                : std_logic;
+   signal aes50_sys_mode             : std_logic_vector (1 downto 0);
+   signal audio_output               : std_logic_vector (623 downto 0);
+   signal clk_3_072MHz               : std_logic;
+   signal clk_6_144MHz               : std_logic;
+   signal clk_12_288MHz              : std_logic;
+   signal clk_16MHz                  : std_logic;
+   signal clk_24_576MHz              : std_logic;
+   signal clk_49_152MHz              : std_logic;
+   signal clk_50MHz                  : std_logic;
+   signal clk_50MHz_inv              : std_logic;
+   signal clk_100MHz                 : std_logic;
+   signal config_bits                : std_logic_vector (7 downto 0);
+   signal online                     : std_logic;
+   signal pll_locked                 : std_logic;
+   signal pripll_rst                 : std_logic;
+   signal rst                        : std_logic;
+   signal secpll_rst                 : std_logic;
+   signal start                      : std_logic;
+   signal tdm_fs                     : std_logic;
+   signal tdm_input                  : std_logic_vector (25 downto 0);
+   signal tdm_output                 : std_logic_vector (25 downto 0);
+   signal XLXN_67                    : std_logic_vector (7 downto 0);
+   signal XLXN_68                    : std_logic_vector (7 downto 0);
+   signal XLXN_69                    : std_logic_vector (7 downto 0);
+   signal XLXN_70                    : std_logic;
+   signal XLXN_222                   : std_logic;
+   signal XLXN_223                   : std_logic_vector (7 downto 0);
+   signal XLXN_224                   : std_logic_vector (7 downto 0);
+   signal XLXN_225                   : std_logic_vector (7 downto 0);
+   signal XLXN_226                   : std_logic;
+   signal XLXN_346                   : std_logic;
+   signal XLXN_1898                  : std_logic;
+   signal XLXN_2448                  : std_logic_vector (7 downto 0);
+   signal XLXN_2449                  : std_logic_vector (7 downto 0);
+   signal XLXN_2460                  : std_logic;
+   signal XLXN_2996                  : std_logic_vector (23 downto 0);
+   signal XLXN_2997                  : std_logic_vector (7 downto 0);
+   signal XLXN_2998                  : std_logic_vector (23 downto 0);
+   signal XLXN_3049                  : std_logic_vector (23 downto 0);
+   signal XLXN_3050                  : std_logic_vector (23 downto 0);
+   signal XLXN_3051                  : std_logic_vector (23 downto 0);
+   signal XLXN_3052                  : std_logic_vector (23 downto 0);
+   signal XLXN_3053                  : std_logic_vector (23 downto 0);
+   signal XLXN_3054                  : std_logic_vector (23 downto 0);
+   signal XLXN_3055                  : std_logic_vector (23 downto 0);
+   signal XLXN_3056                  : std_logic_vector (23 downto 0);
+   signal XLXN_3057                  : std_logic_vector (23 downto 0);
+   signal XLXN_3058                  : std_logic_vector (23 downto 0);
+   signal XLXN_3059                  : std_logic_vector (23 downto 0);
+   signal XLXN_3060                  : std_logic_vector (23 downto 0);
+   signal XLXN_3061                  : std_logic_vector (23 downto 0);
+   signal XLXN_3062                  : std_logic_vector (23 downto 0);
+   signal XLXN_3063                  : std_logic_vector (23 downto 0);
+   signal XLXN_3064                  : std_logic_vector (23 downto 0);
+   signal XLXN_3086                  : std_logic;
+   signal XLXN_3087                  : std_logic;
+   signal XLXN_3088                  : std_logic;
+   signal XLXN_3089                  : std_logic;
+   signal XLXN_3115                  : std_logic;
+   signal XLXN_3123                  : std_logic;
+   signal XLXN_3509                  : std_logic;
+   signal XLXN_3661                  : std_logic_vector (7 downto 0);
+   signal XLXN_3662                  : std_logic_vector (7 downto 0);
+   signal XLXN_3795                  : std_logic;
+   signal XLXN_3796                  : std_logic;
+   signal XLXN_4198                  : std_logic;
+   signal XLXN_4199                  : std_logic;
+   signal XLXN_4217                  : std_logic_vector (0 to 19);
+   signal XLXN_4218                  : std_logic_vector (0 to 22);
+   signal XLXN_4219                  : std_logic_vector (0 to 22);
+   signal XLXN_4220                  : std_logic_vector (0 to 5);
+   signal XLXN_4221                  : std_logic_vector (0 to 14);
+   signal XLXN_4222                  : std_logic_vector (0 to 16);
+   signal XLXN_4223                  : std_logic_vector (0 to 19);
+   signal XLXN_4224                  : std_logic_vector (0 to 30);
+   signal XLXN_4225                  : std_logic_vector (0 to 30);
+   signal XLXN_4226                  : std_logic_vector (0 to 15);
+   signal XLXN_4227                  : std_logic_vector (0 to 23);
+   signal XLXN_4405                  : std_logic;
+   signal XLXN_4418                  : std_logic_vector (0 to 23);
+   signal XLXN_4419                  : std_logic_vector (0 to 15);
+   signal XLXN_4420                  : std_logic_vector (0 to 30);
+   signal XLXN_4421                  : std_logic_vector (0 to 30);
+   signal XLXN_4422                  : std_logic_vector (0 to 19);
+   signal XLXN_4423                  : std_logic_vector (0 to 16);
+   signal XLXN_4424                  : std_logic_vector (0 to 14);
+   signal XLXN_4425                  : std_logic_vector (0 to 5);
+   signal XLXN_4426                  : std_logic_vector (0 to 22);
+   signal XLXN_4427                  : std_logic_vector (0 to 22);
+   signal XLXN_4428                  : std_logic_vector (0 to 19);
+   signal XLXN_4433                  : std_logic;
+   signal XLXN_4434                  : std_logic;
+   signal XLXN_4435                  : std_logic;
+   signal XLXN_4436                  : std_logic;
+   signal XLXN_4437                  : std_logic;
+   signal XLXN_4528                  : std_logic;
+   signal XLXN_4536                  : std_logic_vector (623 downto 0);
+   signal aes50a_phy_rst_n_out_DUMMY : std_logic;
    component audioclk
       port ( fs_x_1024_i : in    std_logic; 
              fs_x_512_o  : out   std_logic; 
@@ -585,7 +588,19 @@ architecture BEHAVIORAL of main is
              fs_o : out   std_logic);
    end component;
    
+   component phy_mdio_config
+      port ( clk         : in    std_logic; 
+             i_phy_rst_n : in    std_logic; 
+             io_mdio     : inout std_logic; 
+             o_mdc       : out   std_logic; 
+             o_present   : out   std_logic_vector (1 downto 0); 
+             o_forced    : out   std_logic_vector (1 downto 0); 
+             o_link      : out   std_logic_vector (1 downto 0); 
+             o_is_ksz    : out   std_logic);
+   end component;
+   
 begin
+   aes50a_phy_rst_n_out <= aes50a_phy_rst_n_out_DUMMY;
    XLXI_53 : audioclk
       port map (fs_x_1024_i=>clk_49_152MHz,
                 fs_o=>tdm_fs,
@@ -1215,7 +1230,7 @@ begin
                 dbg_o=>open,
                 i2s_o=>open,
                 mclk_o=>open,
-                phy_rst_n_o=>aes50a_phy_rst_n_out,
+                phy_rst_n_o=>aes50a_phy_rst_n_out_DUMMY,
                 pll_mult_value_o=>open,
                 rmii_txd_o(1 downto 0)=>aes50a_rmii_txd(2 downto 1),
                 rmii_tx_en_o=>aes50a_rmii_txd(0),
@@ -1382,6 +1397,16 @@ begin
                 clk=>clk_24_576MHz,
                 fs_i=>tdm_fs,
                 fs_o=>DA_FSYNC);
+   
+   XLXI_1875 : phy_mdio_config
+      port map (clk=>clk_50MHz,
+                i_phy_rst_n=>aes50a_phy_rst_n_out_DUMMY,
+                o_forced=>open,
+                o_is_ksz=>open,
+                o_link=>open,
+                o_mdc=>phy_mdc_out,
+                o_present=>open,
+                io_mdio=>phy_mdio_inout);
    
 end BEHAVIORAL;
 

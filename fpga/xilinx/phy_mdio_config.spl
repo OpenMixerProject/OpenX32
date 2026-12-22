@@ -1,0 +1,11 @@
+[Inputs]
+clk
+i_phy_rst_n
+[Outputs]
+o_mdc
+o_is_ksz
+=o_present[1:0]=
+=o_forced[1:0]=
+=o_link[1:0]=
+[BiDir]
+io_mdio

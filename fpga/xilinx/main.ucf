@@ -301,3 +301,14 @@ NET "aes50b_rmii_clk_out" SLEW = FAST;
 NET "aes50b_rmii_txd_0_out" SLEW = FAST;
 NET "aes50b_rmii_txd_1_out" SLEW = FAST;
 NET "aes50b_rmii_tx_en_out" SLEW = FAST;
+
+
+NET "phy_mdc_out" LOC = E14;
+NET "phy_mdio_inout" LOC = E16;
+
+
+NET "phy_mdc_out" IOSTANDARD = LVCMOS33;
+
+# PlanAhead Generated IO constraints 
+
+NET "phy_mdio_inout" IOSTANDARD = LVCMOS33;
