@@ -6,7 +6,7 @@ entity or2_gate is
 	port (
 		in1	: in std_logic;
 		in2	: in std_logic;
-		
+
 		output	: out std_logic
 	);
 end or2_gate;

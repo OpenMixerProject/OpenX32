@@ -51,7 +51,7 @@ int readConfig(const char *filename, const char *key, char *value_buffer, size_t
     }
     fclose(file);
 
-	return found;
+    return found;
 }
 
 /*

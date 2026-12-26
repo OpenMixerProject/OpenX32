@@ -50,7 +50,7 @@ int spi_read(const char *spidev) {
     tr.speed_hz = spiSpeed;
 
 
-/*
+    /*
     // now read data from SPI-slave
     spiTxData[0] = 0;
     while(1) {
@@ -82,7 +82,7 @@ int spi_read(const char *spidev) {
     spiData_TX[3] = 0x00000023; // EndMarker = '#'
     memcpy(&spiTxData[0], &spiData_TX[0], 16);
 
-    while(1) {
+    while (1) {
         ret = ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr); // send 4 values (16 bytes) via SPI
         memcpy(&spiData_RX[0], &spiRxData[0], 16); // copy received data to uint32_t-array
 

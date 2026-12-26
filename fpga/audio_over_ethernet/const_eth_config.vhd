@@ -14,19 +14,19 @@ entity const_eth_config is
 		SRC_MAC5		: integer := 110; -- FF = 6E
 
 		-- only used for UDP
-		DST_MAC0		: integer := 0;   -- AA = 00 
+		DST_MAC0		: integer := 0;   -- AA = 00
 		DST_MAC1		: integer := 36;  -- BB = 24
 		DST_MAC2		: integer := 155; -- CC = 9B
 		DST_MAC3		: integer := 127; -- DD = 7F
 		DST_MAC4		: integer := 185; -- EE = B9
 		DST_MAC5		: integer := 42;  -- FF = 2A
-		
+
 		SRC_IP0		: integer := 192;
 		SRC_IP1		: integer := 168;
 		SRC_IP2		: integer := 50;
 		SRC_IP3		: integer := 99;
 		SRC_PORT		: integer := 4023;
-		
+
 		DST_IP0		: integer := 192;
 		DST_IP1		: integer := 168;
 		DST_IP2		: integer := 50;

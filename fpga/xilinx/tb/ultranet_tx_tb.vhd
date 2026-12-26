@@ -23,7 +23,7 @@ architecture test of ultranet_tx_tb is
 			spdif_out : out std_logic
 		);
 	end component;
-  
+
 	signal tb_bitclk	: std_logic := '0';
 	signal tb_ch1		: std_logic_vector(23 downto 0) := "111100000000000000000000";
 	signal tb_ch2		: std_logic_vector(23 downto 0) := "111100000000000000000000";
@@ -41,16 +41,16 @@ begin
 
 	-- declare the DUT module
 	dut : ultranet_tx
-    port map (
-		bit_clock	=> tb_bitclk,
-		ch1			=> tb_ch1,
-		ch2			=> tb_ch2,
-		ch3			=> tb_ch3,
-		ch4			=> tb_ch4,
-		ch5			=> tb_ch5,
-		ch6			=> tb_ch6,
-		ch7			=> tb_ch7,
-		ch8			=> tb_ch8,
-		spdif_out	=> tb_spdif
-    );
+		port map (
+			bit_clock	=> tb_bitclk,
+			ch1			=> tb_ch1,
+			ch2			=> tb_ch2,
+			ch3			=> tb_ch3,
+			ch4			=> tb_ch4,
+			ch5			=> tb_ch5,
+			ch6			=> tb_ch6,
+			ch7			=> tb_ch7,
+			ch8			=> tb_ch8,
+			spdif_out	=> tb_spdif
+		);
 end architecture test;

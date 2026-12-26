@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025-2026 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- VHDL File to route multiple audio-inputs to multiple audio-outputs
 -- v0.2.0, 04.01.2026
 -- OpenX32 Project
@@ -79,7 +79,7 @@ entity audiomatrix_ram_read is
 		bclk					: in std_logic; -- bit-clock of TDM signal (for X32 it is 12.288 MHz)
 		fsync					: in std_logic;	-- regular framesync (wordclock)
 		ram_data				: in std_logic_vector(DATA_WIDTH - 1 downto 0);
-		
+
 		channel_idx_out	: out std_logic_vector(ADDR_WIDTH - 1 downto 0); -- log2(208) = 8 bit
 		data_out				: out std_logic_vector(TDM_SENDER * DATA_WIDTH - 1 downto 0)
 	);
@@ -92,7 +92,7 @@ architecture behavioral of audiomatrix_ram_read is
 	signal bit_cnt							: integer range 0 to 31 := 0;
 	signal zfsync							: std_logic;
 	signal ch_cnt							: integer range 0 to NUM_OUTPUT_PORTS + 8 := 0; -- channel_index within routing-RAM is zero-based (0=ch1, 1=ch2, ...)
-	
+
 	signal channel_idx					: integer range 0 to NUM_OUTPUT_PORTS + 8;
 	signal tdm_cnt							: integer range 0 to TDM_SENDER;
 	signal pOutput							: integer range 0 to NUM_OUTPUT_PORTS * DATA_WIDTH + DATA_WIDTH;
@@ -122,7 +122,7 @@ begin
 				if (fsync = '1' and zfsync = '0') then
 					ch_cnt <= 1; -- start with the second channel after rising framesync as reading from RAM takes some clocks
 				end if;
-				
+
 				-- when bit_cnt is 1 we have 30 bits time to read data for all TDM-senders from RAM
 				-- caution: we have different clock-domains. bit_cnt = 2 is shortly after bit_cnt 1 in clock-domain "bclk"
 				if (bit_cnt = 2) then
@@ -133,10 +133,10 @@ begin
 					tdm_cnt <= 0; -- start with TDM#0
 					pOutput <= 0; -- preload to first output-data
 					readDelayCounter <= 0; -- reset readDelayCounter
-				
+
 					r_SM_matrix <= s_Read;
 				end if;
-			
+
 			elsif (r_SM_matrix = s_Read) then
 				-- for the first run we have to wait for the two RAM-blocks, but after this we can read on each clock
 
@@ -152,17 +152,17 @@ begin
 					-- waitstate 1: routing-RAM is set
 					-- waitstate 2: audio-RAM is set
 					readDelayCounter <= readDelayCounter + 1;
-					
+
 				else
 					-- read the data for current channel from RAM beginning with TDM#0 and incrementing to TDM #13
 					data_out(pOutput + DATA_WIDTH - 1 downto pOutput) <= ram_data;
 
 					if (tdm_cnt < (TDM_SENDER - 1)) then
 						-- we haven't reached the data for last TDM-module
-						
+
 						tdm_cnt <= tdm_cnt + 1;
 						pOutput <= pOutput + DATA_WIDTH; -- preload for next data
-						
+
 						r_SM_matrix <= s_Read;
 					else
 						r_SM_matrix <= s_IncrementChannel;
@@ -177,13 +177,13 @@ begin
 				end if;
 
 				r_SM_matrix <= s_Idle;
-				
+
 			end if;
 		end if;
 	end process;
-	
-	-- as the routing allows routing of input-channel 112 to output-channel 1, we have to write all audio-data
-	-- to block-ram, before we start the read-process
+
+-- as the routing allows routing of input-channel 112 to output-channel 1, we have to write all audio-data
+-- to block-ram, before we start the read-process
 --process(clk)
 --begin
 --	if rising_edge(clk) then
@@ -192,7 +192,7 @@ begin
 --			if (fsync = '1' and zfsync = '0') then
 --				ch_cnt <= 1; -- start with the second channel after rising framesync as reading from RAM takes some clocks
 --			end if;
---			
+--
 --			-- when bit_cnt is 1 we have 30 bits time to read data for all TDM-senders from RAM
 --			-- caution: we have different clock-domains. bit_cnt = 2 is shortly after bit_cnt 1 in clock-domain "bclk"
 --			if (bit_cnt = 2) then
@@ -202,10 +202,10 @@ begin
 --
 --				pOutput <= 0; -- preload to first output-data
 --				readDelayCounter <= 0; -- reset readDelayCounter
---			
+--
 --				r_SM_matrix <= s_Read;
 --			end if;
---		
+--
 --		elsif (r_SM_matrix = s_Read) then
 --			-- set read-address for next read-operation on each rising clock, but wait 3 cycles on the first read
 --			channel_idx_out <= std_logic_vector(to_unsigned(channel_idx, ADDR_WIDTH));
@@ -218,7 +218,7 @@ begin
 --			-- for the first run we have to wait for the two RAM-blocks, but after this we can read on each clock
 --			if (readDelayCounter < 2) then
 --				-- waitstates to take account for the pipeline-delay
---			
+--
 --				-- waitstate 1: routing-RAM is set
 --				-- waitstate 2: audio-RAM is set
 --				readDelayCounter <= readDelayCounter + 1;
@@ -249,7 +249,7 @@ begin
 --			end if;
 --
 --			r_SM_matrix <= s_Idle;
---			
+--
 --		end if;
 --	end if;
 --end process;

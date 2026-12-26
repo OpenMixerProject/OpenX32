@@ -9,7 +9,6 @@
 mkdir -p /dev/pts
 /bin/mount -t devpts devpts /dev/pts
 
-
 # some startup-things
 # =============================
 # set hostname
@@ -30,7 +29,7 @@ echo "Starting shell for ttymxc4..."
 /sbin/getty -L 115200 ttymxc4 &
 
 # start dropbear with auto-key-creation
-/openx32/dropbear -B  > /dev/null 2>&1 &
+/openx32/dropbear -B >/dev/null 2>&1 &
 
 while true; do
 	# start OpenX32 Main-Software as Shell

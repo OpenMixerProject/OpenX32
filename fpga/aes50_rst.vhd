@@ -6,7 +6,7 @@ entity aes50_rst is
 	port (
 		clk100_i	: in std_logic;
 		start_i	: in std_logic;
-		
+
 		rst_o		: out std_logic
 	);
 end entity;
@@ -18,7 +18,7 @@ begin
 	begin
 		if rising_edge(clk100_i) then
 			zstart <= start_i;
-			
+
 			if (start_i = '0') then
 				-- system is not up
 				rst_o <= '1';

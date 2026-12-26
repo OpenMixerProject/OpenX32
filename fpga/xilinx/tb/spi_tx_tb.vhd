@@ -16,14 +16,14 @@ architecture test of spi_tx_tb is
 			i_map		: in std_logic_vector(7 downto 0);
 			i_data		: in std_logic_vector(7 downto 0);
 			i_start		: in std_logic;
-			
+
 			o_nCS		: out std_logic;
 			o_cclk		: out std_logic;
 			o_cdata		: out std_logic;
 			o_busy		: out std_logic
 		);
 	end component;
-  
+
 	signal tb_clk		: std_logic := '0';
 	signal tb_address	: std_logic_vector(7 downto 0) := "10011110";
 	signal tb_map		: std_logic_vector(7 downto 0) := x"02";
@@ -41,18 +41,18 @@ begin
 
 	-- declare the DUT module
 	dut : spi_tx
-    port map (
-      clk		=> tb_clk,
-      i_address	=> tb_address,
-      i_map		=> tb_map,
-      i_data	=> tb_data,
-      i_start	=> tb_start,
-	  
-      o_nCS		=> tb_nCS,
-      o_cclk	=> tb_cclk,
-      o_cdata	=> tb_cdata,
-      o_busy	=> tb_busy
-    );
+		port map (
+			clk		=> tb_clk,
+			i_address	=> tb_address,
+			i_map		=> tb_map,
+			i_data	=> tb_data,
+			i_start	=> tb_start,
+
+			o_nCS		=> tb_nCS,
+			o_cclk	=> tb_cclk,
+			o_cdata	=> tb_cdata,
+			o_busy	=> tb_busy
+		);
 
 --	-- Generate the test stimulus
 --	stimulus:

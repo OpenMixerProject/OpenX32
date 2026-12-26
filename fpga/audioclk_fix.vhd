@@ -20,17 +20,17 @@ begin
 		if rising_edge(clk) then
 			z_fs(3 downto 1) <= z_fs(2 downto 0);
 			z_fs(0) <= fs_i;
-		
+
 			if ((fs_i = '1') and (z_fs = "0000")) then
 				fs <= '1';
 			end if;
-			
+
 			if ((fs_i = '0') and (z_fs = "1111")) then
 				fs <= '0';
 			end if;
 		end if;
 	end process;
-	
+
 	-- output the signal
 	fs_o <= fs;
 end behavioral;

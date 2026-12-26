@@ -21,7 +21,7 @@ void setFpgaChipSelectPin(bool state) {
     int fd = open("/sys/class/leds/cs_fpga/brightness", O_WRONLY);
     if (state) {
         write(fd, "1", 1); // assert ChipSelect (sets the real pin to LOW)
-    }else{
+    } else {
         write(fd, "0", 1); // deassert ChipSelect (sets the real pin to HIGH)
     }
     close(fd);
@@ -41,7 +41,7 @@ bool SendFgpaData(uint8_t txData[], uint8_t rxData[], uint8_t len) {
 
     setFpgaChipSelectPin(true); // assert ChipSelect
     int ret = ioctl(spiFpgaHandle, SPI_IOC_MESSAGE(1), &tr); // send via SPI
-	setFpgaChipSelectPin(false); // deassert ChipSelect
+    setFpgaChipSelectPin(false); // deassert ChipSelect
 
     return (ret >= 0);
 }
@@ -60,15 +60,14 @@ int main(int argc, char *argv[]) {
     ioctl(spiFpgaHandle, SPI_IOC_WR_BITS_PER_WORD, &spiBitsPerWord);
     ioctl(spiFpgaHandle, SPI_IOC_WR_MAX_SPEED_HZ, &spiSpeed);
 
-	uint8_t txData[2];
-	uint8_t rxData[2];
+    uint8_t txData[2];
+    uint8_t rxData[2];
 
-	while(1) {
-		txData[0] = 0b00001111;
-		txData[1] = 0b01010101;
-		SendFgpaData(&txData[0], &rxData[0], 2);
-		
-		usleep(10000); // 10ms
-	}
+    while (1) {
+        txData[0] = 0b00001111;
+        txData[1] = 0b01010101;
+        SendFgpaData(&txData[0], &rxData[0], 2);
 
+        usleep(10000); // 10ms
+    }
 }

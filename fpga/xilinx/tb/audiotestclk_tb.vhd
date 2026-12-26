@@ -11,12 +11,12 @@ architecture test of audiotestclk_tb is
 
 	component audiotestclk is
 		port (
-		clk		: in std_logic; -- 122.88 MHz for 48kHz
-		o_sclk	: out std_logic; -- 12.288 MHz
-		o_fs		: out std_logic -- 48 kHz
+			clk		: in std_logic; -- 122.88 MHz for 48kHz
+			o_sclk	: out std_logic; -- 12.288 MHz
+			o_fs		: out std_logic -- 48 kHz
 		);
 	end component;
-  
+
 	signal tb_clk		: std_logic := '0';
 
 	signal tb_sclk		: std_logic := '0';
@@ -27,9 +27,9 @@ begin
 
 	-- declare the DUT module
 	dut : audiotestclk
-    port map (
-      clk		=> tb_clk,
-	  o_sclk	=> tb_sclk,
-	  o_fs		=> tb_fs
-    );
+		port map (
+			clk		=> tb_clk,
+			o_sclk	=> tb_sclk,
+			o_fs		=> tb_fs
+		);
 end architecture test;

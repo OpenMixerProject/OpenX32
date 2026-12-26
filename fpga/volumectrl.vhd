@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -62,16 +62,16 @@ begin
 			--if (sync_in = '1') then
 			--	audio_output <= audio_input;
 			--end if;
-		
+
 			if (sync_in = '1' and state = 0) then
 				-- load first audio-channel and volume into multiplicator
 				mult_in_sample <= signed(audio_input(DATA_WIDTH - 1 downto 0));
 				mult_in_vol <= signed("0" & volume_left(7 downto 0));
-				
+
 				-- preload pointers for next rising edge
 				choffset <= DATA_WIDTH;
 				voloffset <= 8;
-				
+
 				state <= 1;
 			elsif (state = 1) then
 				-- copy processed audio-sample to output
@@ -82,7 +82,7 @@ begin
 					-- load multiplicator with next sample
 					mult_in_sample <= signed(audio_input(choffset + DATA_WIDTH - 1 downto choffset));
 					mult_in_vol <= signed("0" & volume_left(voloffset + 8 - 1 downto voloffset));
-					
+
 					choffset <= choffset + DATA_WIDTH;
 					voloffset <= voloffset + 8;
 				else

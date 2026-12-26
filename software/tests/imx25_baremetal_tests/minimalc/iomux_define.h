@@ -258,4 +258,3 @@
 #define SELECT_INPUT_BASE_ADDR (SW_INPUT_PORT_BASE_ADDR + 0x0) // 0x460
 
 #endif
-

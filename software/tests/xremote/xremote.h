@@ -21,24 +21,23 @@
 
 // includes for reading IP-Address
 #include <ifaddrs.h>
-#include <netinet/in.h> 
-#include <string.h> 
+#include <netinet/in.h>
+#include <string.h>
 #include <arpa/inet.h>
 
 int xremoteUdpHandle;
 struct sockaddr_in xremoteServerAddr, xremoteClientAddr;
 char xremote_TxMessage[450]; // the largest binary blob will take up to 20+(70+1))*4 bytes = 408 bytes
 
-typedef union 
-{
-  uint32_t u32;
-  int32_t s32;
-  uint16_t u16[2];
-  int16_t s16[2];
-  uint8_t u8[4];
-  int8_t s8[4];
-  float   f;
-}data_32b;
+typedef union {
+    uint32_t u32;
+    int32_t s32;
+    uint16_t u16[2];
+    int16_t s16[2];
+    uint8_t u8[4];
+    int8_t s8[4];
+    float f;
+} data_32b;
 
 int counter = 0;
 
@@ -64,7 +63,7 @@ void xremoteUpdateMeter();
 void xremoteSendUdpPacket(char *buffer, uint16_t size);
 void xremoteSendBasicMessage(char *cmd, char type, char format, char *value);
 uint16_t xremotesprint(char *bd, uint16_t index, char format, const char *bs);
-uint16_t xremotefprint(char *bd, uint16_t index, char* text, char format, char *bs);
+uint16_t xremotefprint(char *bd, uint16_t index, char *text, char format, char *bs);
 String xremoteGetIpAddress();
 void xremoteCharToString(char *data, String &s);
 

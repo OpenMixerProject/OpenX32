@@ -1,31 +1,31 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- VHDL File to control Cirrus Logic CS42438 IC
 -- v0.0.1, 24.07.2025
 -- OpenX32 Project
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -58,7 +58,7 @@ begin
 			else
 				count_sclk_a <= count_sclk_a + 1;
 			end if;
-		
+
 			-- generate 12.288 MHz clock for TDM8
 			if (count_sclk_b = (122880000/(2*12288000))) then -- divide clk by 10 (122.88 MHz -> 12.288 MHz)
 				if (sclk_b = '0') then
@@ -82,7 +82,7 @@ begin
 			end if;
 		end if;
 	end process;
-	
+
 	-- output the signals
 	o_sclk_a <= sclk_a;
 	o_sclk_b <= sclk_b;

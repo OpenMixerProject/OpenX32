@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025-2026 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- This file contains a multichannel TDM-receiver
 -- TDM (Time Division Multiplexed Audio Interface) sends 8 24-bit audio-samples
 -- plus 8 additional zero-padding bits right after each other.
@@ -39,7 +39,7 @@
 
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all; 
+use ieee.std_logic_unsigned.all;
 use ieee.numeric_std.all; -- lib for unsigned and signed
 
 entity tdm_multichan_rx is
@@ -71,7 +71,7 @@ begin
 			for i in 0 to TDM_RECEIVER - 1 loop
 				shift_regs(i) <= shift_regs(i)(30 downto 0) & tdm_in(i);
 			end loop;
-			
+
 			-- check for positive edge of frame-sync (1 bit-clock before bit 0 of channel 1)
 			if (fsync = '1' and zfsync = '0') or (bit_cnt = 31) then
 				-- reading LSB of current channel
@@ -90,7 +90,7 @@ begin
 			zfsync <= fsync;
 		end if;
 	end process;
-	
+
 	-- map internal data to output
 	gen_out: for i in 0 to TDM_RECEIVER - 1 generate
 		data_out((i * DATA_WIDTH) + (DATA_WIDTH - 1) downto (i * DATA_WIDTH)) <= internal_data(i)(31 downto (32 - DATA_WIDTH));

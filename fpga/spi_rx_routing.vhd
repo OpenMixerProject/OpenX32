@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025-2026 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- VHDL File to read from SPI-device
 -- v0.1.0, 05.01.2026
 -- OpenX32 Project
@@ -29,7 +29,7 @@
 -- This block received 16 bits from i.MX25:
 -- 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
 -- 0  |----- DATA -----| 0 |--- ADDR ---|
--- 
+--
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -41,7 +41,7 @@ entity spi_rx_routing is
 		i_spi_ncs		: in std_logic;
 		i_spi_clk		: in std_logic;
 		i_spi_data		: in std_logic;
-		
+
 		o_cfg_wr_addr	: out std_logic_vector(7 downto 0);
 		o_cfg_wr_data	: out std_logic_vector(7 downto 0);
 		o_cfg_wr_en		: out std_logic
@@ -51,7 +51,7 @@ end entity;
 architecture behavioral of spi_rx_routing is
 	type t_SM is (s_Ready, s_Rx, s_Output, s_Cleanup, s_WaitCsHigh);
 	signal s_SM				: t_SM := s_Ready;
-	
+
 	signal z_spi_ncs		: std_logic;
 	signal z_spi_clk		: std_logic;
 	signal z_spi_data		: std_logic;
@@ -69,15 +69,15 @@ begin
 			z_spi_data <= i_spi_data;
 			z_spi_clk <= i_spi_clk;
 			zz_spi_clk <= z_spi_clk;
-		
+
 			if (s_SM = s_Ready) then
 				-- wait for ChipSelect to be asserted
 				rx_bit_count <= 0;
-				
+
 				if (z_spi_ncs = '0') then
 					s_SM <= s_Rx; -- we are now receiving
 				end if;
-				
+
 			elsif (s_SM = s_Rx) then
 				-- read data into shift-register on rising-edge
 				if (z_spi_clk = '1' and zz_spi_clk = '0') then
@@ -99,28 +99,28 @@ begin
 				end if;
 
 			elsif (s_SM = s_Output) then
-					-- 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
-					-- |------- DATA ------| |---- ADDR ----|
-					o_cfg_wr_addr <= rx_data(7 downto 0); -- set 8 bit address
-					o_cfg_wr_data <= rx_data(15 downto 8); -- set 8 bit output-source
-					o_cfg_wr_en <= '1';
+				-- 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+				-- |------- DATA ------| |---- ADDR ----|
+				o_cfg_wr_addr <= rx_data(7 downto 0); -- set 8 bit address
+				o_cfg_wr_data <= rx_data(15 downto 8); -- set 8 bit output-source
+				o_cfg_wr_en <= '1';
 
-					s_SM <= s_Cleanup;
+				s_SM <= s_Cleanup;
 
 			elsif (s_SM = s_Cleanup) then
 				o_cfg_wr_en <= '0';
-				
+
 				s_SM <= s_WaitCsHigh;
-			
+
 			elsif (s_SM = s_WaitCsHigh) then
 				-- wait until ChipSelect is deasserted
 				if (z_spi_ncs = '1') then
 					s_SM <= s_Ready;
 				end if;
-				
+
 			else
 				s_SM <= s_Ready;
-				
+
 			end if;
 		end if;
 	end process;
@@ -137,7 +137,7 @@ end behavioral;
 --		i_spi_ncs		: in std_logic;
 --		i_spi_clk		: in std_logic;
 --		i_spi_data		: in std_logic;
---		
+--
 --		o_cfg_wr_addr	: out std_logic_vector(6 downto 0);
 --		o_cfg_wr_data	: out std_logic_vector(6 downto 0);
 --		o_cfg_wr_en		: out std_logic
@@ -147,7 +147,7 @@ end behavioral;
 --architecture behavioral of spi_rx_routing is
 --	type t_SM is (s_Ready, s_Rx, s_Output, s_AutoIncrement, s_RxAi, s_OutputAi, s_Cleanup, s_WaitCsHigh);
 --	signal s_SM				: t_SM := s_Ready;
---	
+--
 --	signal address_ai		: std_logic_vector(6 downto 0) := (others => '0');
 --	signal z_spi_ncs		: std_logic;
 --	signal z_spi_clk		: std_logic;
@@ -166,15 +166,15 @@ end behavioral;
 --			z_spi_data <= i_spi_data;
 --			z_spi_clk <= i_spi_clk;
 --			zz_spi_clk <= z_spi_clk;
---		
+--
 --			if (s_SM = s_Ready) then
 --				-- wait for ChipSelect to be asserted
 --				rx_bit_count <= 0;
---				
+--
 --				if (z_spi_ncs = '0') then
 --					s_SM <= s_Rx; -- we are now receiving
 --				end if;
---				
+--
 --			elsif (s_SM = s_Rx) then
 --				-- read data into shift-register on rising-edge
 --				if (z_spi_clk = '1' and zz_spi_clk = '0') then
@@ -212,11 +212,11 @@ end behavioral;
 --
 --			elsif (s_SM = s_AutoIncrement) then
 --				o_cfg_wr_en <= '0';
---				
+--
 --				-- increment address
 --				address_ai <= std_logic_vector(unsigned(address_ai) + 1);
 --				rx_bit_count <= 0;
---				
+--
 --				s_SM <= s_RxAi;
 --
 --			elsif (s_SM = s_RxAi) then
@@ -226,7 +226,7 @@ end behavioral;
 --
 --					-- in auto-increment-mode we are receiving only 8 bits
 --					-- the upper 8 bits of the shift-register are unused:
---					-- 
+--					--
 --					-- 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
 --					--  x  x  x  x  x  x x x 0 |-- DATA ---|
 --					rx_data <= rx_data(14 downto 0) & z_spi_data;
@@ -252,18 +252,18 @@ end behavioral;
 --
 --			elsif (s_SM = s_Cleanup) then
 --				o_cfg_wr_en <= '0';
---				
+--
 --				s_SM <= s_WaitCsHigh;
---			
+--
 --			elsif (s_SM = s_WaitCsHigh) then
 --				-- wait until ChipSelect is deasserted
 --				if (z_spi_ncs = '1') then
 --					s_SM <= s_Ready;
 --				end if;
---				
+--
 --			else
 --				s_SM <= s_Ready;
---				
+--
 --			end if;
 --		end if;
 --	end process;

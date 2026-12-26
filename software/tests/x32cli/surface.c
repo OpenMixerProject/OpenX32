@@ -6,20 +6,20 @@ messageBuilder message;
 // index = 0 ... 8
 // position = 0x0000 ... 0x0FFF
 void setFader(uint8_t boardId, uint8_t index, uint16_t position) {
-  // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
-  // 0x46, i, position.w * (1..8(9))
+    // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
+    // 0x46, i, position.w * (1..8(9))
 
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'F'); // class: F = Fader
-  messageBuilderAddDataByte(&message, index); // index
-  messageBuilderAddDataByte(&message, (position & 0xFF)); // LSB
-  messageBuilderAddDataByte(&message, (unsigned char)((position & 0x0F00) >> 8)); // MSB
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'F'); // class: F = Fader
+    messageBuilderAddDataByte(&message, index); // index
+    messageBuilderAddDataByte(&message, (position & 0xFF)); // LSB
+    messageBuilderAddDataByte(&message, (unsigned char)((position & 0x0F00) >> 8)); // MSB
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 1, 4, 5, 8
@@ -27,42 +27,42 @@ void setFader(uint8_t boardId, uint8_t index, uint16_t position) {
 // ledId = individual index of led
 // state = 0 / 1
 void setLed(uint8_t boardId, uint8_t ledId, uint8_t state) {
-  // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
-  // 0x4C, 0x80, leds.b[]
+    // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
+    // 0x4C, 0x80, leds.b[]
 
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'L'); // class: L = LED
-  messageBuilderAddDataByte(&message, 0x80); // index - fixed at 0x80 for LEDs
-  if (state > 0) {
-    messageBuilderAddDataByte(&message, ledId + 0x80); // turn LED on
-  }else{
-    messageBuilderAddDataByte(&message, ledId); // turn LED off
-  }
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'L'); // class: L = LED
+    messageBuilderAddDataByte(&message, 0x80); // index - fixed at 0x80 for LEDs
+    if (state > 0) {
+        messageBuilderAddDataByte(&message, ledId + 0x80); // turn LED on
+    } else {
+        messageBuilderAddDataByte(&message, ledId); // turn LED off
+    }
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 1, 4, 5, 8
 // index = 0 ... 8
 // leds = 8-bit bitwise (bit 0=-60dB ... 4=-6dB, 5=Clip, 6=Gate, 7=Comp)
 void setMeterLed(uint8_t boardId, uint8_t index, uint8_t leds) {
-  // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
-  // 0x4C, index, leds.b[]
+    // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
+    // 0x4C, index, leds.b[]
 
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'M'); // class: M = Meter
-  messageBuilderAddDataByte(&message, index); // index
-  messageBuilderAddDataByte(&message, leds);
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'M'); // class: M = Meter
+    messageBuilderAddDataByte(&message, index); // index
+    messageBuilderAddDataByte(&message, leds);
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 1, 4, 5, 8
@@ -71,72 +71,72 @@ void setMeterLed(uint8_t boardId, uint8_t index, uint8_t leds) {
 // ledPct = percentage 0...100
 // backlight = enable or disable
 void setEncoderRing(uint8_t boardId, uint8_t index, uint8_t ledMode, uint8_t ledPct, bool backlight) {
-  // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
-  // 0x52, index, leds.w[]
+    // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
+    // 0x52, index, leds.w[]
 
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'R'); // class: R = Ring
-  messageBuilderAddDataByte(&message, index); // index
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'R'); // class: R = Ring
+    messageBuilderAddDataByte(&message, index); // index
 
-  uint16_t leds = 0;
-  switch (ledMode) {
-	case 0: // standard increment-method
-		leds = calcEncoderRingLedIncrement(ledPct);
-		break;
-	case 1: // absolute position
-		leds = calcEncoderRingLedPosition(ledPct);
-		break;
-	case 2: // balance left/right
-		leds = calcEncoderRingLedBalance(ledPct);
-		break;
-	case 3: // spread/width
-		leds = calcEncoderRingLedWidth(ledPct);
-		break;
-  }
-  messageBuilderAddDataByte(&message, leds & 0xFF);
-  if (backlight) {
-    messageBuilderAddDataByte(&message, ((leds & 0x7F00) >> 8) + 0x80); // turn backlight on
-  }else{
-    messageBuilderAddDataByte(&message, ((leds & 0x7F00) >> 8)); // turn backlight off
-  }
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    uint16_t leds = 0;
+    switch (ledMode) {
+        case 0: // standard increment-method
+            leds = calcEncoderRingLedIncrement(ledPct);
+            break;
+        case 1: // absolute position
+            leds = calcEncoderRingLedPosition(ledPct);
+            break;
+        case 2: // balance left/right
+            leds = calcEncoderRingLedBalance(ledPct);
+            break;
+        case 3: // spread/width
+            leds = calcEncoderRingLedWidth(ledPct);
+            break;
+    }
+    messageBuilderAddDataByte(&message, leds & 0xFF);
+    if (backlight) {
+        messageBuilderAddDataByte(&message, ((leds & 0x7F00) >> 8) + 0x80); // turn backlight on
+    } else {
+        messageBuilderAddDataByte(&message, ((leds & 0x7F00) >> 8)); // turn backlight off
+    }
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 1, 4, 5, 8
 // index = 0 ... 8
 // brightness = 0 ... 255
 void setBrightness(uint8_t boardId, uint8_t brightness) {
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'C'); // class: C = Controlmessage
-  messageBuilderAddDataByte(&message, 'B'); // index
-  messageBuilderAddDataByte(&message, brightness);
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'C'); // class: C = Controlmessage
+    messageBuilderAddDataByte(&message, 'B'); // index
+    messageBuilderAddDataByte(&message, brightness);
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 1, 4, 5, 8
 // index = 0 ... 8
 // brightness = 0 ... 255
 void setContrast(uint8_t boardId, uint8_t contrast) {
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'C'); // class: C = Controlmessage
-  messageBuilderAddDataByte(&message, 'C'); // index
-  messageBuilderAddDataByte(&message, contrast & 0x3F);
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'C'); // class: C = Controlmessage
+    messageBuilderAddDataByte(&message, 'C'); // index
+    messageBuilderAddDataByte(&message, contrast & 0x3F);
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // boardId = 0, 4, 5, 8
@@ -147,46 +147,46 @@ void setContrast(uint8_t boardId, uint8_t contrast) {
 // xA/B = horizontal position in pixel
 // yA/B = vertical position in pixel
 // strA/B = String of Text to be displayed
-void setLcd(uint8_t boardId, uint8_t index, uint8_t color, uint8_t xicon, uint8_t yicon, uint8_t icon, uint8_t sizeA, uint8_t xA, uint8_t yA, const char* strA, uint8_t sizeB, uint8_t xB, uint8_t yB, const char* strB) {
-  // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
-  // 0x44, i, color.b, script[]
+void setLcd(uint8_t boardId, uint8_t index, uint8_t color, uint8_t xicon, uint8_t yicon, uint8_t icon, uint8_t sizeA, uint8_t xA, uint8_t yA, const char *strA, uint8_t sizeB, uint8_t xB, uint8_t yB, const char *strB) {
+    // 0xFE, 0x8i, class, index, data[], 0xFE, chksum
+    // 0x44, i, color.b, script[]
 
-  messageBuilderInit(&message);
+    messageBuilderInit(&message);
 
-  messageBuilderAddRawByte(&message, 0xFE); // startbyte
-  messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
-  messageBuilderAddDataByte(&message, 'D'); // class: D = Display
-  messageBuilderAddDataByte(&message, index); // index
-  messageBuilderAddDataByte(&message, color & 0x07); // use only 3 bits (bit 0=R, 1=G, 2=B)
+    messageBuilderAddRawByte(&message, 0xFE); // startbyte
+    messageBuilderAddDataByte(&message, 0x80 + boardId); // start message for specific boardId
+    messageBuilderAddDataByte(&message, 'D'); // class: D = Display
+    messageBuilderAddDataByte(&message, index); // index
+    messageBuilderAddDataByte(&message, color & 0x07); // use only 3 bits (bit 0=R, 1=G, 2=B)
 
   // begin of script
   // transmit icon
-  messageBuilderAddDataByte(&message, icon);
-  messageBuilderAddDataByte(&message, xicon);
-  messageBuilderAddDataByte(&message, yicon);
+    messageBuilderAddDataByte(&message, icon);
+    messageBuilderAddDataByte(&message, xicon);
+    messageBuilderAddDataByte(&message, yicon);
 
-  // transmit first text
-  messageBuilderAddDataByte(&message, sizeA + strlen(strA)); // size + textLength
-  messageBuilderAddDataByte(&message, xA);
-  messageBuilderAddDataByte(&message, yA);
-  messageBuilderAddString(&message, strA); // this is ASCII, so we can omit byte-stuffing
+    // transmit first text
+    messageBuilderAddDataByte(&message, sizeA + strlen(strA)); // size + textLength
+    messageBuilderAddDataByte(&message, xA);
+    messageBuilderAddDataByte(&message, yA);
+    messageBuilderAddString(&message, strA); // this is ASCII, so we can omit byte-stuffing
 
-  messageBuilderAddDataByte(&message, sizeB + strlen(strB)); // size + textLength
-  messageBuilderAddDataByte(&message, xB);
-  messageBuilderAddDataByte(&message, yB);
-  messageBuilderAddString(&message, strB); // this is ASCII, so we can omit byte-stuffing
+    messageBuilderAddDataByte(&message, sizeB + strlen(strB)); // size + textLength
+    messageBuilderAddDataByte(&message, xB);
+    messageBuilderAddDataByte(&message, yB);
+    messageBuilderAddString(&message, strB); // this is ASCII, so we can omit byte-stuffing
   // end of script
 
-  messageBuilderAddRawByte(&message, 0xFE); // endbyte
+    messageBuilderAddRawByte(&message, 0xFE); // endbyte
 
-  uartTxData(&message);
+    uartTxData(&message);
 }
 
 // bit 0=CCW, bit 6=center, bit 12 = CW, bit 15=encoder-backlight
 // CCW <- XXXXXX X XXXXXX -> CW
 uint16_t calcEncoderRingLedIncrement(uint8_t pct) {
     uint8_t num_leds_to_light = 0;
-/*
+    /*
     if (pct <= 50) {
         // Scale 0-50 to 0-6 LEDs
         num_leds_to_light = (uint8_t)((float)pct / 50.0f * 6.0f);

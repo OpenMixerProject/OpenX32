@@ -1,0 +1,30 @@
+# The values were chosen by measuring: they change the fewest lines of the code we already had.
+BasedOnStyle: LLVM
+LineEnding: LF
+ColumnLimit: 0
+MaxEmptyLinesToKeep: 2
+KeepEmptyLines:
+  AtStartOfBlock: true
+  AtStartOfFile: false
+  AtEndOfFile: false
+ReflowComments: Never
+SortIncludes: Never
+SortUsingDeclarations: Never
+FixNamespaceComments: false
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+BreakBeforeBraces: Attach
+PointerAlignment: Right
+IndentCaseLabels: true
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
+AlignEscapedNewlines: DontAlign
+AlignTrailingComments:
+  Kind: Leave
+BreakTemplateDeclarations: Leave
+EmptyLineBeforeAccessModifier: Leave
+EmptyLineAfterAccessModifier: Leave
+AllowShortBlocksOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true

@@ -52,45 +52,45 @@ int test_lattice_spi() {
     write(fd, "0", 1);
     close(fd);
     usleep(50000); // we have to wait 50ms until we can send commands
-	
 
-	fprintf(stdout, "\n\nOK, we should have an open SPI-connection now. Lets see if we can communicate with the FPGA...\n\n");
 
-	
-	// send READ_ID command [class A command] -> read 32-bit IDCODE and check it
+    fprintf(stdout, "\n\nOK, we should have an open SPI-connection now. Lets see if we can communicate with the FPGA...\n\n");
+
+
+    // send READ_ID command [class A command] -> read 32-bit IDCODE and check it
     fprintf(stdout, "Try to read the 32-bit IDCODE of the FPGA...\n");
-	tr.len = 8; // 8-bit command + 24-bit dummy-data + 32-bit read-data
-	memset(&tx_buffer[0], 0, 8); // reset tx-buffer to 0x00
-	tx_buffer[0] = 0xE0; // command = READ_ID
-	ret = ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr);
-	if (ret < 0) {
-		perror("Error: SPI-transmission failed");
-		goto cleanup;
-	}
-	uint32_t idcode;
-	memcpy(&idcode, &rx_buffer[4], 4); // copy received IDCODE to variable
+    tr.len = 8; // 8-bit command + 24-bit dummy-data + 32-bit read-data
+    memset(&tx_buffer[0], 0, 8); // reset tx-buffer to 0x00
+    tx_buffer[0] = 0xE0; // command = READ_ID
+    ret = ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr);
+    if (ret < 0) {
+        perror("Error: SPI-transmission failed");
+        goto cleanup;
+    }
+    uint32_t idcode;
+    memcpy(&idcode, &rx_buffer[4], 4); // copy received IDCODE to variable
 //	if (idcode != 0x00000000) {
 //		perror("Error: Unexpected IDCODE");
 //		goto cleanup;
 //	}
-	fprintf(stdout, "  Received IDCODE = 0x%8x\n", idcode);
+    fprintf(stdout, "  Received IDCODE = 0x%8x\n", idcode);
 
-	// wait 10ms
-	usleep(10000);
-	
-	// check status register
-	fprintf(stdout, "Try to read the 32-bit status-register of the FPGA...\n");
-	tr.len = 8; // 8-bit command + 24-bit dummy-data + 32-bit read-data
-	memset(&tx_buffer[0], 0, 8); // reset tx-buffer to 0x00
-	tx_buffer[0] = 0x3C; // command = LSC_READ_STATUS
-	ret = ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr);
-	if (ret < 0) {
-		perror("Error: SPI-transmission failed");
-		goto cleanup;
-	}
-	uint32_t status;
-	memcpy(&status, &rx_buffer[4], 4); // copy received status to variable
-	fprintf(stdout, "  Received status-register = 0x%8x\n", status);
+    // wait 10ms
+    usleep(10000);
+
+    // check status register
+    fprintf(stdout, "Try to read the 32-bit status-register of the FPGA...\n");
+    tr.len = 8; // 8-bit command + 24-bit dummy-data + 32-bit read-data
+    memset(&tx_buffer[0], 0, 8); // reset tx-buffer to 0x00
+    tx_buffer[0] = 0x3C; // command = LSC_READ_STATUS
+    ret = ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr);
+    if (ret < 0) {
+        perror("Error: SPI-transmission failed");
+        goto cleanup;
+    }
+    uint32_t status;
+    memcpy(&status, &rx_buffer[4], 4); // copy received status to variable
+    fprintf(stdout, "  Received status-register = 0x%8x\n", status);
 
     fprintf(stdout, "Done.\n");
 

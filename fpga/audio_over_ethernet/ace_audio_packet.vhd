@@ -3,11 +3,11 @@
 -- christian@noeding-online.de
 -- Released under GNU General Public License v3
 -- Source: https://www.github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This file contains an ethernet-packet-generator to send individual bytes to an EthernetMAC directly
 -- Part of this work is based on reverse-engineering of PatrLind: https://github.com/PatrLind/ah_ace_protocol
--- 
--- 
+--
+--
 -- The ACE-protocol is quite simple:
 -- ====================================================================================
 -- 6 Bytes Destination-MAC-Address (FF:FF:FF:FF:FF:FF)
@@ -16,12 +16,12 @@
 -- 4 Bytes 802.1Q Tag (0x00 0x02 0x00 0xDD)
 -- 195 Bytes of PCM Audio-Data (65 Audio-Channels with 3 bytes per channel)
 -- 26 Bytes of Control-Data (presumably ethernet)
--- 
+--
 -- Total data-size is always 221 bytes
 -- The total frame size is either 239 bytes when using VLAN or 235 bytes without VLAN
--- 
--- 
--- 
+--
+--
+--
 -- ----------------------------------------------------------------------------------------------------
 -- Begin of ACE-message-frame
 -- ----------------------------------------------------------------------------------------------------
@@ -46,20 +46,20 @@
 -- ----------------------------------------------------------------------------------------------------
 -- End of ACE-message-frame
 -- ----------------------------------------------------------------------------------------------------
--- 
--- 
+--
+--
 -- Audio-framerate is 48kHz with 24bit PCM-encoded audio
 -- Channel 0 is the sync-channel with the following repeating content:
 -- byte 0 (LSB): 6-bit counter: 0x40, 0x44, 0x48, 0x4C, 0x50, 0x54, 0x58, 0x5C, 0x60, 0x64, 0x68, 0x6C, 0x70, 0x74, 0x78, 0x7C
 -- byte 1..2 (MSB): 0x00
--- 
+--
 -- the type Control-Data is defined by the first byte:
 -- 0x00 -> No control Data. All 25 bytes of Control Data are zero
 -- 0x59 -> Start of new ethernet-frame
 -- 0x99 -> 25 following bytes are valid
 -- 0x80 -> 25 following bytes are invalid
 -- 0x85 only the following 5 bytes are valid
--- 
+--
 -- Hence, control data contains chunks of regular ethernet frames with regular 8-byte preamble
 -- To decode it, the 25 bytes have to be concatenated while dropping the trailing zeros at the end according
 -- to Control-Data byte.
@@ -89,7 +89,7 @@ architecture Behavioral of ace_audio_packet is
 	-- Constants
 	constant AUDIO_CHANNELS				: integer := 1 + 64; -- 1 Sync-Channel + 64 Audio-Channels
 	constant BYTES_PER_SAMPLE			: integer := 3;
-	
+
 	constant HEADER_LENGTH				: integer := 14; -- dest-/src-MAC-address + length of first payload-block
 	constant AUDIO_BUFFER_LENGTH		: integer := AUDIO_CHANNELS * BYTES_PER_SAMPLE;
 	constant CONTROL_DATA_LENGTH		: integer := 26; -- data for tunnelled network / control-signals
@@ -104,7 +104,7 @@ architecture Behavioral of ace_audio_packet is
 	signal ace_frame		: t_ethernet_frame;
 	type t_sample_buffer is array (0 to AUDIO_BUFFER_LENGTH - 1) of std_logic_vector(7 downto 0);
 	signal sample_buffer		: t_sample_buffer;
-begin         
+begin
 	process (tx_clk)
 		variable bitPointer: integer range 0 to 1700; -- maximum is 1560 bits, but we give some headroom
 	begin
@@ -115,9 +115,9 @@ begin
 				tx_enable <= '0';
 				byte_counter <= 0;
 				ace_tx_busy <= '1';
-				
+
 				-- 7 preamble bytes + SFD will be added by Ethernet-MAC
-				
+
 				-- MAC HEADER (14 bytes)
 				-- fill MAC-Header with desired values
 				ace_frame(0) <= x"FF"; --dst_mac_address(47 downto 40); -- MSB contains typical left side of MAC
@@ -137,7 +137,7 @@ begin
 				-- length of payload-data of first block (audio and control-data)
 				ace_frame(12) <= x"00";
 				ace_frame(13) <= x"DD"; -- 0x00DD = 221 bytes
-				
+
 				-- Audio-Data (195 bytes)
 				-- byte 0 contains PCM byte 2
 				-- byte 1 contains PCM byte 1
@@ -145,17 +145,17 @@ begin
 				-- nibbles of all bytes are swapped
 				for i in 0 to AUDIO_CHANNELS - 1 loop
 					bitPointer := i * 3 * 8;
-				
+
 					-- byte 0                             LOW-NIBBLE of byte 2          |        HIGH-NIBBLE of byte 2
 					ace_frame(14 + (i * 3) + 0) <= audio_in(bitPointer + 3 + 16 downto bitPointer + 0 + 16) & audio_in(bitPointer + 7 + 16 downto bitPointer + 4 + 16);
-					
+
 					-- byte 1                             LOW-NIBBLE of byte 1          |        HIGH-NIBBLE of byte 1
 					ace_frame(14 + (i * 3) + 1) <= audio_in(bitPointer + 3 + 8 downto bitPointer + 0 + 8) & audio_in(bitPointer + 7 + 8 downto bitPointer + 4 + 8);
-					
+
 					-- byte 2                             LOW-NIBBLE of byte 0          |        HIGH-NIBBLE of byte 0
 					ace_frame(14 + (i * 3) + 2) <= audio_in(bitPointer + 3 + 0 downto bitPointer + 0 + 0) & audio_in(bitPointer + 7 + 0 downto bitPointer + 4 + 0);
 				end loop;
-				
+
 				-- Control-Data (26 bytes)
 				ace_frame(209) <= x"00"; -- control-value. If 0x00, then all control-data-bytes are 0x00
 				ace_frame(210) <= x"00";
@@ -183,9 +183,9 @@ begin
 				ace_frame(232) <= x"00";
 				ace_frame(233) <= x"00";
 				ace_frame(234) <= x"00";
-				
+
 				s_SM_Ethernet <= s_Start;
-				
+
 			elsif (s_SM_Ethernet = s_Start) then
 				-- wait until MAC is ready again
 				if (tx_busy = '0') then
@@ -195,21 +195,21 @@ begin
 
 					s_SM_Ethernet <= s_Transmit;
 				end if;
-			
+
 			elsif (s_SM_Ethernet = s_Transmit) then
 				-- wait until previous byte is sent
 				if (tx_byte_sent = '1') then
 					-- send next byte and increment byte_counter
 					tx_data <= ace_frame(byte_counter);
-					
+
 					if (byte_counter = PACKET_LENGTH - 1) then
 						-- stop transmitting
 						s_SM_Ethernet <= s_End;
 					end if;
-					
+
 					byte_counter <= byte_counter + 1;
 				end if;
-				
+
 			elsif (s_SM_Ethernet = s_End) then
 				tx_enable <= '0';
 				tx_data <= "00000000";

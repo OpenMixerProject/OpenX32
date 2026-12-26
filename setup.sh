@@ -26,9 +26,6 @@ export RANLIB=${CHOST}-ranlib
 make
 sudo make install
 
-
-
-
 # install individual libraries for some tools
 # ========================================================================
 #echo "Installing libraries for ARM..."
@@ -41,8 +38,6 @@ sudo apt install zlib1g-dev:armel libz-dev:armel libudev-dev:armel
 
 # libasound2 required for audio-output
 #sudo apt install libasound2:armel
-
-
 
 # install Python 3 and pyATK to upload code to the i.MX25 via the USB connection
 # ==============================================================================

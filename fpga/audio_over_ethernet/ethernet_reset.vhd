@@ -2,7 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use IEEE.NUMERIC_STD.ALL;
 
-entity ethernet_reset is 
+entity ethernet_reset is
 	port
 	(
 		clk				: in std_logic;
@@ -28,13 +28,13 @@ begin
 				phy_rstn <= '1';
 				mac_rst <= '0';
 				tx_online <= '0';
-				
+
 				if (power_good = '1') then
 					counter <= counter + 1;
 				else
 					counter <= 0;
 				end if;
-				
+
 				-- wait 4 ms
 				if (counter > 4) then
 					s_SM_Ethernet <= s_Reset;
@@ -44,9 +44,9 @@ begin
 				phy_rstn <= '0';
 				mac_rst <= '1';
 				counter <= 0;
-				
+
 				s_SM_Ethernet <= s_Wait2;
-				
+
 			elsif s_SM_Ethernet = s_Wait2 then
 				-- wait 4 ms
 				if (counter < 4) then
@@ -55,7 +55,7 @@ begin
 					counter <= 0;
 					s_SM_Ethernet <= s_Wait3;
 				end if;
-				
+
 			elsif s_SM_Ethernet = s_Wait3 then
 				-- disable reset signal
 				phy_rstn <= '1';
@@ -67,7 +67,7 @@ begin
 					counter <= 0;
 					s_SM_Ethernet <= s_Wait4;
 				end if;
-				
+
 			elsif s_SM_Ethernet = s_Wait4 then
 
 				counter <= counter + 1;
@@ -84,7 +84,7 @@ begin
 
 			elsif s_SM_Ethernet = s_Wait5 then
 				sendArpRequest <= '0';
-				
+
 				counter <= counter + 1;
 				-- wait 3 seconds
 				if (counter > 3000) then
@@ -94,7 +94,7 @@ begin
 
 			elsif s_SM_Ethernet = s_Done then
 				tx_online <= '1';
-				-- stay here forever
+			-- stay here forever
 			end if;
 		end if;
 	end process;

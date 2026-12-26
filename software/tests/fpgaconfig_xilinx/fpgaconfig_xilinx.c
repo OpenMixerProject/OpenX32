@@ -60,7 +60,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     uint32_t spiSpeed = SPI_SPEED_HZ;
 
     // libgpiod variables
-/*
+    /*
     struct gpiod_chip *gpio0_chip = NULL;
     struct gpiod_line *prog_b_line = NULL;
     struct gpiod_line *done_line = NULL;
@@ -68,7 +68,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
 
     fprintf(stdout, "FPGA Configuration Tool v0.1.0\n");
 
-/*
+    /*
     fprintf(stdout, "  Connecting to GPIOs...\n");
     gpio0_chip = gpiod_chip_open_by_name("gpiochip0");
     prog_b_line = gpiod_chip_get_line(gpio0_chip, PROG_B_GPIO_OFFSET);
@@ -98,7 +98,8 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     spi_fd = open(SPI_DEVICE, O_RDWR);
     if (spi_fd < 0) {
         perror("Error: Could not open SPI-device");
-        ret = -1; goto cleanup_gpio;
+        ret = -1;
+        goto cleanup_gpio;
     }
 
     // SPI-Modus (0 = CPOL=0, CPHA=0; Xilinx FPGAs oft Modus 0 oder 2)
@@ -113,33 +114,35 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     bitstream_file = fopen(bitstream_path, "rb");
     if (!bitstream_file) {
         perror("Error: Could not open bitstream-file");
-        ret = -1; goto cleanup;
+        ret = -1;
+        goto cleanup;
     }
     if ((bytes_read = fread(buf, 1, sizeof(buf), bitstream_file)) > 0) {
         if (buf[0] != 0xFF) {
             // skip header
-            offset = ((buf[0]<<8) | buf[1]) + 4;
+            offset = ((buf[0] << 8) | buf[1]) + 4;
 
             // find 'e' record in header
             while (buf[offset] != 0x65) {
                 // skip the record
-                offset += (buf[offset+1]<<8 | buf[offset+2]) + 3;
+                offset += (buf[offset + 1] << 8 | buf[offset + 2]) + 3;
 
                 // exit if the next record isn't within the buffer
                 if (offset >= 1022) {
                     perror("Error: Cannot find expected header in bit-file!");
-                    ret -1; goto cleanup;
-		}
+                    ret - 1;
+                    goto cleanup;
+                }
             }
 
             // skip the field name and bitstrem length
             offset += 5;
 
             fprintf(stdout, "Detected bit-file with %d bytes of header...\n", offset);
-	}else{
+        } else {
             fprintf(stdout, "Detected bin-file without header...\n");
             offset = 0; // start reading at byte 0
-	}
+        }
     }
     fclose(bitstream_file);
 
@@ -148,12 +151,13 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     bitstream_file = fopen(bitstream_path, "rb");
     if (!bitstream_file) {
         perror("Error: Could not open bitstream-file");
-        ret = -1; goto cleanup;
+        ret = -1;
+        goto cleanup;
     }
-	// read number of header-bytes to buffer (will remain unused and will be overwritten)
-	if (offset > 0) {
-	    fread(tx_buffer, 1, offset, bitstream_file);
-	}
+    // read number of header-bytes to buffer (will remain unused and will be overwritten)
+    if (offset > 0) {
+        fread(tx_buffer, 1, offset, bitstream_file);
+    }
 
     // now send the data
     fprintf(stdout, "Send bitstream '%s' to FPGA...\n", bitstream_path);
@@ -170,7 +174,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     close(fd);
     usleep(500);
 
-/*
+    /*
     gpiod_line_set_value(prog_b_line, 0);
     usleep(5); // wait at least 300ns-500ns (here 5us) to restart configuration-process (see Xilinx UG332 for more information)
     gpiod_line_set_value(prog_b_line, 1);
@@ -195,7 +199,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
         for (int i = 0; i < progress_bar_width; ++i) {
             if (i < progress) {
                 printf("█");
-            }else{
+            } else {
                 printf(" ");
             }
         }
@@ -205,7 +209,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
 
     fprintf(stdout, "\n\nBitstream transmitted.\n");
 
-/*
+    /*
     // write additional dummy-data (ones = 0xFF = 0b11111111) to finalize configuration
     tr.len = 8; // eight additional bytes
     for (uint16_t i=0; i<100; i++) {
@@ -215,7 +219,7 @@ int configure_spartan3a_spi(const char *bitstream_path) {
     ioctl(spi_fd, SPI_IOC_MESSAGE(1), &tr);
 */
 
-/*
+    /*
     // check DONE-pin
     fprintf(stdout, "Checking DONE-pin...\n");
     usleep(100 * 1000); // 100ms warten
@@ -238,7 +242,7 @@ cleanup:
     if (spi_fd >= 0) close(spi_fd);
 
 cleanup_gpio:
-/*
+    /*
     if (prog_b_line) gpiod_line_release(prog_b_line);
     if (done_line) gpiod_line_release(done_line);
     if (gpio0_chip) gpiod_chip_close(gpio0_chip);

@@ -11,7 +11,6 @@
 // TODO: read X32-SD-Card and check which device-type we are
 
 
-
 // standard includes
 #include <stdio.h>
 #include <stdlib.h>

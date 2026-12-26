@@ -40,10 +40,10 @@ uint32_t reverseBitOrder_uint32(uint32_t n) {
     return n;
 }
 
-void reverseBitOrderArray(uint8_t* data, uint32_t len) {
+void reverseBitOrderArray(uint8_t *data, uint32_t len) {
     // reverse bits in array
-    uint32_t* pData = (uint32_t*)data;
-    for (uint32_t i = 0; i < (len/4); i++) {
+    uint32_t *pData = (uint32_t *)data;
+    for (uint32_t i = 0; i < (len / 4); i++) {
         *pData = reverseBitOrder_uint32(*pData);
         pData++;
     }
@@ -82,14 +82,16 @@ int configure_dsp_spi(const char *bitstream_path_a, const char *bitstream_path_b
     spi_fd[0] = open(SPI_DEVICE_A, O_RDWR);
     if (spi_fd[0] < 0) {
         perror("Error: Could not open SPI-device A");
-        ret = -1; goto cleanup_gpio;
+        ret = -1;
+        goto cleanup_gpio;
     }
     if (numStreams == 2) {
         fprintf(stdout, "  Connecting to SPI %s...\n", SPI_DEVICE_B);
-	spi_fd[1] = open(SPI_DEVICE_B, O_RDWR);
-	if (spi_fd[1] < 0) {
+        spi_fd[1] = open(SPI_DEVICE_B, O_RDWR);
+        if (spi_fd[1] < 0) {
             perror("Error: Could not open SPI-device B");
-            ret = -1; goto cleanup_gpio;
+            ret = -1;
+            goto cleanup_gpio;
         }
     }
     // SPI-Modus 3 (3 = CPOL=1, CPHA=1)
@@ -131,30 +133,31 @@ int configure_dsp_spi(const char *bitstream_path_a, const char *bitstream_path_b
     // wait at least 4096 16MHz clock-cycles (256 us) (see page 16-10 of ADSP-2137x SHARC Processor Hardware Reference v2.2)
     usleep(500);
 
-	for (uint8_t i = 0; i < numStreams; i++) {
-		bitstream_file[i] = fopen(bitstream_path_a, "rb");
-		if (!bitstream_file[i]) {
-			perror("Error: Could not open bitstream-file\n");
-			ret = -1; goto cleanup;
-		}
+    for (uint8_t i = 0; i < numStreams; i++) {
+        bitstream_file[i] = fopen(bitstream_path_a, "rb");
+        if (!bitstream_file[i]) {
+            perror("Error: Could not open bitstream-file\n");
+            ret = -1;
+            goto cleanup;
+        }
 
-		// now send the data
-		fprintf(stdout, "Send bitstream to DSP #%u...\n", i+1);
-		totalBytesSent = 0;
-		progress_bar_width = 50;
-		while ((bytesRead = fread(&spiTxData[0], 1, sizeof(spiTxData), bitstream_file[i])) > 0) {
-                        tr.len = bytesRead;
+        // now send the data
+        fprintf(stdout, "Send bitstream to DSP #%u...\n", i + 1);
+        totalBytesSent = 0;
+        progress_bar_width = 50;
+        while ((bytesRead = fread(&spiTxData[0], 1, sizeof(spiTxData), bitstream_file[i])) > 0) {
+            tr.len = bytesRead;
 
-                        // reverse bitorder as linux-driver seems to have no support for this
-                        reverseBitOrderArray(&spiTxData[0], bytesRead);
+            // reverse bitorder as linux-driver seems to have no support for this
+            reverseBitOrderArray(&spiTxData[0], bytesRead);
 
-			ret = ioctl(spi_fd[i], SPI_IOC_MESSAGE(1), &tr);
-			if (ret < 0) {
-				perror("Error: SPI-transmission failed\n");
-				goto cleanup;
-			}
+            ret = ioctl(spi_fd[i], SPI_IOC_MESSAGE(1), &tr);
+            if (ret < 0) {
+                perror("Error: SPI-transmission failed\n");
+                goto cleanup;
+            }
 
-/*
+            /*
                         // check handshake
                         if ((spiRxData[0] != 0xFF) && (spiRxData[1] != 0xFF) && (spiRxData[2] != 0xFF) && (spiRxData[3] != 0xFF)) {
                             // wait for DSP
@@ -167,29 +170,29 @@ int configure_dsp_spi(const char *bitstream_path_a, const char *bitstream_path_b
                             }
                         }
 */
-			// calculate progress-bar
-			totalBytesSent += bytesRead;
-			int progress = (int)((double)totalBytesSent / file_size[i] * progress_bar_width);
-			printf("\r[");
-			for (int i = 0; i < progress_bar_width; ++i) {
-				if (i < progress) {
-					printf("█");
-				}else{
-					printf(" ");
-				}
-			}
-			printf("] %ld/%ld Bytes (%.2f%%)", totalBytesSent, file_size[i], (double)totalBytesSent / file_size[i] * 100);
-			fflush(stdout);
-		}
-		printf("\n");
-	}
+            // calculate progress-bar
+            totalBytesSent += bytesRead;
+            int progress = (int)((double)totalBytesSent / file_size[i] * progress_bar_width);
+            printf("\r[");
+            for (int i = 0; i < progress_bar_width; ++i) {
+                if (i < progress) {
+                    printf("█");
+                } else {
+                    printf(" ");
+                }
+            }
+            printf("] %ld/%ld Bytes (%.2f%%)", totalBytesSent, file_size[i], (double)totalBytesSent / file_size[i] * 100);
+            fflush(stdout);
+        }
+        printf("\n");
+    }
     fprintf(stdout, "\n\nBitstream transmitted.\n");
 
 cleanup:
-	for (uint8_t i = 0; i < numStreams; i++) {
-		if (bitstream_file[i]) fclose(bitstream_file[i]);
-		if (spi_fd[i] >= 0) close(spi_fd[i]);
-	}
+    for (uint8_t i = 0; i < numStreams; i++) {
+        if (bitstream_file[i]) fclose(bitstream_file[i]);
+        if (spi_fd[i] >= 0) close(spi_fd[i]);
+    }
 
 cleanup_gpio:
     return ret;
@@ -202,7 +205,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    return configure_dsp_spi(argv[1], argv[2], (argc-1)); // paths to file 1 and 2, number of streams
+    return configure_dsp_spi(argv[1], argv[2], (argc - 1)); // paths to file 1 and 2, number of streams
 
-	return 0;
+    return 0;
 }

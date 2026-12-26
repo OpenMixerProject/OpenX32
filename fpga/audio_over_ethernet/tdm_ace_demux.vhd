@@ -1,30 +1,30 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025-2026 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all; 
+use ieee.std_logic_unsigned.all;
 use ieee.numeric_std.all; -- lib for unsigned and signed
 
 entity tdm_ace_demux is
@@ -68,7 +68,7 @@ begin
 				-- rising edge of ace_tx_busy -> clear audio_ready_flag
 				audio_ready <= '0';
 			end if;
-		
+
 			-- check for fsync
 			if (fsync = '1' and zfsync = '0') then
 				-- output MSB of sample_data on next falling edge
@@ -95,7 +95,7 @@ begin
 			else
 				bit_cnt <= bit_cnt + 1;
 			end if;
-			
+
 			if (bit_cnt = (31)) then
 				-- copy channel-data to output-register
 				audio_out(47  + 192 downto 24  + 192) <= tdm0_in; -- channel 2
@@ -166,11 +166,11 @@ begin
 				audio_out(167 + 192*7 downto 144 + 192*7) <= tdm5_in;
 				audio_out(191 + 192*7 downto 168 + 192*7) <= tdm6_in;
 				audio_out(215 + 192*7 downto 192 + 192*7) <= tdm7_in;
-				
+
 				-- set "audio-ready"-flag and start transmitting using EthernetMAC
 				audio_ready <= '1';
 			end if;
-			
+
 			zfsync <= fsync;
 		end if;
 	end process;

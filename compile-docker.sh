@@ -8,20 +8,20 @@ DOCKER_IMAGE="openx32-builder:trixie"
 DOCKER_CONFIG_DIR="${BUILD_DIR}/docker-config"
 
 if [[ -n "${DOCKER_HOST:-}" ]]; then
-    DOCKER_HOST_URI="${DOCKER_HOST}"
+	DOCKER_HOST_URI="${DOCKER_HOST}"
 elif [[ -S "${HOME}/.docker/run/docker.sock" ]]; then
-    DOCKER_HOST_URI="unix://${HOME}/.docker/run/docker.sock"
+	DOCKER_HOST_URI="unix://${HOME}/.docker/run/docker.sock"
 else
-    DOCKER_HOST_URI="unix:///var/run/docker.sock"
+	DOCKER_HOST_URI="unix:///var/run/docker.sock"
 fi
 
 mkdir -p "${BUILD_DIR}" "${OUT_DIR}" "${DOCKER_CONFIG_DIR}"
 
 DOCKER_CONFIG="${DOCKER_CONFIG_DIR}" DOCKER_HOST="${DOCKER_HOST_URI}" DOCKER_BUILDKIT=0 \
-docker build -t "${DOCKER_IMAGE}" - <<'DOCKERFILE'
+	docker build -t "${DOCKER_IMAGE}" - <<'DOCKERFILE'
 FROM debian:trixie
 ENV DEBIAN_FRONTEND=noninteractive
-RUN dpkg --add-architecture armel \ 
+RUN dpkg --add-architecture armel \
         && apt-get update \
         && apt-get install -y --no-install-recommends \
             sudo \
@@ -58,15 +58,15 @@ RUN dpkg --add-architecture armel \
 DOCKERFILE
 
 DOCKER_CONFIG="${DOCKER_CONFIG_DIR}" DOCKER_HOST="${DOCKER_HOST_URI}" \
-docker run --rm \
-  -i \
-  -u "$(id -u):$(id -g)" \
-  -v "${ROOT_DIR}:${ROOT_DIR}" \
-  -w "${ROOT_DIR}" \
-  -e ROOT_DIR="${ROOT_DIR}" \
-  -e BUILD_DIR="${BUILD_DIR}" \
-  "${DOCKER_IMAGE}" \
-  bash -s <<'BUILD'
+	docker run --rm \
+	-i \
+	-u "$(id -u):$(id -g)" \
+	-v "${ROOT_DIR}:${ROOT_DIR}" \
+	-w "${ROOT_DIR}" \
+	-e ROOT_DIR="${ROOT_DIR}" \
+	-e BUILD_DIR="${BUILD_DIR}" \
+	"${DOCKER_IMAGE}" \
+	bash -s <<'BUILD'
 
 set -euo pipefail
 

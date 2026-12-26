@@ -11,7 +11,7 @@ entity uart_collector is
 		uart3_in	: in std_logic;
 		uart4_in	: in std_logic;
 		card_rdy : in std_logic;
-		
+
 		uart_out	: out std_logic
 	);
 end uart_collector;

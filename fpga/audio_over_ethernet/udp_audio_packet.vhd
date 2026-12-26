@@ -5,19 +5,19 @@
 -- Source: https://www.github.com/xn--nding-jua/AES50_Transmitter
 --
 -- This file contains an ethernet-packet-generator to send individual bytes to an EthernetMAC directly.
--- 
+--
 -- Please Note: at the moment this implementation does not use ARP to register
 -- any route to the destination. To receive data anyway, you can add the route
 -- manually. For windows use this command (until next reboot):
--- 
+--
 -- arp -s IP_ADDRESS MAC_ADDRESS
 -- Example:
 -- arp -s 111.222.333.444 11-22-33-44-55-6
--- 
+--
 -- This allows receiving UDP-packets without problem through the NIC/Drive
 -- You can make this permament using "netsh"-command. But it would be better
 -- to implement ARP as shown here: https://github.com/xn--nding-jua/FPGA_Ethernet
--- 
+--
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -69,7 +69,7 @@ architecture Behavioral of udp_audio_packet is
 	constant BYTES_PER_SAMPLE			: integer := 3; -- 2 (16-bit), 3 (24-bit) or 4 (32-bit)
 	constant AUDIO_START_SIGNAL		: integer := 8;
 	constant AUDIO_BUFFER_LENGTH		: integer := BUFFERED_AUDIO_SAMPLES * AUDIO_CHANNELS * BYTES_PER_SAMPLE;
-	
+
 	constant MAC_HEADER_LENGTH			: integer := 14;
 	constant IP_HEADER_LENGTH			: integer := 5 * (32 / 8); -- Header length always 20 bytes (5 * 32 bit words)
 	constant UDP_PSEUDO_HEADER_LENGTH: integer := 8;
@@ -100,11 +100,11 @@ architecture Behavioral of udp_audio_packet is
 	signal udp_frame					: t_ethernet_frame;
 	type t_sample_buffer is array (0 to AUDIO_BUFFER_LENGTH - 1) of std_logic_vector(7 downto 0);
 	signal sample_buffer				: t_sample_buffer;
-	
+
 	signal frame_start : std_logic := '0';
 	signal zaudio_sync : std_logic := '0';
 	signal audio_buffer_ptr : integer range 0 to PACKET_LENGTH + 20 := 0; -- keep some headroom
-begin         
+begin
 	process (tx_clk)
 		variable Word: std_logic_vector(15 downto 0);
 		variable udpWord: std_logic_vector(15 downto 0); -- process multiple words at once
@@ -125,7 +125,7 @@ begin
 					frame_start <= '1'; -- set flag to read buffer when state-machine enteres s_Idle again
 					audio_buffer_ptr <= 0; -- reset to first element
 				end if;
-				
+
 				sample_buffer(audio_buffer_ptr + 0) <= audio_ch0_in(7 downto 0); -- LSB of audiosample
 				sample_buffer(audio_buffer_ptr + 1) <= audio_ch0_in(15 downto 8);
 				sample_buffer(audio_buffer_ptr + 2) <= audio_ch0_in(23 downto 16); -- MSB of audiosample
@@ -190,7 +190,7 @@ begin
 				sample_buffer(audio_buffer_ptr + 46) <= audio_ch15_in(15 downto 8);
 				sample_buffer(audio_buffer_ptr + 47) <= audio_ch15_in(23 downto 16); -- MSB of audiosample
 			end if;
-		
+
 			-- send UDP-frames with stored audio-data
 			if ((frame_start = '1') and (s_SM_Ethernet = s_Idle)) then
 				frame_start <= '0';
@@ -198,9 +198,9 @@ begin
 				packet_counter <= packet_counter + 1; -- increment packet counter
 				tx_enable <= '0';
 				byte_counter <= 0;
-				
+
 				-- 7 preamble bytes + SFD will be added by Ethernet-MAC
-				
+
 				-- MAC HEADER (14 bytes)
 				-- fill MAC-Header with desired values 00-24-9B-7F-B9-2A
 				udp_frame(0) <= dst_mac_address(47 downto 40); -- MSB contains typical left side of MAC
@@ -239,13 +239,13 @@ begin
 				udp_frame(27) <= src_ip_address(23 downto 16);
 				udp_frame(28) <= src_ip_address(15 downto 8);
 				udp_frame(29) <= src_ip_address(7 downto 0);
-				
+
 				udp_frame(30) <= dst_ip_address(31 downto 24); -- MSB contains typical "192"
 				udp_frame(31) <= dst_ip_address(23 downto 16);
 				udp_frame(32) <= dst_ip_address(15 downto 8);
 				udp_frame(33) <= dst_ip_address(7 downto 0);
 				-- options | padding
-				
+
 				-- UDP HEADER (8 bytes)
 				udp_frame(34) <= src_udp_port(15 downto 8);
 				udp_frame(35) <= src_udp_port(7 downto 0);
@@ -279,7 +279,7 @@ begin
 				udp_calculating_checksum    <= '1';
 
 				s_SM_Ethernet <= s_CalcChecksum;
-				
+
 			elsif (s_SM_Ethernet = s_CalcChecksum) then
 				-- calculate checksum for IP-Header
 				if (checksum_byte_count < IP_HEADER_LENGTH) then
@@ -295,7 +295,7 @@ begin
 						calculating_checksum    <= '0';
 					end if;
 				end if;
-			
+
 				-- calculate checksum for UDP-Payload
 				if (udp_checksum_byte_count < (UDP_PSEUDO_HEADER_LENGTH + UDP_HEADER_LENGTH + UDP_PAYLOAD_LENGTH)) then
 					udpWord                    := udp_frame(MAC_HEADER_LENGTH + IP_HEADER_LENGTH - UDP_PSEUDO_HEADER_LENGTH + udp_checksum_byte_count) & udp_frame(MAC_HEADER_LENGTH + IP_HEADER_LENGTH - UDP_PSEUDO_HEADER_LENGTH + udp_checksum_byte_count + 1);
@@ -316,7 +316,7 @@ begin
 				if ((calculating_checksum = '0') and (udp_calculating_checksum = '0')) then
 					s_SM_Ethernet <= s_Start;
 				end if;
-				
+
 			elsif (s_SM_Ethernet = s_Start) then
 				-- wait until MAC is ready again
 				if (tx_busy = '0') then
@@ -331,21 +331,21 @@ begin
 
 					s_SM_Ethernet <= s_Transmit;
 				end if;
-			
+
 			elsif (s_SM_Ethernet = s_Transmit) then
 				-- wait until previous byte is sent
 				if (tx_byte_sent = '1') then
 					-- send next byte and increment byte_counter
 					tx_data <= udp_frame(byte_counter);
-					
+
 					if (byte_counter = PACKET_LENGTH - 1) then
 						-- stop transmitting
 						s_SM_Ethernet <= s_End;
 					end if;
-					
+
 					byte_counter <= byte_counter + 1;
 				end if;
-				
+
 			elsif (s_SM_Ethernet = s_End) then
 				tx_enable <= '0';
 				tx_data <= "00000000";
