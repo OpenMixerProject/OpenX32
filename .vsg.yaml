@@ -1,0 +1,11 @@
+# Only indentation (tabs), no renaming, no change of upper/lower case, no re-aligning
+rule:
+  global:
+    disable: true
+    indent_style: smart_tabs
+    indent_size: 4
+  group:
+    indent:
+      disable: false
+  library_008: # "use" stays in the first column
+    disable: true
