@@ -1,21 +1,21 @@
 /*
-    ____                  __   ______ ___  
-   / __ \                 \ \ / /___ \__ \ 
+    ____                  __   ______ ___
+   / __ \                 \ \ / /___ \__ \
   | |  | |_ __   ___ _ __  \ V /  __) | ) |
-  | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
-  | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+  | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+  | |__| | |_) |  __/ | | |/ . \ ___) / /_
    \____/| .__/ \___|_| |_/_/ \_\____/____|
-         | |                               
-         |_|                               
-  
+         | |
+         |_|
+
   OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
   Copyright 2025 OpenMixerProject
   https://github.com/OpenMixerProject/OpenX32
-  
+
   This program is free software; you can redistribute it and/or
   modify it under the terms of the GNU General Public License
   version 3 as published by the Free Software Foundation.
-  
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
@@ -50,7 +50,7 @@ int main() {
     int fd;
     unsigned char buffer[SD_READ_OFFSET_END - SD_READ_OFFSET_START + 1];
     ssize_t bytes_read;
-    
+
 
     printf("x32sdconfig started\n\n");
 
@@ -80,7 +80,7 @@ int main() {
     }
 
     // check for expected ":CFG"
-    if (strncmp(buffer, ":CFG", 4) != 0){
+    if (strncmp(buffer, ":CFG", 4) != 0) {
         // unexpected data
         printf("ERROR: unexpected data\n");
         return EXIT_FAILURE;
@@ -120,7 +120,6 @@ int main() {
     fclose(file);
 
 
-
     // now configure the network-interface
     char *interface_name = "eth0";
     struct ifreq ifr;
@@ -128,8 +127,8 @@ int main() {
     sock = socket(AF_INET, SOCK_DGRAM, 0);
     if (sock == -1) {
         // cannot create socket
-         printf("ERROR: cannot create socket\n");
-         return EXIT_FAILURE;
+        printf("ERROR: cannot create socket\n");
+        return EXIT_FAILURE;
     }
     strncpy(ifr.ifr_name, interface_name, IFNAMSIZ - 1);
     ifr.ifr_name[IFNAMSIZ - 1] = 0;
@@ -156,13 +155,13 @@ int main() {
     char *endptr;
 
     //str
-    char* pdest = strstr(buffer, ":MAC=");
-    if (pdest!= NULL){
+    char *pdest = strstr(buffer, ":MAC=");
+    if (pdest != NULL) {
         //printf("pdest=%s\n", pdest);
 
-        for (uint8_t i=0; i<6; i++) {
-            byte_str[0] = pdest[5 + (i*2)];
-            byte_str[1] = pdest[5 + (i*2) + 1];
+        for (uint8_t i = 0; i < 6; i++) {
+            byte_str[0] = pdest[5 + (i * 2)];
+            byte_str[1] = pdest[5 + (i * 2) + 1];
             byte_str[2] = '\0';
             mac_addr[i] = strtol(byte_str, &endptr, 16);
         }

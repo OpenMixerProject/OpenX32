@@ -29,10 +29,10 @@ echo ""
 echo "Compiling OpenX32 Operating System for the Behringer X32 Audio-Mixing Console"
 
 cleanup() {
-    tput csr 0 $(($(tput lines) - 1)) # reset scroll-region
-    tput rc                          # restore cursor
-    echo -e "\nScript beendet."
-    exit
+	tput csr 0 $(($(tput lines) - 1)) # reset scroll-region
+	tput rc                           # restore cursor
+	echo -e "\nScript beendet."
+	exit
 }
 trap cleanup SIGINT SIGTERM
 
@@ -45,25 +45,24 @@ DATA_LINES=$((LINES - 2)) # leave two lines for status-information
 tput csr 0 $DATA_LINES
 clear
 
-update_progress()
-{
-    local Percent=$1
-    local Text=$2
+update_progress() {
+	local Percent=$1
+	local Text=$2
 
 	# Text for log itself, to recognize the sections afterwards
 	echo "################ $Text #################"
 
-    # save cursor-Position
-    tput sc
-    # jump to row = rowcount-2 to display separator
-    tput cup $((LINES - 1)) 0
-    printf '%*s' "$COLUMNS" '' | tr ' ' '-' 
-    # jump to last row
-    tput cup $LINES 0
-    # display progressbar in green
-    echo -ne "\e[32m[COMPILING OPENX32]: $Percent% - Current: $Text\e[0m"
-    # move cursor back to old position for next script-output
-    tput rc
+	# save cursor-Position
+	tput sc
+	# jump to row = rowcount-2 to display separator
+	tput cup $((LINES - 1)) 0
+	printf '%*s' "$COLUMNS" '' | tr ' ' '-'
+	# jump to last row
+	tput cup $LINES 0
+	# display progressbar in green
+	echo -ne "\e[32m[COMPILING OPENX32]: $Percent% - Current: $Text\e[0m"
+	# move cursor back to old position for next script-output
+	tput rc
 }
 
 # ================ CHECK SCRIPT-PARAMETERS ================
@@ -79,57 +78,57 @@ CREATE_SSHKEY=false
 
 # Argumente verarbeiten
 while [[ $# -gt 0 ]]; do
-  case $1 in
-    --skip-uboot)
-      COMPILE_UBOOT=false
-      shift # Nächstes Argument prüfen
-      ;;
-    --skip-linux)
-      COMPILE_LINUX=false
-      shift
-      ;;
-    --skip-busybox)
-      COMPILE_BUSYBOX=false
-      shift
-      ;;
-    --skip-software)
-      COMPILE_SOFTWARE=false
-      shift
-      ;;
-    --glibc)
-      COMPILE_MUSL=false
-      shift
-      ;;
-    --lzma)
-      USE_LZMA=true
-      shift
-      ;;
-    --encrypted)
-      USE_ENCRYPTION=true
-      shift
-      ;;
-    --create-sshkey)
-      CREATE_SSHKEY=true
-      shift
-      ;;
-    --just-omc)
-      export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
-      if [ "$COMPILE_MUSL" = true ]; then
-          export PATH=/opt/cross/bin:$PATH
-      else
-          export PATH=/usr/bin:$PATH
-      fi
-      cd software/omc
-      git pull
-      ./compile.sh TARGET_XM32
-      cd ../..
-      exit 1;
-      ;;
-    *)
-      echo "Unknown Parameter: $1"
-      exit 1
-      ;;
-  esac
+	case $1 in
+		--skip-uboot)
+			COMPILE_UBOOT=false
+			shift # Nächstes Argument prüfen
+			;;
+		--skip-linux)
+			COMPILE_LINUX=false
+			shift
+			;;
+		--skip-busybox)
+			COMPILE_BUSYBOX=false
+			shift
+			;;
+		--skip-software)
+			COMPILE_SOFTWARE=false
+			shift
+			;;
+		--glibc)
+			COMPILE_MUSL=false
+			shift
+			;;
+		--lzma)
+			USE_LZMA=true
+			shift
+			;;
+		--encrypted)
+			USE_ENCRYPTION=true
+			shift
+			;;
+		--create-sshkey)
+			CREATE_SSHKEY=true
+			shift
+			;;
+		--just-omc)
+			export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
+			if [ "$COMPILE_MUSL" = true ]; then
+				export PATH=/opt/cross/bin:$PATH
+			else
+				export PATH=/usr/bin:$PATH
+			fi
+			cd software/omc
+			git pull
+			./compile.sh TARGET_XM32
+			cd ../..
+			exit 1
+			;;
+		*)
+			echo "Unknown Parameter: $1"
+			exit 1
+			;;
+	esac
 done
 
 update_progress 0 "Prepare compilation..."
@@ -181,9 +180,6 @@ cp files/imx25-pdk.dts linux/arch/arm/boot/dts/nxp/imx/imx25-pdk.dts
 cp files/libartnet_network.c software/libartnet/artnet/network.c
 # custom boot logo - fullscreen -> console has only 1 line!
 # cp files/linux-boot-logo_final.ppm linux/drivers/video/logo/logo_linux_clut224.ppm
-
-
-
 
 export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
 if [ "$COMPILE_MUSL" = true ]; then
@@ -246,19 +242,19 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 		cd libartnet
 		autoreconf -fi
 
-                ./configure \
-                        --host=arm-linux-gnueabi \
-                        --prefix=/opt/cross \
+		./configure \
+			--host=arm-linux-gnueabi \
+			--prefix=/opt/cross \
 			ac_cv_func_malloc_0_nonnull=yes \
 			ac_cv_func_realloc_0_nonnull=yes \
-                        CC=arm-linux-gnueabi-gcc \
-                        CXX=arm-linux-gnueabi-g++ \
-                        AR=arm-linux-gnueabi-ar \
-                        RANLIB=arm-linux-gnueabi-ranlib \
-                        LDFLAGS="-L/opt/cross/lib" \
-                        CFLAGS="-U_TIME_BITS -Wno-error"
+			CC=arm-linux-gnueabi-gcc \
+			CXX=arm-linux-gnueabi-g++ \
+			AR=arm-linux-gnueabi-ar \
+			RANLIB=arm-linux-gnueabi-ranlib \
+			LDFLAGS="-L/opt/cross/lib" \
+			CFLAGS="-U_TIME_BITS -Wno-error"
 
-                sudo env "PATH=$PATH" make install
+		sudo env "PATH=$PATH" make install
 
 		cd ..
 	fi
@@ -271,12 +267,12 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	update_progress 50 "Compile OpenMixerControl..."
 	cd omc
 	git pull
-        ./compile.sh TARGET_XM32
+	./compile.sh TARGET_XM32
 	cd ..
 
 	update_progress 55 "Compile dropbear..."
 	cd dropbear
-	./configure	\
+	./configure \
 		--disable-pam \
 		--disable-harden \
 		--disable-lastlog \
@@ -301,52 +297,51 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	cd ..
 
 	update_progress 60 "Compile fb-vnc-server..."
-        cd libvncserver
-        rm -r build
-        mkdir build && cd build
+	cd libvncserver
+	rm -r build
+	mkdir build && cd build
 	if [ "$COMPILE_MUSL" = true ]; then
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_musl_toolchain.cmake \
-        	        -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_musl_toolchain.cmake \
+			-DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	else
-       		cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_toolchain.cmake \
-	               -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=../../../files/libvncserver_toolchain.cmake \
+			-DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	fi
-        cmake --build .
-        make -j$(nproc)
-        cd ../..
+	cmake --build .
+	make -j$(nproc)
+	cd ../..
 
-        cd framebuffer-vncserver
-        rm -r build
-        mkdir -p build && cd build
+	cd framebuffer-vncserver
+	rm -r build
+	mkdir -p build && cd build
 	VNC_LIB_ROOT=$(pwd)/../../libvncserver
 	if [ "$COMPILE_MUSL" = true ]; then
-	        ZLIB_LIB_PATH=/opt/cross/arm-openwrt-linux-muslgnueabi/lib
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=../../files/framebuffer-vncserver_musl.cmake \
-		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
-	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
-	            -DCMAKE_BUILD_TYPE=Release \
-	            -DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
-	            -DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
+		ZLIB_LIB_PATH=/opt/cross/arm-openwrt-linux-muslgnueabi/lib
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=../../files/framebuffer-vncserver_musl.cmake \
+			-DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
+			-DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
+			-DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
 	else
-	        ZLIB_LIB_PATH=/usr/lib/arm-linux-gnueabi
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=$(pwd)/../../../files/framebuffer-vncserver.cmake \
-		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
-	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
-	            -DCMAKE_BUILD_TYPE=Release \
-	            -DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
-	            -DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
+		ZLIB_LIB_PATH=/usr/lib/arm-linux-gnueabi
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=$(pwd)/../../../files/framebuffer-vncserver.cmake \
+			-DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
+			-DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
+			-DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
 	fi
-        make -j$(nproc)
-        cd ../..
+	make -j$(nproc)
+	cd ../..
 
 	# exit software-directory
 	cd ..
 fi
-
 
 update_progress 75 "Copy and optimize binaries..."
 
@@ -382,30 +377,27 @@ else
 	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) initramfs_root/lib/libartnet.so.1
 fi
 
-
 # =================== Optimize binaries =======================
 arm-linux-gnueabi-strip initramfs_root/lib/*
 arm-linux-gnueabi-strip initramfs_root/openx32/*
 arm-linux-gnueabi-strip initramfs_root/bin/*
 arm-linux-gnueabi-strip initramfs_root/sbin/*
 
-
 # =================== Create MOTD =======================
 GITREV=$(git describe --tags --always --dirty --long)
 DATE=$(date +%d.%m.%Y)
 
-echo "  ____                  __   ______ ____" > initramfs_root/etc/motd
-echo " / __ \\                 \\ \\ / /___ \\__  \\" >> initramfs_root/etc/motd
-echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >> initramfs_root/etc/motd
-echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >> initramfs_root/etc/motd
-echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >> initramfs_root/etc/motd
-echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >> initramfs_root/etc/motd
-echo "       | |    https://www.openx32.com" >> initramfs_root/etc/motd
-echo "       |_|    " >> initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> initramfs_root/etc/motd
-echo "OpenX32 ${GITREV} ${DATE}" >> initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> initramfs_root/etc/motd
-
+echo "  ____                  __   ______ ____" >initramfs_root/etc/motd
+echo " / __ \\                 \\ \\ / /___ \\__  \\" >>initramfs_root/etc/motd
+echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >>initramfs_root/etc/motd
+echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >>initramfs_root/etc/motd
+echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >>initramfs_root/etc/motd
+echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >>initramfs_root/etc/motd
+echo "       | |    https://www.openx32.com" >>initramfs_root/etc/motd
+echo "       |_|    " >>initramfs_root/etc/motd
+echo "---------------------------------------------------" >>initramfs_root/etc/motd
+echo "OpenX32 ${GITREV} ${DATE}" >>initramfs_root/etc/motd
+echo "---------------------------------------------------" >>initramfs_root/etc/motd
 
 # =================== Create SSH-KEY =======================
 if [ "$CREATE_SSHKEY" = true ]; then
@@ -485,7 +477,6 @@ echo "OpenX32 ${GITREV} ${DATE} - https://www.OpenX32.com"
 echo ""
 echo "Your version of OpenX32 is ready and it smells like fresh bread rolls. Yummie."
 echo "The image with Miniloader, u-Boot, Linux Kernel, Ramdisk and DeviceTreeBlob is stored as build/dcp_corefs_openx32.run"
-
 
 # Am Ende die Scroll-Region wieder freigeben
 tput csr 0 $((LINES - 1))

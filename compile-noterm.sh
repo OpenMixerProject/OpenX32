@@ -28,7 +28,6 @@ echo "                                  .-+%%%%%%#***=-.                        
 echo ""
 echo "Compiling OpenX32 Operating System for the Behringer X32 Audio-Mixing Console"
 
-
 # ================ CHECK SCRIPT-PARAMETERS ================
 # Standardmäßig werden alle Schritte ausgeführt
 COMPILE_UBOOT=true
@@ -42,56 +41,56 @@ CREATE_SSHKEY=false
 
 # Argumente verarbeiten
 while [[ $# -gt 0 ]]; do
-  case $1 in
-    --skip-uboot)
-      COMPILE_UBOOT=false
-      shift # Nächstes Argument prüfen
-      ;;
-    --skip-linux)
-      COMPILE_LINUX=false
-      shift
-      ;;
-    --skip-busybox)
-      COMPILE_BUSYBOX=false
-      shift
-      ;;
-    --skip-software)
-      COMPILE_SOFTWARE=false
-      shift
-      ;;
-    --glibc)
-      COMPILE_MUSL=false
-      shift
-      ;;
-    --lzma)
-      USE_LZMA=true
-      shift
-      ;;
-    --encrypted)
-      USE_ENCRYPTION=true
-      shift
-      ;;
-    --create-sshkey)
-      CREATE_SSHKEY=true
-      shift
-      ;;
-    --just-x32ctrl)
-      export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
-      if [ "$COMPILE_MUSL" = true ]; then
-          export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
-      else
-          export PATH=/usr/bin:$PATH
-      fi
-      cd software/omc
-      ./compile.sh
-      cd ../..
-      exit 1;
-      ;;
-    *)
-      echo "Unknown Parameter: $1"
-      exit 1
-      ;;
-  esac
+	case $1 in
+		--skip-uboot)
+			COMPILE_UBOOT=false
+			shift # Nächstes Argument prüfen
+			;;
+		--skip-linux)
+			COMPILE_LINUX=false
+			shift
+			;;
+		--skip-busybox)
+			COMPILE_BUSYBOX=false
+			shift
+			;;
+		--skip-software)
+			COMPILE_SOFTWARE=false
+			shift
+			;;
+		--glibc)
+			COMPILE_MUSL=false
+			shift
+			;;
+		--lzma)
+			USE_LZMA=true
+			shift
+			;;
+		--encrypted)
+			USE_ENCRYPTION=true
+			shift
+			;;
+		--create-sshkey)
+			CREATE_SSHKEY=true
+			shift
+			;;
+		--just-x32ctrl)
+			export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
+			if [ "$COMPILE_MUSL" = true ]; then
+				export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
+			else
+				export PATH=/usr/bin:$PATH
+			fi
+			cd software/omc
+			./compile.sh
+			cd ../..
+			exit 1
+			;;
+		*)
+			echo "Unknown Parameter: $1"
+			exit 1
+			;;
+	esac
 done
 
 # Create directories
@@ -102,7 +101,6 @@ mkdir -p ${BUILD_DIR}/initramfs_root
 cd ${BUILD_DIR}/initramfs_root
 cp -vrP ${ROOT_DIR}/initramfs_root ${BUILD_DIR}
 mkdir -p dev proc sys etc mnt home usr openx32 lib
-
 
 # we are patching some files in the submodules to mitigate a full fork
 # configuration-files
@@ -139,9 +137,6 @@ cp ${ROOT_DIR}/files/libartnet_network.c ${ROOT_DIR}/software/libartnet/artnet/n
 # custom boot logo - fullscreen -> console has only 1 line!
 # cp files/linux-boot-logo_final.ppm linux/drivers/video/logo/logo_linux_clut224.ppm
 
-
-
-
 export COPTS="-mcpu=arm926ej-s -Os -fno-caller-saves -pipe -funit-at-a-time -msoft-float -fno-plt -fno-unwind-tables -fno-asynchronous-unwind-tables"
 if [ "$COMPILE_MUSL" = true ]; then
 	export PATH=${BUILD_DIR}/opt/cross/bin:$PATH
@@ -162,14 +157,14 @@ if [ "$COMPILE_UBOOT" = true ]; then
 	echo "#########################################"
 	echo "Compile u-boot"
 	echo "#########################################"
-	
+
 	cd ${ROOT_DIR}/u-boot
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc)
 fi
 
 # =================== Linux =======================
 if [ "$COMPILE_LINUX" = true ]; then
-	
+
 	echo "#########################################"
 	echo "Compile Linux"
 	echo "#########################################"
@@ -186,10 +181,10 @@ if [ "$COMPILE_BUSYBOX" = true ]; then
 	echo "#########################################"
 	echo "Compile Busybox"
 	echo "#########################################"
-	
+
 	cd ${ROOT_DIR}/software/busybox
 
-    #ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make oldconfig
+	#ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make oldconfig
 
 	ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- make -j$(nproc) \
 		CFLAGS="-flto=auto -fwhole-program -flto-partition=none $COPTS" \
@@ -215,29 +210,28 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "Compile Software-Tools"
 	echo "#########################################"
 
-
 	if [ ! -f ${BUILD_DIR}/opt/cross/lib/libartnet.so ]; then
 
 		echo "#########################################"
 		echo "Compile Libartnet"
 		echo "#########################################"
-		
+
 		cd ${ROOT_DIR}/software/libartnet
 		autoreconf -fi
 
-                ./configure \
-                        --host=arm-linux-gnueabi \
-                        --prefix=${BUILD_DIR}/opt/cross \
+		./configure \
+			--host=arm-linux-gnueabi \
+			--prefix=${BUILD_DIR}/opt/cross \
 			ac_cv_func_malloc_0_nonnull=yes \
 			ac_cv_func_realloc_0_nonnull=yes \
-                        CC=arm-linux-gnueabi-gcc \
-                        CXX=arm-linux-gnueabi-g++ \
-                        AR=arm-linux-gnueabi-ar \
-                        RANLIB=arm-linux-gnueabi-ranlib \
-                        LDFLAGS="-L${BUILD_DIR}/opt/cross/lib" \
-                        CFLAGS="-U_TIME_BITS -Wno-error"
+			CC=arm-linux-gnueabi-gcc \
+			CXX=arm-linux-gnueabi-g++ \
+			AR=arm-linux-gnueabi-ar \
+			RANLIB=arm-linux-gnueabi-ranlib \
+			LDFLAGS="-L${BUILD_DIR}/opt/cross/lib" \
+			CFLAGS="-U_TIME_BITS -Wno-error"
 
-                env "PATH=$PATH" make install
+		env "PATH=$PATH" make install
 
 		cd ..
 	fi
@@ -262,7 +256,7 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "#########################################"
 
 	cd ${ROOT_DIR}/software/dropbear
-	./configure	\
+	./configure \
 		--disable-pam \
 		--disable-harden \
 		--disable-lastlog \
@@ -288,54 +282,53 @@ if [ "$COMPILE_SOFTWARE" = true ]; then
 	echo "#########################################"
 	echo "Compile libvncserver"
 	echo "#########################################"
-	
-        cd ${ROOT_DIR}/software/libvncserver
-        rm -r build
-        mkdir build && cd build
+
+	cd ${ROOT_DIR}/software/libvncserver
+	rm -r build
+	mkdir build && cd build
 	if [ "$COMPILE_MUSL" = true ]; then
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_musl_toolchain.cmake \
-        	        -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_musl_toolchain.cmake \
+			-DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	else
-       		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_toolchain.cmake \
-	               -DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/libvncserver_toolchain.cmake \
+			-DCMAKE_C_FLAGS="-s $COPTS -D_GNU_SOURCE"
 	fi
-        cmake --build .
-        make -j$(nproc)
+	cmake --build .
+	make -j$(nproc)
 
 	echo "#########################################"
 	echo "Compile framebuffer-vncserver"
 	echo "#########################################"
 
-        cd ${ROOT_DIR}/software/framebuffer-vncserver
-        rm -r build
-        mkdir -p build && cd build
+	cd ${ROOT_DIR}/software/framebuffer-vncserver
+	rm -r build
+	mkdir -p build && cd build
 	VNC_LIB_ROOT=${ROOT_DIR}/software/libvncserver
 	if [ "$COMPILE_MUSL" = true ]; then
-	        ZLIB_LIB_PATH=${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi/lib
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver_musl.cmake \
-		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
-	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
-	            -DCMAKE_BUILD_TYPE=Release \
-	            -DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
-	            -DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl" \
-				-DCROSS_COMPILE_PREFIX="${BUILD_DIR}/opt/cross/bin/arm-openwrt-linux-muslgnueabi-" \
-				-DCMAKE_SYSROOT="${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi"
+		ZLIB_LIB_PATH=${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi/lib
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver_musl.cmake \
+			-DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
+			-DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
+			-DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl" \
+			-DCROSS_COMPILE_PREFIX="${BUILD_DIR}/opt/cross/bin/arm-openwrt-linux-muslgnueabi-" \
+			-DCMAKE_SYSROOT="${BUILD_DIR}/opt/cross/arm-openwrt-linux-muslgnueabi"
 	else
-	        ZLIB_LIB_PATH=/usr/lib/arm-linux-gnueabi
-	        cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver.cmake \
-		    -DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
-	            -DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
-	            -DCMAKE_BUILD_TYPE=Release \
-	            -DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
-	            -DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
-	            -DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
+		ZLIB_LIB_PATH=/usr/lib/arm-linux-gnueabi
+		cmake .. -DCMAKE_TOOLCHAIN_FILE=${ROOT_DIR}/files/framebuffer-vncserver.cmake \
+			-DLIBVNC=$VNC_LIB_ROOT/build/libvncserver.so.1 \
+			-DCMAKE_INSTALL_PREFIX={$VNC_LIB_ROOT}/build \
+			-DCMAKE_BUILD_TYPE=Release \
+			-DCMAKE_C_FLAGS="$COPTS -I${VNC_LIB_ROOT}/include -I${VNC_LIB_ROOT}/build/include" \
+			-DCMAKE_PREFIX_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_FIND_ROOT_PATH="${VNC_LIB_ROOT}/include" \
+			-DCMAKE_EXE_LINKER_FLAGS="-L${VNC_LIB_ROOT}/build -L${ZLIB_LIB_PATH} -lvncserver -lpthread -ldl"
 	fi
-        make -j$(nproc)
+	make -j$(nproc)
 fi
-
 
 echo "#########################################"
 echo "copy binaries and default-configuration to initramFS"
@@ -372,7 +365,6 @@ else
 	cp $(arm-linux-gnueabi-gcc -print-file-name=libartnet.so.1) ${BUILD_DIR}/initramfs_root/lib/libartnet.so.1
 fi
 
-
 echo "#########################################"
 echo "Optimize binaries"
 echo "#########################################"
@@ -382,7 +374,6 @@ arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/openx32/*
 arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/bin/*
 arm-linux-gnueabi-strip ${BUILD_DIR}/initramfs_root/sbin/*
 
-
 echo "#########################################"
 echo "Create MOTD"
 echo "#########################################"
@@ -390,18 +381,17 @@ echo "#########################################"
 GITREV=$(git describe --tags --always --dirty --long)
 DATE=$(date +%d.%m.%Y)
 
-echo "  ____                  __   ______ ____" > ${BUILD_DIR}/initramfs_root/etc/motd
-echo " / __ \\                 \\ \\ / /___ \\__  \\" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "       | |    https://www.openx32.com" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "       |_|    " >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "OpenX32 ${GITREV} ${DATE}" >> ${BUILD_DIR}/initramfs_root/etc/motd
-echo "---------------------------------------------------"  >> ${BUILD_DIR}/initramfs_root/etc/motd
-
+echo "  ____                  __   ______ ____" >${BUILD_DIR}/initramfs_root/etc/motd
+echo " / __ \\                 \\ \\ / /___ \\__  \\" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |  | |_ __   ___ _ __  \\ V /  __) | ) |" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |  | | '_ \\ / _ \\ '_ \\  > <  |__ < / /" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "| |__| | |_) |  __/ | | |/ . \\ ___) / /_ " >>${BUILD_DIR}/initramfs_root/etc/motd
+echo " \\____/| .__/ \\___|_| |_/_/ \\_\\____/____|" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "       | |    https://www.openx32.com" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "       |_|    " >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "---------------------------------------------------" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "OpenX32 ${GITREV} ${DATE}" >>${BUILD_DIR}/initramfs_root/etc/motd
+echo "---------------------------------------------------" >>${BUILD_DIR}/initramfs_root/etc/motd
 
 # =================== Create SSH-KEY =======================
 if [ "$CREATE_SSHKEY" = true ]; then
@@ -462,7 +452,6 @@ echo "#########################################"
 echo "Create DCP-Loader-File"
 echo "#########################################"
 
-
 if [ "$USE_ENCRYPTION" = true ]; then
 	# creating encrypted OpenX32 DCP-Image
 	mkdir -p ${BUILD_DIR}/openx32/binary
@@ -472,7 +461,6 @@ else
 	# creating unencrypted test-application
 	perl ${ROOT_DIR}/software/dcpapp/dcp_compiler.pl ${BUILD_DIR}/openx32.bin:binary/dcpapp.bin ${BUILD_DIR}/dcp_corefs_openx32.run
 fi
-
 
 echo "  ____                  __   ______ ____"
 echo " / __ \\                 \\ \\ / /___ \\__  \\"

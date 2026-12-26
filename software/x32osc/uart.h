@@ -16,8 +16,8 @@ typedef struct {
 void messageBuilderInit(messageBuilder *message);
 int messageBuilderAddRawByte(messageBuilder *message, unsigned char byte);
 int messageBuilderAddDataByte(messageBuilder *message, unsigned char byte);
-int messageBuilderAddString(messageBuilder *message, const char* str);
-int messageBuilderAddDataArray(messageBuilder *message, const char* data, uint8_t len);
+int messageBuilderAddString(messageBuilder *message, const char *str);
+int messageBuilderAddDataArray(messageBuilder *message, const char *data, uint8_t len);
 
 uint8_t calculateChecksum(const unsigned char *data, uint16_t len);
 int uartTxData(messageBuilder *builder);

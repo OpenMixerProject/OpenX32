@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025-2026 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- VHDL File to route multiple audio-inputs to multiple audio-outputs
 -- v0.2.0, 04.01.2026
 -- OpenX32 Project
@@ -67,7 +67,7 @@ entity audiomatrix_ram_write is
 		bclk					: in std_logic; -- bit-clock of TDM signal (for X32 it is 12.288 MHz)
 		fsync					: in std_logic; -- on rising edge we reset to channel 1 of 8
 		input_data			: in std_logic_vector(TDM_RECEIVER * DATA_WIDTH - 1 downto 0); -- we are receiving one audio-channel every 2.6 microseconds from all TDM8 receivers
-		
+
 		o_ram_write_addr	: out std_logic_vector(ADDR_WIDTH - 1 downto 0); -- log2(208) = 8 bit
 		o_ram_data			: out std_logic_vector(DATA_WIDTH - 1 downto 0);
 		o_ram_wr_en			: out std_logic
@@ -83,7 +83,7 @@ architecture behavioral of audiomatrix_ram_write is
 	signal zfsync			: std_logic;
 	signal bit_cnt			: integer range 0 to 31 := 0;
 	signal ch_cnt			: integer range 1 to 8 := 1;
-	
+
 	signal pRam				: integer range 0 to NUM_INPUT_PORTS + 8; -- RAM-pointer
 	signal pInput			: integer range 0 to NUM_INPUT_PORTS * DATA_WIDTH + DATA_WIDTH; -- input-data-pointer
 begin
@@ -111,7 +111,7 @@ begin
 				if (fsync = '1' and zfsync = '0') then
 					ch_cnt <= 8; -- start at channel 8 (channel 0 is "audio unconnected / off", so we start counting at "1")
 				end if;
-				
+
 				-- wait for new channel data. When bit_cnt is 2 we have 30 bits time to write into the RAM until the next channel is ready
 				-- caution: we have different clock-domains. bit_cnt = 2 is shortly after bit_cnt 1 in clock-domain "bclk"
 				if (bit_cnt = 3) then
@@ -121,7 +121,7 @@ begin
 
 					pRam <= ch_cnt; -- set write-address to current channel. We always start at TDM8-receiver #0 here (with offset 1)
 					pInput <= DATA_WIDTH; -- set input-pointer to end of current channel
-					
+
 					r_SM_matrix <= s_Write;
 				end if;
 
@@ -133,7 +133,7 @@ begin
 					-- increment for next write-cycle
 					pRam <= pRam + 8; -- we are reading data for same channel number but for next TDM8 receiver
 					pInput <= pInput + DATA_WIDTH;
-					
+
 					-- stay in this state
 					r_SM_matrix <= s_Write;
 				else
@@ -151,9 +151,9 @@ begin
 				else
 					ch_cnt <= 1;
 				end if;
-				
+
 				r_SM_matrix <= s_Idle;
-			
+
 			end if;
 		end if;
 	end process;

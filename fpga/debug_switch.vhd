@@ -26,7 +26,7 @@ entity debug_switch is
 		card_out1_o		: out std_logic;
 		card_out2_o		: out std_logic;
 		card_out3_o		: out std_logic
-	); 		
+	);
 end entity;
 
 architecture behavioral of debug_switch is

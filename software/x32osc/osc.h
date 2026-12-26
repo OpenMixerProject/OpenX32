@@ -19,8 +19,8 @@
 #include "x32osc-reaper.h"
 
 
-void oscInit(char* destIp);
+void oscInit(char *destIp);
 void oscRun();
-void oscSend(char* address, char* datatype, float data);
+void oscSend(char *address, char *datatype, float data);
 
 #endif

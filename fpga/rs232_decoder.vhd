@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- RS232 command decoder
 -- (c) 2023-2025 Dr.-Ing. Christian Noeding
 -- christian@noeding-online.de
@@ -34,7 +34,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use IEEE.NUMERIC_STD.ALL;
 
-entity rs232_decoder is 
+entity rs232_decoder is
 	generic (
 		NUM_OUTPUT_PORTS	: integer := 112;	-- 16x Analog-Output, 32x Card-Output, 8x AUX-Output, 16x UltraNet-Output, 40 DSP-Input
 		NUM_DSP_CHANNELS	: integer := 40;
@@ -56,7 +56,7 @@ end entity;
 architecture Behavioral of rs232_decoder is
 	type t_SM_Decoder is (s_Idle, s_CalcSum, s_Check, s_Read);
 	signal s_SM_Decoder	: t_SM_Decoder := s_Idle;
-	
+
 	signal ErrorCheckWord	: unsigned(15 downto 0);
 	signal PayloadSum	: unsigned(15 downto 0);
 begin
@@ -75,15 +75,15 @@ begin
 		variable b12 : std_logic_vector(7 downto 0);	-- ErrorCheckWord_MSB
 		variable b13 : std_logic_vector(7 downto 0);	-- ErrorCheckWord_LSB
 		variable b14 : std_logic_vector(7 downto 0);	-- "#" = 0x23
-		
+
 		variable selector: integer range 0 to 65535;
 	begin
 		if (rising_edge(clk)) then
 			if (RX_DataReady = '1' and s_SM_Decoder = s_Idle) then
 				-- state 0 -> collect data
-				
+
 				cfg_wr_en <= '0';
-			
+
 				-- move all bytes forward by one byte and put recent byte at b14
 				b1 := b2;
 				b2 := b3;
@@ -110,7 +110,7 @@ begin
 				s_SM_Decoder <= s_Check;
 			elsif s_SM_Decoder = s_Check then
 				-- check if we have valid payload
-				
+
 				if ((unsigned(b1) = 42) and (unsigned(b14) = 35) and (PayloadSum = ErrorCheckWord)) then
 					-- we have valid payload-data -> go into next state
 					s_SM_Decoder <= s_Read;
@@ -127,21 +127,21 @@ begin
 					cfg_wr_addr <= b3(ADDR_WIDTH - 1 downto 0);
 					cfg_wr_data <= b4(6 downto 0) & b5(6 downto 0) & b6(6 downto 0) & b7(6 downto 0) & b8(6 downto 0) & b9(6 downto 0) & b10(6 downto 0) & b11(6 downto 0);
 					cfg_wr_en <= '1';
-					
+
 				--elsif (selector >= 200 and selector <= 240) then
-					-- volume-information
+				-- volume-information
 				--	volume_left(((selector - 200) * 8) + 7 downto ((selector - 200) * 8)) <= b11; -- volume uses 8-bit
 				--	volume_right(((selector - 200) * 8) + 7 downto ((selector - 200) * 8)) <= b10; -- volume uses 8-bit
 				--elsif (selector = 1000) then
-					-- set individual 64-bit value
-					--value6(63 downto 56) <= b4;
-					--value6(55 downto 48) <= b5;
-					--value6(47 downto 40) <= b6;
-					--value6(39 downto 32) <= b7;
-					--value6(31 downto 24) <= b8;
-					--value6(23 downto 16) <= b9;
-					--value6(15 downto 8) <= b10;
-					--value6(7 downto 0) <= b11;
+				-- set individual 64-bit value
+				--value6(63 downto 56) <= b4;
+				--value6(55 downto 48) <= b5;
+				--value6(47 downto 40) <= b6;
+				--value6(39 downto 32) <= b7;
+				--value6(31 downto 24) <= b8;
+				--value6(23 downto 16) <= b9;
+				--value6(15 downto 8) <= b10;
+				--value6(7 downto 0) <= b11;
 				end if;
 
 				-- we are done -> return to state 0

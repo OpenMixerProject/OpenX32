@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -------------------------------------------------------------------------------
 -- 8-channel UltraNet-Transmitter
 -- Based on 2-channel SP/DIF Transmitter by Danny Witberg from ackspace.nl SP/DIF_transmitter_project
@@ -31,7 +31,7 @@
 --
 -- sending 4 stereo-samples with 48kHz and 24bits Biphase mark encoded through NRZI
 -- We are using Biphase-M-Encoding. See http://www.ee.unb.ca/cgi-bin/tervo/encoding.pl?binary=000111000111000111000111&d=1
-------------------------------------------------------------------------------- 
+-------------------------------------------------------------------------------
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -65,15 +65,15 @@ architecture behavioral of ultranet_tx is
 	-- Setup bits for UltraNet
 	-- valid-bit: 				'0' if audio sample word is suitable for conversion to an analogue audio signal. Set to '1' for UltraNet
 	-- user-status-bit: 		not used in UltraNet
-	-- channel-status-bit:		according to AES/EBU specification for each channel 24 bytes are transmitted. 
+	-- channel-status-bit:		according to AES/EBU specification for each channel 24 bytes are transmitted.
 	constant valid						: std_logic := '1';
 	constant user_status				: std_logic_vector(383 downto 0) := (others => '0');
 	constant channel_status				: std_logic_vector(383 downto 0) :=
-		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & 
-		"11000000" & "11110011" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & 
-		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & 
-		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & 
-		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & 
+		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" &
+		"11000000" & "11110011" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" &
+		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" &
+		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" &
+		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" &
 		"00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000" & "00000000";
 
 	-- counter signals
@@ -89,7 +89,7 @@ architecture behavioral of ultranet_tx is
 	signal user_status_shift		: std_logic_vector(383 downto 0);
 	signal channel_status_shift		: std_logic_vector(383 downto 0);
 begin
-	
+
 	bit_clock_counter : process (bit_clock)
 	begin
 		if bit_clock'event and bit_clock = '1' then
@@ -128,7 +128,7 @@ begin
 
 			if bit_counter = 63 then
 				-- We are at the 32th bit (2x due to biphase) which means the end of a frame
-				
+
 				-- Check if this is the last frame in the audio block
 				if frame_counter = FRAME_COUNTER_RESET then
 					-- Yes, reset the frame counter
@@ -147,7 +147,7 @@ begin
 		if bit_clock'event and bit_clock = '1' then
 			if bit_counter = 63 then
 				-- We are at the 32th bit of the frame (2x due to biphase) which means the end of a frame
-				
+
 				-- Check if this is the last frame in the audio block
 				if frame_counter = FRAME_COUNTER_RESET then
 					-- Next frame will be the first of the new audio block, load the Z preamble
@@ -158,12 +158,12 @@ begin
 					data_out_buffer <= AES3_PREAMBLE_Z;
 				else
 					-- Next frame is NOT the first of the audio block
-					
+
 					-- Check if the frame is even/odd (generally attributed to left/right)
-					if frame_counter(0) = '1' then 
+					if frame_counter(0) = '1' then
 						-- Next frame is even, load the X preamble
 						data_out_buffer <= AES3_PREAMBLE_X ;
-					else 
+					else
 						-- Next frame is odd, load the Y preamble
 						data_out_buffer <= AES3_PREAMBLE_Y;
 					end if;
@@ -204,7 +204,7 @@ begin
 			end if;
 		end if;
 	end process data_output;
-	
+
 	biphaser : process (bit_clock)
 	begin
 		if bit_clock'event and bit_clock = '1' then
@@ -216,5 +216,5 @@ begin
 
 	ultranet_out_p <= data_biphase;
 	ultranet_out_m <= not data_biphase;
-	
+
 end behavioral;

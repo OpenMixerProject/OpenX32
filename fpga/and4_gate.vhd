@@ -8,7 +8,7 @@ entity and4_gate is
 		in2	: in std_logic;
 		in3	: in std_logic;
 		in4	: in std_logic;
-		
+
 		output	: out std_logic
 	);
 end and4_gate;

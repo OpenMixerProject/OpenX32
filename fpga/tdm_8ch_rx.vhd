@@ -1,26 +1,26 @@
--- 
---   ____                  __   ______ ___  
---  / __ \                 \ \ / /___ \__ \ 
+--
+--   ____                  __   ______ ___
+--  / __ \                 \ \ / /___ \__ \
 -- | |  | |_ __   ___ _ __  \ V /  __) | ) |
--- | |  | | '_ \ / _ \ '_ \  > <  |__ < / / 
--- | |__| | |_) |  __/ | | |/ . \ ___) / /_ 
+-- | |  | | '_ \ / _ \ '_ \  > <  |__ < / /
+-- | |__| | |_) |  __/ | | |/ . \ ___) / /_
 --  \____/| .__/ \___|_| |_/_/ \_\____/____|
---        | |                               
---        |_|                               
--- 
+--        | |
+--        |_|
+--
 -- OpenX32 - The OpenSource Operating System for the Behringer X32 Audio Mixing Console
 -- Copyright 2025 OpenMixerProject
 -- https://github.com/OpenMixerProject/OpenX32
--- 
+--
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
 -- version 3 as published by the Free Software Foundation.
--- 
+--
 -- This program is distributed in the hope that it will be useful,
 -- but WITHOUT ANY WARRANTY; without even the implied warranty of
 -- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 -- GNU General Public License for more details.
--- 
+--
 -- Receiver for 8-channel TDM
 -- (c) 2024 Dr.-Ing. Christian Noeding
 -- christian@noeding-online.de
@@ -36,7 +36,7 @@
 
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all; 
+use ieee.std_logic_unsigned.all;
 use ieee.numeric_std.all; -- lib for unsigned and signed
 
 entity tdm_8ch_rx is
@@ -44,7 +44,7 @@ entity tdm_8ch_rx is
 		bclk		: in std_logic; -- bit-clock of TDM signal (for X32 it is 12.288 MHz)
 		fsync		: in std_logic; -- Frame sync (for X32 it is 384 kHz)
 		sdata		: in std_logic; -- serial data (8x 32 bit audio-data: 24 bit of audio followed by 8 zero-bits)
-		
+
 		ch1_out		: out std_logic_vector(23 downto 0); -- received audio-sample
 		ch2_out		: out std_logic_vector(23 downto 0); -- received audio-sample
 		ch3_out		: out std_logic_vector(23 downto 0); -- received audio-sample
@@ -54,7 +54,7 @@ entity tdm_8ch_rx is
 		ch7_out		: out std_logic_vector(23 downto 0); -- received audio-sample
 		ch8_out		: out std_logic_vector(23 downto 0); -- received audio-sample
 		sync_out		: out std_logic -- new data received successfully
-	  );
+	);
 end tdm_8ch_rx;
 
 architecture rtl of tdm_8ch_rx is
@@ -67,7 +67,7 @@ begin
 		if rising_edge(bclk) then
 			-- continuously reading bit into shift-register
 			sample_data <= sample_data(sample_data'left - 1 downto 0) & sdata;
-			
+
 			-- check for positive edge of frame-sync (1 bit-clock before bit 0 of channel 1)
 			if (fsync = '1' and zfsync = '0') then
 				-- reading LSB of channel 8
@@ -77,7 +77,7 @@ begin
 			else
 				bit_cnt <= bit_cnt + 1;
 			end if;
-			
+
 			if (bit_cnt = 0) then
 				-- we are reading MSB of ch1, so all channel-bits are within sample_data
 				ch1_out <= sample_data(31 + (32*7) downto 8 + (32*7));
@@ -98,4 +98,3 @@ begin
 		end if;
 	end process;
 end rtl;
-        

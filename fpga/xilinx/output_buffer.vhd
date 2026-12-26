@@ -21,7 +21,7 @@ architecture rtl of output_buffer is
 begin
 	FDRE_inst : FDRE
 		generic map(
-			INIT => '0')                -- Initial value of register ('0' or '1')  
+			INIT => '0')                -- Initial value of register ('0' or '1')
 		port map(
 			Q  => pad_o,                -- Data output
 			C  => clock_i,              -- Clock input

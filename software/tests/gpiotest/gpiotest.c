@@ -15,7 +15,7 @@
 #define GPIO_OFFSET 26
 
 int main(int argc, char *argv[]) {
-/*
+    /*
     // toggle the GPIO using led-system (tested and working)
     int fd = open("/sys/class/leds/reset_fpga/brightness", O_WRONLY);
     write(fd, "1", 1);
@@ -51,16 +51,14 @@ int main(int argc, char *argv[]) {
     printf("OFF\n");
     gpiod_line_set_value(gpioLine, 0);
 
-//    int done_value = gpiod_line_get_value(done_line);
-//    fprintf("DONE = %i\n", done_value);
+    //    int done_value = gpiod_line_get_value(done_line);
+    //    fprintf("DONE = %i\n", done_value);
 
     gpiod_line_release(gpioLine);
     gpiod_chip_close(gpioChip);
 
 
-
-
-/*
+    /*
     // toggle GPIO using direct access to gpiochip using APIv1
     int fd_chip;
     struct gpiohandle_request req;
@@ -101,7 +99,7 @@ int main(int argc, char *argv[]) {
 */
 
 
-/*
+    /*
     // toggle GPIO using direct access to gpiochip using APIv2
     int fd_chip, fd_line;
     int ret;
